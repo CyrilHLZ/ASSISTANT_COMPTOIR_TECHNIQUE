@@ -69,3 +69,4 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .rx-3d{position:relative}
 .rx-3d .p3info{z-index:2}
 .rx-vide{position:absolute;inset:0;display:grid;place-items:center;margin:0}
+#rpq{width:100%;max-width:560px}

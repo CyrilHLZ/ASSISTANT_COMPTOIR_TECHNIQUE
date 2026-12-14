@@ -89,3 +89,13 @@ svg.sch{width:100%;height:auto;display:block;background:#fff;border:1px solid va
 .fmx .gal svg{display:block;width:100%;height:auto;background:linear-gradient(180deg,#fff,#f1f5f9)}
 .fmx .gal figcaption{padding:8px 12px 10px;font-size:13px;color:var(--muted)}
 .fmx .gal figcaption b{display:block;color:var(--ink);font-size:14px}
+
+/* Mode sombre : les formations suivent le thème de l'appli (les schémas SVG gardent leur fond blanc) */
+body.dark .fmx{--bg:#0d1017;--surface:#151a24;--ink:#e8eaf0;--muted:#9aa3b2;--line:#252c3a;--ok:#34d399;--ok-soft:#0f2a22;--danger:#f87171;--danger-soft:#2c1414;--blue:#93c5fd}
+body.dark .fmx .key{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+body.dark .fmx .kicker,body.dark .fmx .glo b,body.dark .fmx .nav button[aria-current="true"]{color:color-mix(in srgb,var(--accent) 75%,#fff)}
+body.dark .fmx .badge{background:color-mix(in srgb,var(--accent) 14%,var(--surface));border-color:color-mix(in srgb,var(--accent) 45%,var(--surface))}
+body.dark .fmx .tag{background:color-mix(in srgb,var(--accent) 18%,var(--surface));color:color-mix(in srgb,var(--accent) 75%,#fff)}
+body.dark .fmx table td,body.dark .fmx table th{border-color:var(--line)}
+body.dark .fmx tr[data-vanne]:hover,body.dark .fmx tr[data-vanne].on{background:#0c2a3d}
+body.dark .fmx tr[data-vanne] td:first-child{color:#7dd3fc}
