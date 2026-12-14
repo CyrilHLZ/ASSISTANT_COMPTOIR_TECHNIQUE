@@ -207,7 +207,8 @@ const CATS = {
    if(a.place==="hori"&&a.place!=="evier") prod.push("Modèle horizontal (vérifier le sens de raccordement)");
    if(a.place==="sol") prod.push("Modèle sur socle");
    if(a.eau==="oui"&&a.place!=="evier") prod.push("Anode ACI (sans entretien) recommandée");
-   if(a.hc==="oui"&&a.place!=="evier") prod.push("Contacteur jour/nuit heures creuses");
+   if(a.hc==="oui"&&a.place!=="evier"&&a.type!=="thermo") prod.push("Contacteur jour/nuit heures creuses");
+   if(a.hc==="oui"&&a.type==="thermo"&&a.place!=="evier") notes.push("Thermodynamique : alimentation permanente (pas de contacteur jour/nuit) ; la programmation heures creuses se fait dans l'appareil ou par son entrée signal HC (voir notice).");
    if(a.role==="appoint"){title="Ballon d'eau chaude d'appoint";why="Petit ballon placé près du point d'eau éloigné (cuisine, lave-mains, atelier) : l'eau chaude arrive tout de suite sans attendre celle du ballon principal.";cap="10 à 30 L (15 L pour un évier, 10 L pour un lave-mains, 30 L pour un petit studio)";prod.push("Modèle sous évier ou sur évier selon la place","Groupe de sécurité adapté aux petits chauffe-eau (sous évier)");notes.push("Le ballon d'appoint est raccordé sur l'eau froide ; le ballon principal ne l'alimente pas.");}
    if(a.projet==="neuf"){
      notes.push("Création : tout est à prévoir — circuit électrique dédié, arrivée d'eau froide, départ d'eau chaude, évacuation du groupe de sécurité vers les eaux usées.");
@@ -217,9 +218,9 @@ const CATS = {
      if(a.type==="thermo") notes.push("Passage d'un électrique à un thermodynamique : le CET est plus haut et plus lourd, il lui faut un local adapté et une évacuation des condensats.");
    }
    return {title,why,
-    kv:[["Capacité conseillée",cap],["Alimentation",a.place==="evier"?"Prise ou circuit selon puissance":"Circuit dédié 2,5 mm² / 20 A"],["Pilotage",a.hc==="oui"?"Heures creuses (contacteur)":"Permanent"]],
+    kv:[["Capacité conseillée",cap],["Alimentation",a.place==="evier"?"Prise ou circuit selon puissance":"Circuit dédié 2,5 mm² / 20 A"],["Pilotage",a.type==="thermo"&&a.place!=="evier"?"Alimentation permanente"+(a.hc==="oui"?" (HC programmées dans l'appareil)":""):a.hc==="oui"?"Heures creuses (contacteur)":"Permanent"]],
     prod,
-    elec:["Circuit dédié 2,5 mm² + disjoncteur 20 A (chauffe-eau non instantané, monophasé)","Contacteur heures creuses ; son circuit de commande (asservissement tarifaire) : 1,5 mm² + disjoncteur 2 A","Différentiel 30 mA","Côté plomberie : groupe de sécurité obligatoire, réducteur de pression au-delà de 3 bar"],
+    elec:["Circuit dédié 2,5 mm² + disjoncteur 20 A (chauffe-eau non instantané, monophasé)",a.type==="thermo"&&a.place!=="evier"?"Thermodynamique : alimentation permanente, sans contacteur jour/nuit (signal HC éventuel sur l'entrée prévue, voir notice)":"Contacteur heures creuses ; son circuit de commande (asservissement tarifaire) : 1,5 mm² + disjoncteur 2 A","Différentiel 30 mA","Côté plomberie : groupe de sécurité obligatoire, réducteur de pression au-delà de 3 bar"],
     notes,warns};
   },
   problems:[
@@ -315,11 +316,13 @@ const CATS = {
    }
    if(a.orient==="nord") warns.push("Toit orienté nord : production faible, installation déconseillée (chercher un autre pan, un abri, le sol).");
    if(a.ombre==="fort") warns.push("Ombrages importants : faire une étude d'ombrage avant tout chiffrage.");
+   const nbp=kit?1:Math.ceil((a.obj==="revente"?12:{c1:3,c2:5,c3:7.5}[a.conso]||3)/0.5);
    if(a.toit==="bac") warns.push("Bac acier : vérifier l'épaisseur de la tôle et l'entraxe des pannes (fixations spécifiques, vis autoperceuses + joint EPDM).");
    if(a.toit==="plat") notes.push("Toit terrasse : supports lestés inclinés 10 à 15°, vérifier la charge admissible et l'étanchéité (pas de perçage).");
    const fix={tuile:"Crochets de toit réglables + rails",ardoise:"Crochets ardoise + plaques d'étanchéité",bac:"Brides / pontets bac acier",plat:"Supports lestés inclinés",sol:"Structure au sol ou carport"}[a.toit];
    return {title,why,
-    kv:[["Puissance conseillée",kwc],["Production attendue",kit?"≈ 450 à 900 kWh/an":"≈ 1 100 à 1 250 kWh par kWc et par an (Deux-Sèvres, plein sud)"],["Fixation",fix||"Selon support"],["Orientation",{sud:"Favorable",eo:"Correcte (production étalée)",nord:"Défavorable"}[a.orient]],["Raccordement",a.compteur==="tri"?"Triphasé":"Monophasé"]],
+    n:nbp,
+    kv:[["Puissance conseillée",kwc],...(kit?[]:[["Panneaux (repère 500 Wc)",`≈ ${nbp} panneaux`]]),["Production attendue",kit?"≈ 450 à 900 kWh/an":"≈ 1 100 à 1 250 kWh par kWc et par an (Deux-Sèvres, plein sud)"],["Fixation",fix||"Selon support"],["Orientation",{sud:"Favorable",eo:"Correcte (production étalée)",nord:"Défavorable"}[a.orient]],["Raccordement",a.compteur==="tri"?"Triphasé":"Monophasé"]],
     prod,
     elec:["Côté DC : câble solaire H1Z2Z2-K 4 ou 6 mm², connecteurs MC4 de même marque et même modèle des deux côtés","Coffret DC : interrupteur-sectionneur + parafoudre DC (sauf micro-onduleurs : câblage DC limité aux panneaux)","Coffret AC : disjoncteur + différentiel (type selon la notice de l'onduleur) + parafoudre AC si exigé","Liaison équipotentielle des structures (cuivre vert-jaune 6 mm² minimum)","Étiquetage photovoltaïque (coffrets, tableau, compteur)","Référentiels : NF C 15-100 et guide UTE C 15-712-1 (XP C 15-712-3 avec batterie)"],
     notes,warns};
@@ -424,11 +427,11 @@ const CATS = {
     ce:["2,5 mm²","20 A","C","AC ou A","Circuit spécialisé + circuit de commande du contacteur 1,5 mm² / 2 A"],
     vmc:["1,5 mm²","2 A (jusqu'à 16 A selon notice)","C","AC ou A","Circuit spécialisé, jamais coupé ; parafoudre recommandé (circuit permanent)"],
     rad:["1,5 / 2,5 / 4 / 6 mm²","16 / 20 / 25 / 32 A","C","AC ou A","≤ 3 500 W : 1,5 mm² / 16 A ; ≤ 4 500 W : 2,5 mm² / 20 A ; ≤ 5 750 W : 4 mm² / 25 A ; ≤ 7 250 W : 6 mm² / 32 A"],
-    plancher:["1,5 / 2,5 / 4 / 6 mm²","16 / 25 / 32 / 40 A","C","AC ou A","≤ 1 700 W : 1,5 mm² / 16 A ; ≤ 3 400 W : 2,5 mm² / 25 A ; ≤ 4 200 W : 4 mm² / 32 A ; ≤ 5 400 W : 6 mm² / 40 A"],
+    plancher:["1,5 / 2,5 / 4 / 6 mm²","16 / 20 / 25 / 32 A","C","AC ou A","≤ 1 700 W : 1,5 mm² / 16 A ; ≤ 3 400 W : 2,5 mm² / 20 A ; ≤ 4 200 W : 4 mm² / 25 A ; ≤ 5 400 W : 6 mm² / 32 A"],
     volets:["1,5 mm²","16 A","C","AC ou A","Un circuit pour l'ensemble des volets (conseillé : répartir sur 2 circuits)"],
     congel:["2,5 mm²","20 A","C","F recommandé","Circuit spécialisé ; le type F évite les coupures intempestives"],
     pac:["Selon notice","Selon notice","C (D si demandé)","F recommandé (A minimum)","Interrupteur-sectionneur près de l'unité ; parafoudre supplémentaire si à plus de 10 m du tableau"],
-    irve:["2,5 mm² (prise renforcée)","20 A","C","A ou F en mono, B en tri","Circuit dédié avec son propre différentiel (partie 7-722)"],
+    irve:["2,5 mm² (prise renforcée)","20 A","C","B, ou A / F si la borne détecte 6 mA DC","Circuit dédié avec son propre différentiel (partie 7-722)"],
     ext:["2,5 mm² (prises)","20 A","C","AC ou A, 30 mA","Câble U1000 R2V sous TPC rouge si enterré, matériel IP44 minimum ; un point d'éclairage au-dessus de chaque accès"]
    }[a.circ];
    const names={ecl:"Éclairage",prises:"Prises",plaque:"Plaque de cuisson",ll:"Lave-linge",four:"Four / lave-vaisselle",ce:"Chauffe-eau",vmc:"VMC",rad:"Radiateurs",plancher:"Plancher chauffant",volets:"Volets roulants",congel:"Congélateur",pac:"PAC / clim",irve:"Prise de recharge VE",ext:"Circuit extérieur"};
@@ -482,7 +485,7 @@ const CATS = {
    return {title,why,
     kv:[["Puissance",p],["Compteur",a.compteur==="tri"?"Triphasé":"Monophasé"],["Pilotage solaire",a.pv==="oui"?"Oui":"Non"]],
     prod,
-    elec:[p==="3,7 kW"?"Circuit dédié 2,5 mm² + disjoncteur 20 A":"Circuit dédié selon la notice de la borne (souvent 6 mm² minimum + 32 A en 7,4 kW mono)","Différentiel 30 mA dédié : type A ou F en monophasé, type B en triphasé (révision 2024, partie 7-722)","Vérifier l'abonnement en kVA, prévoir le délestage"],
+    elec:[p==="3,7 kW"?"Circuit dédié 2,5 mm² + disjoncteur 20 A":(p==="11 kW"?"Circuit dédié triphasé R2V 5G selon la notice de la borne (16 A par phase : souvent 5G2,5 / 20 A, 5G4 ou 5G6 si la longueur l'impose)":"Circuit dédié selon la notice de la borne (7,4 kW mono : 32 A, souvent 6 mm² minimum)"),"Différentiel 30 mA dédié : type B, ou type A (ou F) si la borne intègre la détection de courant continu 6 mA (NF C 15-100, partie 7-722 ; voir notice)","Vérifier l'abonnement en kVA, prévoir le délestage"],
     notes,warns};
   },
   problems:[
@@ -531,7 +534,7 @@ const CATS = {
    else if(a.ecs==="cumulus") notes.push(`Eau chaude : garder le cumulus s'il est récent. S'il est ancien, un chauffe-eau thermodynamique de ${vol} consomme environ 3 fois moins (vente complémentaire).`);
    else if(a.ecs==="aucune") notes.push(`Eau chaude à prévoir à part : un chauffe-eau thermodynamique de ${vol} est la solution la plus économe.`);
    notes.push("Les aides publiques sont plus limitées pour l'air/air que pour l'air/eau : à vérifier au cas par cas.");
-   warns.push("La mise en service et toute intervention sur le fluide frigorigène demandent un professionnel avec attestation de capacité (sauf kits à raccords pré-chargés, selon la notice).");
+   warns.push("La mise en service et toute intervention sur le fluide frigorigène demandent un professionnel avec attestation de capacité, y compris pour les kits à raccords rapides pré-chargés (règlement UE 2024/573).");
    const gainL=a.pose==="combles"&&n>=3, L=gainL?LIAI(kw):LIAI(each), liai=`${L.d} (${L.mm})${gainL||n===1?"":" par unité intérieure"}`;
    prod.push(`Liaisons frigorifiques isolées : ${liai}. ${LIAI_REP}`);
    notes.push("Mise en service (frigoriste avec attestation de capacité) : essai d'étanchéité à l'azote sec à la pression de la notice, tirage au vide jusqu'à moins de 500 microns (≈ 0,7 mbar) puis tenue du vide, dudgeons serrés à la clé dynamométrique (couples de la notice), condensats en pente d'au moins 1 % ou pompe de relevage.");
@@ -601,7 +604,7 @@ const CATS = {
    if(a.usage==="rev") notes.push("Réversible : chauffe aussi en mi-saison, avec un très bon rendement.");
    if(a.projet==="remp"){notes.push("Remplacement : l'ancien fluide doit être récupéré par un frigoriste avant dépose. Les liaisons frigorifiques existantes ne sont réutilisables que si diamètres, état et compatibilité avec le nouveau fluide (R32) sont validés par le frigoriste, avec nettoyage ; sinon liaisons neuves.");notes.push("Circuit électrique existant : le réutiliser seulement si calibre et section correspondent à la notice du nouvel appareil, et si le différentiel est de type F ou A.");}
    else notes.push("Première installation : circuit électrique dédié à créer depuis le tableau, percement de mur et évacuation des condensats à prévoir.");
-   if(a.ext!=="non") warns.push("La mise en service et toute intervention sur le fluide frigorigène demandent un professionnel avec attestation de capacité (sauf kits à raccords pré-chargés, selon la notice).");
+   if(a.ext!=="non") warns.push("La mise en service et toute intervention sur le fluide frigorigène demandent un professionnel avec attestation de capacité, y compris pour les kits à raccords rapides pré-chargés (règlement UE 2024/573).");
    notes.push("Mise en service (frigoriste avec attestation de capacité) : essai d'étanchéité à l'azote sec à la pression de la notice, tirage au vide jusqu'à moins de 500 microns (≈ 0,7 mbar) puis tenue du vide, dudgeons serrés à la clé dynamométrique (couples de la notice), condensats en pente d'au moins 1 % ou pompe de relevage.");
    return {title,why,
     liai:(()=>{const g=a.pieces==="maison"&&a.ext==="combles",L=LIAI(g?each*n:each);return a.ext==="non"?"":`${L.d} (${L.mm})${g||n===1?"":" par unité intérieure"}`;})(),
@@ -642,14 +645,14 @@ const CATS = {
    notes.push("Mesurer la résistance et l'isolement avant et après la pose, et photographier le plan de pose.");
    if(a.usage==="confort") notes.push("En usage confort, le plancher ne remplace pas le chauffage principal de la pièce.");
    const S=+a.surf||0, wn=a.projet==="neuf"?(a.usage==="principal"?100:125):a.rev==="carrelage"?150:70, PT=Math.round(S*wn/50)*50;
-   const plc=w=>w<=1700?"1,5 mm² / 16 A":w<=3400?"2,5 mm² / 25 A":w<=4200?"4 mm² / 32 A":w<=5400?"6 mm² / 40 A":null;
+   const plc=w=>w<=1700?"1,5 mm² / 16 A":w<=3400?"2,5 mm² / 20 A":w<=4200?"4 mm² / 25 A":w<=5400?"6 mm² / 32 A":null;
    const nc=Math.max(1,Math.ceil(PT/5400));
-   if(S>40){notes.push(`Grande surface : une zone par pièce, chacune avec son thermostat et sa sonde de sol, et au moins ${nc} circuit${nc>1?"s":""} (5 400 W maximum par circuit en 6 mm² / 40 A ; plus simple : un circuit par pièce).`);warns.push(`Puissance totale ≈ ${PT.toLocaleString("fr-FR")} W : la comparer à l'abonnement (kVA) avec les autres usages ; prévoir un délesteur ou un abonnement adapté.`);}
+   if(S>40){notes.push(`Grande surface : une zone par pièce, chacune avec son thermostat et sa sonde de sol, et au moins ${nc} circuit${nc>1?"s":""} (5 400 W maximum par circuit en 6 mm² / 32 A ; plus simple : un circuit par pièce).`);warns.push(`Puissance totale ≈ ${PT.toLocaleString("fr-FR")} W : la comparer à l'abonnement (kVA) avec les autres usages ; prévoir un délesteur ou un abonnement adapté.`);}
    if(S>=120&&a.projet==="neuf") warns.push("Maison entière en neuf : la puissance par pièce se fixe avec l'étude thermique (RE2020) et le plan de calepinage du fabricant.");
    return {title,why,
     kv:[["Puissance surfacique",wm2],["Surface",`${a.surf} m²`],["Puissance totale estimée",`≈ ${PT.toLocaleString("fr-FR")} W (${wn} W/m²)`],["Circuits",plc(PT)?`1 circuit ${plc(PT)}`:`${nc} circuits minimum (un par pièce conseillé)`],["Revêtement",{carrelage:"Carrelage",parquet:"Parquet / stratifié",souple:"Sol souple"}[a.rev]]],
     prod,
-    elec:["Circuit dédié selon la puissance totale (NF C 15-100) : ≤ 1 700 W → 1,5 mm² / 16 A ; ≤ 3 400 W → 2,5 mm² / 25 A ; ≤ 4 200 W → 4 mm² / 32 A ; ≤ 5 400 W → 6 mm² / 40 A","Différentiel 30 mA","Salle de bain : grille ou tresse de masse reliée à la terre","Thermostat avec sonde de sol sur le même circuit"],
+    elec:["Circuit dédié selon la puissance totale (NF C 15-100) : ≤ 1 700 W → 1,5 mm² / 16 A ; ≤ 3 400 W → 2,5 mm² / 20 A ; ≤ 4 200 W → 4 mm² / 25 A ; ≤ 5 400 W → 6 mm² / 32 A","Différentiel 30 mA","Salle de bain : grille ou tresse de masse reliée à la terre","Thermostat avec sonde de sol sur le même circuit"],
     notes,warns};
   },
   problems:[
@@ -1116,7 +1119,7 @@ const KITS={
        inc:["Unité extérieure","Module intérieur / unités intérieures","Commande ou thermostat d'origine"]},
   groups:[
    ["Électricité",[["Disjoncteur courbe C ou D, calibre selon notice","1","N"],["Interrupteur différentiel 30 mA type F (A au minimum)","1","N"],["Interrupteur-sectionneur extérieur IP65","1","N"],[(a.compteur==="tri"?"Câble U1000 R2V 5G (3 phases + neutre + terre)":"Câble U1000 R2V 3G (phase + neutre + terre)")+" — alimentation, section selon le calibre : 20 A → 2,5 mm², 25 A → 4 mm², 32 A → 6 mm², 40 A → 10 mm²","longueur + 10 %","N"],["Câble de liaison / bus entre unités (type selon notice)","longueur","N"],["Gaine ICTA (Ø 20 pour 3 fils de 2,5 mm², Ø 25 pour 3 fils de 6 mm²) ou goulotte pour le passage intérieur","longueur","N"],["Fourreau TPC rouge + grillage avertisseur si enterré","longueur","C"],["Disjoncteur dédié pour l'appoint électrique","1","C"],["Parafoudre (supplémentaire si unité à plus de 10 m du tableau)","1","C"]]],
-   ...(bb?[["Hydraulique",[["Flexibles anti-vibratiles départ / retour","2","N"],["Vannes d'isolement","2","N"],["Filtre à tamis ou pot à boue magnétique","1","C"],["Vase d'expansion (si non intégré)","1","C"],...(a.energie==="neuf"?[["Émetteurs à créer : plancher chauffant eau (collecteurs, tubes) ou radiateurs basse température","selon étude","N"],["Inhibiteur de corrosion (réseau neuf)","1","C"]]:[["Désembouage du réseau existant + inhibiteur","1 + 1","N"]]),["Disconnecteur de remplissage","1","C"]]]]:[["Frigorifique",[["Liaisons frigorifiques cuivre isolées (diamètres selon puissance)","longueur","N"],["Goulotte de finition + coudes + traversée de mur","longueur","C"]]]]),
+   ...(bb?[["Hydraulique",[["Flexibles anti-vibratiles départ / retour","2","N"],["Vannes d'isolement","2","N"],["Filtre à tamis ou pot à boue magnétique","1","C"],["Vase d'expansion (si non intégré)","1","C"],...(a.energie==="neuf"?[["Émetteurs à créer : plancher chauffant eau (collecteurs, tubes) ou radiateurs basse température","selon étude","N"],["Inhibiteur de corrosion (réseau neuf)","1","C"]]:[["Désembouant (réseau existant)","1","N"],["Inhibiteur de corrosion","1","N"]]),["Disconnecteur de remplissage CA (obligatoire NF EN 1717)","1","N"]]]]:[["Frigorifique",[["Liaisons frigorifiques cuivre isolées (diamètres selon puissance)","longueur","N"],["Goulotte de finition + coudes + traversée de mur","longueur","C"]]]]),
    ["Pose",[["Socle au sol ou supports muraux","1","N"],["Plots anti-vibratiles","4","C"],["Évacuation des condensats (tuyau, cordon chauffant si zone froide)","1","C"],["Thermostat d'ambiance (filaire, radio ou connecté)","1","O"]]]
   ]};},
  pacaa(a,r){const n=+a.pieces||1,gain=a.pose==="combles"&&n>=3,ecsN=a.ecs==="chaud"?"N":a.ecs==="aucune"?"N":a.ecs==="cumulus"?"O":"—";return{
@@ -1130,7 +1133,7 @@ const KITS={
    ["Pose et finition",[["Supports muraux / socle + plots anti-vibratiles","1","N"],["Goulotte + angles + traversée de mur","longueur","C"],["Mastic / bouchon de traversée","1","C"]]]
   ]};},
  clim(a,r){const multi=a.pieces!=="p1",LD=r&&r.liai?r.liai:"1/4 – 3/8 ou 1/4 – 1/2 selon puissance";return{
-  kit:{t:a.ext==="non"?"Climatiseur monobloc sans unité extérieure + kit de traversée de mur":multi?"Pack multi-split (unité extérieure + unités intérieures)":"Kit mono-split prêt à poser (liaisons pré-chargées à raccords rapides si disponible)",inc:["Unité(s) intérieure(s) + télécommande(s)","Unité extérieure","Liaisons pré-chargées (kit prêt à poser uniquement)"]},
+  kit:{t:a.ext==="non"?"Climatiseur monobloc sans unité extérieure + kit de traversée de mur":multi?"Pack multi-split (unité extérieure + unités intérieures)":"Kit mono-split (liaisons pré-chargées à raccords rapides si disponible ; mise en service par un professionnel avec attestation de capacité)",inc:["Unité(s) intérieure(s) + télécommande(s)","Unité extérieure","Liaisons pré-chargées (kit prêt à poser uniquement)"]},
   groups:[
    [a.projet==="remp"?"Électricité (circuit existant à vérifier)":"Électricité (création)",[["Disjoncteur dédié (calibre selon notice)","1",a.projet==="remp"?"O":"N"],["Interrupteur différentiel 30 mA type F (A au minimum)","1",a.projet==="remp"?"C":"N"],["Interrupteur-sectionneur extérieur","1","N"],["Câble U1000 R2V 3G (phase + neutre + terre) — alimentation, section selon le calibre : 16 A → 1,5 mm², 20 A → 2,5 mm², 25 A → 4 mm², 32 A → 6 mm² (5G en triphasé)","longueur + 10 %",a.projet==="remp"?"O":"N"],["Câble de liaison entre unités (souvent 4G1,5, selon notice)","longueur","N"],["Gaine ICTA Ø 20 (3 fils de 2,5 mm² ; Ø 25 en 4 ou 6 mm²) ou goulotte en apparent","longueur","N"],["Boîte de dérivation étanche","1","C"]]],
    ["Frigorifique et condensats",[[a.projet==="remp"?"Liaisons cuivre isolées neuves "+LD+" (si les anciennes ne sont pas validées par le frigoriste)":"Liaisons cuivre isolées "+LD,multi?"1 par unité intérieure":"1",a.projet==="remp"?"C":"N"],["Tuyau d'évacuation des condensats","longueur","N"],["Pompe de relevage (si pas d'écoulement naturel)","1 par unité","C"]]],
@@ -1169,25 +1172,27 @@ const KITS={
   const cet=a.type==="thermo"&&a.place!=="evier";return{
   kit:{t:cet?"Chauffe-eau thermodynamique + kit de raccordement":"Chauffe-eau + kit de raccordement (groupe de sécurité, raccords diélectriques)",inc:["Chauffe-eau","Groupe de sécurité","Raccords diélectriques"]},
   groups:[
-   ["Plomberie",[["Groupe de sécurité (obligatoire) + siphon","1 + 1","N"],["Raccords diélectriques (manchons)","2","N"],["Réducteur de pression (si plus de 3 bar)","1","C"],["Flexibles ou tubes de raccordement","2","N"],["Vanne d'arrêt","1","C"]]],
+   ["Plomberie",[["Groupe de sécurité NF (obligatoire)","1","N"],["Siphon d'évacuation du groupe de sécurité","1","N"],["Raccords diélectriques (manchons)","2","N"],["Réducteur de pression (si plus de 3 bar)","1","C"],["Flexibles ou tubes de raccordement","2","N"],["Vanne d'arrêt","1","C"]]],
    ...(a.projet==="neuf"?[["Eau (création)",[["Alimentation eau froide + départ eau chaude (PER ou multicouche) + raccords","longueur","N"],["Évacuation du groupe de sécurité raccordée aux eaux usées (siphon + PVC Ø 32)","1","N"]]]]:[["Dépose",[["Tuyau de vidange de l'ancien ballon","1","C"]]]]),
-   [a.projet==="neuf"?"Électricité (création)":"Électricité (circuit existant à vérifier)",[["Disjoncteur divisionnaire 20 A courbe C","1",a.projet==="neuf"?"N":"O"],["Câble U1000 R2V 3G2,5 (ou fils H07V-U 2,5 mm²)","longueur",a.projet==="neuf"?"N":"O"],["Gaine ICTA Ø 20 (3 fils de 2,5 mm²) — obligatoire si fils H07V","longueur",a.projet==="neuf"?"N":"O"],["Interrupteur différentiel 30 mA (si plus de place sur un différentiel existant)","1",a.projet==="neuf"?"C":"O"],["Contacteur jour / nuit (heures creuses)",a.hc==="oui"?"1":"—",a.hc==="oui"?(a.projet==="neuf"?"N":"C"):"O"],["Disjoncteur 2 A pour la commande du contacteur",a.hc==="oui"?"1":"—",a.hc==="oui"?(a.projet==="neuf"?"N":"C"):"O"],["Boîtier de sortie de câble","1",a.projet==="neuf"?"N":"C"]]],
+   [a.projet==="neuf"?"Électricité (création)":"Électricité (circuit existant à vérifier)",[["Disjoncteur divisionnaire 20 A courbe C","1",a.projet==="neuf"?"N":"O"],["Câble U1000 R2V 3G2,5 (ou fils H07V-U 2,5 mm²)","longueur",a.projet==="neuf"?"N":"O"],["Gaine ICTA Ø 20 (3 fils de 2,5 mm²) — obligatoire si fils H07V","longueur",a.projet==="neuf"?"N":"O"],["Interrupteur différentiel 30 mA (si plus de place sur un différentiel existant)","1",a.projet==="neuf"?"C":"O"],...(cet?[]:[["Contacteur jour / nuit (heures creuses)",a.hc==="oui"?"1":"—",a.hc==="oui"?(a.projet==="neuf"?"N":"C"):"O"],["Disjoncteur 2 A pour la commande du contacteur",a.hc==="oui"?"1":"—",a.hc==="oui"?(a.projet==="neuf"?"N":"C"):"O"]]),["Boîtier de sortie de câble","1",a.projet==="neuf"?"N":"C"]]],
    ["Pose",[[a.place==="sol"?"Socle ou trépied":"Étrier / fixations murales adaptées au support","1","N"],...(cet?[["Gaines isolées Ø 160 + grilles (si raccordé à l'extérieur)","selon longueur","C"],["Évacuation des condensats","1","N"]]:[]),["Anode ou résistance de rechange","1","O"]]],
    ["Appoint",[["Petit ballon d'appoint 10 à 30 L pour un point d'eau éloigné","1","O"],["Chauffe-eau instantané sous évier (sans réserve)","1","O"]]]
   ]};},
- vmc(a){const df=r=>r;const dbl=a.obj==="air"&&a.log==="maison"&&a.combles==="oui";return{
+ vmc(a){const dbl=a.obj==="air"&&a.log==="maison"&&a.combles==="oui";const pp=Math.min(6,Math.max(1,+a.pp||3)),nbx={p3:3,p4:4,p5:4}[a.humides]||3;return{
   kit:{t:dbl?"Kit VMC double flux (caisson + bouches + gaines isolées)":"Kit VMC complet (groupe + bouches cuisine / SdB / WC + manchettes)",inc:["Groupe d'extraction"+(dbl?" avec échangeur":""),"Bouches d'extraction"+(dbl?" et d'insufflation":""),"Manchettes / manchons de bouche","Gaines (selon kit)"]},
   groups:[
    ["Réseau d'air",[["Gaine souple isolée Ø 80 (bouches SdB / WC)","selon longueurs","N"],["Gaine souple isolée Ø 125 (bouche cuisine)","selon longueur","N"],["Gaine plate ou rigide PVC (passages étroits : faux plafond, plancher)","selon besoin","O"],["Colliers de serrage + ruban adhésif aluminium","1 lot","N"],["Sortie de toiture ou chapeau de rejet + gaine de rejet isolée","1","N"],["Suspentes / kit de suspension du groupe","1","C"]]],
-   ["Entrées d'air",[["Entrées d'air "+(a.obj==="prix"?"autoréglables":"hygroréglables")+" (pièces sèches)","1 par menuiserie","N"],["Manchons acoustiques (zone bruyante)","selon besoin","O"]]],
+   ...(dbl?[["Insufflation",[["Bouches d'insufflation (séjour + chambres)",String(pp+1),"N"],["Gaine isolée Ø 80 / Ø 90 (insufflation)","longueur","N"],["Gaines isolées Ø 160 prise d'air neuf + rejet","longueur","N"],["Bouchons d'obturation des entrées d'air existantes",String(pp+1),"C"]]]]:
+     [["Entrées d'air",[["Entrées d'air "+(a.obj==="prix"?"autoréglables":"hygroréglables")+" (pièces principales : 2 au séjour, 1 par chambre)",String(pp+1),"N"],["Manchons acoustiques (zone bruyante)","selon besoin","O"]]]]),
+   ["Extraction",[["Bouches d'extraction "+(a.obj==="prix"?"autoréglables":"hygroréglables")+" (cuisine, SdB, WC) — si non fournies avec le groupe",String(nbx),"C"],["Manchettes / manchons de bouche",String(nbx),"C"]]],
    ["Électricité",[["Disjoncteur 2 A (circuit spécialisé)","1","N"],["Câble R2V 3G1,5 (alimentation du groupe)","longueur","N"],["Câble 4G1,5 pour la commande grande vitesse","longueur","C"],["Gaine ICTA Ø 16 (Ø 20 si 4 fils pour la commande 2 vitesses) — descente vers l'interrupteur","longueur","N"],["Boîte d'encastrement pour l'interrupteur","1","N"],["Boîte de dérivation (combles)","1","C"],["Interrupteur VMC 2 vitesses (ou cordelette / temporisé)","1","C"],["Parafoudre (circuit permanent)","1","O"]]],
    ...(dbl?[["Double flux",[["Filtres de rechange","1 jeu","C"],["Évacuation des condensats + siphon","1","N"],["Silencieux / pièges à son","2","O"]]]]:[])
   ]};},
- pv(a){const kit=a.obj==="kit";const micro=a.ombre!=="non"||a.orient==="eo";const hyb=!micro&&a.batt==="oui";
+ pv(a,r,Q){const kit=a.obj==="kit";const N=(Q&&Q.N)||1,cro=String(2*N+2),rails=String(Math.ceil(N*2*1.15/4.2)),pm=String(2*N);const micro=a.ombre!=="non"||a.orient==="eo";const hyb=!micro&&a.batt==="oui";
   const fix={
-   tuile:[["Crochets de toit inox réglables (1 tous les 1,2 m environ, selon l'étude au vent et à la neige)","selon calepinage","N"],["Rails aluminium + éclisses de jonction","selon calepinage","N"],["Pinces milieu et pinces d'extrémité","selon panneaux","N"],["Tuiles de remplacement / ardoisier pour les tuiles cassées","quelques unités","C"]],
-   ardoise:[["Crochets ardoise + plaques d'étanchéité (abergements)","selon calepinage","N"],["Rails aluminium + éclisses","selon calepinage","N"],["Pinces milieu et d'extrémité","selon panneaux","N"]],
-   bac:[["Brides ou pontets pour bac acier (selon profil de tôle)","selon calepinage","N"],["Vis autoperceuses + rondelles EPDM","1 lot","N"],["Rails courts ou mini-rails","selon panneaux","N"],["Pinces milieu et d'extrémité","selon panneaux","N"]],
+   tuile:[["Crochets de toit inox réglables (≈ 1 tous les 1,2 m, selon l'étude au vent et à la neige)",cro,"N"],["Rails aluminium 4,2 m (2 rails par rangée) + éclisses de jonction",rails,"N"],["Pinces milieu",pm,"N"],["Pinces d'extrémité (4 par rangée)","4","N"],["Tuiles de remplacement / ardoisier pour les tuiles cassées","quelques unités","C"]],
+   ardoise:[["Crochets ardoise + plaques d'étanchéité (abergements)",cro,"N"],["Rails aluminium 4,2 m + éclisses",rails,"N"],["Pinces milieu",pm,"N"],["Pinces d'extrémité (4 par rangée)","4","N"]],
+   bac:[["Brides ou pontets pour bac acier (selon profil de tôle)",cro,"N"],["Vis autoperceuses + rondelles EPDM","1 lot","N"],["Mini-rails (2 par panneau)",String(2*N),"N"],["Pinces milieu",pm,"N"],["Pinces d'extrémité (4 par rangée)","4","N"]],
    plat:[["Supports triangulés ou bacs lestés inclinés 10 à 15°","1 par panneau","N"],["Lests (béton) selon note de calcul au vent","selon étude","N"],["Tapis de protection de l'étanchéité","1 par appui","N"]],
    sol:[["Structure au sol (pieux ou lestée) ou kit carport / abri","1","N"],["Gaine TPC rouge + grillage avertisseur pour la tranchée","longueur","N"]]
   }[a.toit||"tuile"];
@@ -1197,7 +1202,7 @@ const KITS={
    ["Raccordement",[["Circuit dédié 2,5 mm² / 20 A avec différentiel 30 mA (pas de prise ordinaire partagée)","1","N"],["Socle de raccordement adapté au kit (notice fabricant)","1","N"],["Support (sol, balcon, mur) + fixations","1","N"]]],
    ["Domotique et supervision",[["Prise ou compteur connecté pour suivre la production","1","O"]]]
   ]:[
-   ["Panneau et onduleur",[["Panneaux (même modèle, même série) — vérifier l'éligibilité bas carbone pour la TVA 5,5 %","selon kWc","N"],[micro?"Micro-onduleurs (1 pour 1, 2 ou 4 panneaux selon modèle)":hyb?"Onduleur hybride (monophasé ou triphasé selon compteur)":"Onduleur string (puissance ≈ 0,8 à 1 × la puissance crête)",micro?"selon panneaux":"1","N"],...(micro?[["Câble de bus AC du fabricant + bouchons et outils de déconnexion","longueur","N"]]:[]),...(a.batt==="oui"?[["Batterie lithium LFP compatible (capacité ≈ consommation du soir)","1","N"],["Câble de communication batterie / onduleur","1","N"]]:[])]],
+   ["Panneau et onduleur",[["Panneaux (même modèle, même série) — vérifier l'éligibilité bas carbone pour la TVA 5,5 %","1 par panneau","N"],[micro?"Micro-onduleurs (1 pour 1, 2 ou 4 panneaux selon modèle)":hyb?"Onduleur hybride (monophasé ou triphasé selon compteur)":"Onduleur string (puissance ≈ 0,8 à 1 × la puissance crête)",micro?"1 par panneau":"1","N"],...(micro?[["Câble de bus AC du fabricant + bouchons et outils de déconnexion","longueur","N"]]:[]),...(a.batt==="oui"?[["Batterie lithium LFP compatible (capacité ≈ consommation du soir)","1","N"],["Câble de communication batterie / onduleur","1","N"]]:[])]],
    ["Système de montage",[...fix,["Câble cuivre vert-jaune 6 mm² + cosses pour la liaison équipotentielle des structures","longueur","N"]]],
    ["Câble et connectique",[...(micro?[]:[["Câble solaire H1Z2Z2-K 4 ou 6 mm² rouge + noir (double isolation, UV)","longueur","N"]]),["Connecteurs MC4 mâle / femelle — même fabricant et même modèle que ceux des panneaux","1 lot","N"],["Câble AC U1000 R2V (section selon intensité et longueur, chute de tension ≤ 1 % conseillée)","longueur","N"],["Gaine ICTA / fourreau TPC / goulotte + traversée de toiture étanche","longueur","N"],["Colliers UV inox ou clips de câble sous panneaux","1 lot","C"]]],
    ["Coffret photovoltaïque",[...(micro?[]:[["Coffret DC : interrupteur-sectionneur DC + parafoudre DC (fusibles si plus de 2 chaînes en parallèle)","1","N"]]),["Coffret AC : disjoncteur + différentiel 30 mA (type selon notice : A ou B) + parafoudre AC si exigé","1","N"],["Disjoncteur dédié au tableau (calibre selon l'onduleur)","1","N"],["Étiquettes de signalisation photovoltaïque (coffrets, tableau, compteur, coupure pompiers)","1 lot","N"]]],
@@ -1216,11 +1221,11 @@ const KITS={
    ["Côté AC",[["Coffret AC : disjoncteur + différentiel 30 mA (type selon notice) + parafoudre AC si exigé","1","N"],["Disjoncteur dédié au tableau","1","N"],["Câble AC U1000 R2V (≤ 1 % de chute de tension)","longueur","N"],["Étiquettes de signalisation photovoltaïque","1 lot","N"]]],
    ["Batterie et mesure",[...(hyb||ac||/batterie/i.test(r.title)?[["Batterie LFP compatible (même marque que l'onduleur le plus souvent)","1",a.batt==="oui"||a.projet==="ajout"?"N":"O"],["Câble de communication batterie / onduleur","1",a.batt==="oui"||a.projet==="ajout"?"N":"O"]]:[]),["Compteur ou tore de mesure sur l'arrivée générale","1",hyb||ac?"N":"C"],["Passerelle / clé Wi-Fi de supervision","1","C"]]]
   ]};},
- irve(a){const prise=a.km==="k1";return{
+ irve(a){const prise=a.km==="k1",tri11=!prise&&a.compteur==="tri"&&a.km==="k3";return{
   kit:{t:prise?"Kit prise renforcée 3,7 kW (prise + support)":"Borne murale + pied de fixation (option)",inc:[prise?"Prise renforcée":"Borne","Support mural"]},
   groups:[
-   ["Électricité",[[prise?"Disjoncteur 20 A + câble R2V 3G2,5":"Disjoncteur selon notice + câble R2V de section adaptée","1 + longueur","N"],["Interrupteur différentiel 30 mA dédié : type "+(a.compteur==="tri"?"B (triphasé)":"A ou F (monophasé)"),"1","N"],["Gestionnaire de puissance / délesteur","1","C"],["Parafoudre","1","O"]]],
-   ["Pose",[[a.lieu==="ext"?"Fourreau TPC rouge (enterré) + grillage avertisseur":(prise?"Gaine ICTA Ø 20 (3 fils de 2,5 mm²)":"Gaine ICTA Ø 25 (3 fils de 6 mm²)")+" en encastré, ou tube IRL en apparent","longueur","N"],["Boîte de dérivation / de raccordement","1","C"],["Pied de fixation",a.lieu==="ext"?"1":"—",a.lieu==="ext"?"C":"O"],["Câble de recharge type 2 (si non attaché)","1","O"]]]
+   ["Électricité",[[prise?"Disjoncteur 20 A courbe C":tri11?"Disjoncteur 4P 20 A courbe C (selon notice)":"Disjoncteur 32 A courbe C (selon notice)","1","N"],[prise?"Câble R2V 3G2,5":tri11?"Câble R2V 5G (section selon notice et longueur)":"Câble R2V 3G6 (3G10 si grande longueur)","longueur","N"],["Interrupteur différentiel 30 mA dédié : type B, ou type A / F si la borne intègre la détection 6 mA DC (voir notice)","1","N"],["Gestionnaire de puissance / délesteur","1","C"],["Parafoudre","1","O"]]],
+   ["Pose",[[a.lieu==="ext"?"Fourreau TPC rouge (enterré) + grillage avertisseur":(prise?"Gaine ICTA Ø 20 (3 fils de 2,5 mm²)":tri11?"Gaine ICTA Ø 32 (câble 5G)":"Gaine ICTA Ø 25 (3 fils de 6 mm²)")+" en encastré, ou tube IRL en apparent","longueur","N"],["Boîte de dérivation / de raccordement","1","C"],["Pied de fixation",a.lieu==="ext"?"1":"—",a.lieu==="ext"?"C":"O"],["Câble de recharge type 2 (si non attaché)","1","O"]]]
   ]};},
  prot(a,r){const KV=Object.fromEntries((r&&r.kv)||[]),cal=KV["Disjoncteur"]||"",sec=(KV["Section"]||"").replace(/\s*mm²/,""),dty=((KV["Différentiel 30 mA"]||"").match(/^[A-Z]+/)||["A"])[0],gn={"1,5":"16","2,5":"20","4":"25","6":"25","10":"32"}[sec]||"20";const map={plaque:"Sortie de câble 32 A",ll:"Prise 16 A dédiée (étiquetée)",four:"Prise 16 A dédiée ou sortie de câble",ce:"Contacteur jour / nuit + sortie de câble",vmc:"Boîtier de raccordement VMC",rad:"Sorties de câble",plancher:"Thermostat avec sonde de sol",volets:"Inverseurs de volet",congel:"Prise 16 A dédiée",pac:"Interrupteur-sectionneur extérieur",irve:"Prise renforcée ou borne",ext:"Prises et boîtiers IP44 / IP55",ecl:"Boîtes DCL",prises:"Prises 2P+T 16 A"};return{
   kit:{t:"Tableau pré-équipé / pré-câblé (rangées + différentiels + peignes)",inc:["Coffret 13 modules par rangée","Interrupteurs différentiels 30 mA","Disjoncteurs","Peignes et bornier de terre"]},
@@ -2064,7 +2069,7 @@ Object.assign(KITS,{
   ["Raccordement",[["Robinets d'arrêt (sous lavabo / évier)","2","C"],["Flexibles inox (si non fournis)","2","N"],["Raccords excentrés + rosaces",a.pose==="mural"?"2":"—",a.pose==="mural"?"N":"O"],["Ruban PTFE / pâte d'étanchéité","1","C"]]],
   ["Selon le poste",[["Ensemble de douche (barre, flexible, douchette)",a.poste==="douche"||a.poste==="bain"?"1":"—",a.poste==="douche"||a.poste==="bain"?"C":"O"],["Bonde / vidage clic-clac",a.poste==="lavabo"?"1":"—",a.poste==="lavabo"?"C":"O"],["Réducteur de pression",a.pression==="forte"?"1":"—",a.pression==="forte"?"N":"O"]]]]}),
  wc:a=>({kit:{t:a.type==="suspendu"?"Pack bâti-support + cuvette suspendue + plaque de commande":"Pack WC complet (cuvette + réservoir + mécanisme + abattant)",inc:["Cuvette","Réservoir / bâti","Mécanisme","Abattant"]},groups:[
-  ["Raccordement",[["Pipe ou manchon WC Ø 100","1","N"],["Robinet d'arrêt + flexible","1 + 1","N"],["Kit de fixation au sol / au mur","1","N"],["Mastic sanitaire","1","C"]]],
+  ["Raccordement",[["Pipe ou manchon WC Ø 100","1","N"],["Robinet d'arrêt WC","1","N"],["Flexible d'alimentation WC","1","N"],["Kit de fixation au sol / au mur","1","N"],["Mastic sanitaire","1","C"]]],
   ["Selon l'installation",[["Plaques de plâtre hydrofuges (habillage du bâti)",a.type==="suspendu"?"selon surface":"—",a.type==="suspendu"?"N":"O"],["Broyeur + alimentation électrique avec terre",a.type==="broyeur"||a.evac==="loin"?"1":"—",a.type==="broyeur"||a.evac==="loin"?"N":"O"],["Barre d'appui",a.pmr==="oui"?"1":"—",a.pmr==="oui"?"C":"O"]]]]}),
  douche:a=>({kit:{t:a.type==="italienne"?"Kit receveur à carreler + siphon + étanchéité":a.type==="receveur"?"Receveur + bonde + paroi":"Baignoire + vidage + tablier",inc:a.type==="italienne"?["Receveur à carreler ou forme de pente","Siphon / caniveau","Kit d'étanchéité"]:["Receveur ou baignoire","Bonde / vidage"]},groups:[
   ["Étanchéité",[["SPEC (résine ou natte) + bandes d'angle",a.type==="baignoire"?"pourtour":"zone douche","N"],["Mastic sanitaire silicone anti-moisissure","1","N"]]],
@@ -2092,7 +2097,7 @@ Object.assign(KITS,{
   ["Outillage",[[{per:"Pince à glissement ou sertisseuse",multi:"Sertisseuse + mâchoires au bon profil",cuivre:"Chalumeau, brasure, décapant"}[a.mat],"1","C"],["Coupe-tube / ébavureur","1","C"],["Cintreuse (multicouche, cuivre)",a.mat==="per"?"—":"1",a.mat==="per"?"O":"C"]]],
   ["Protection",[["Vanne d'arrêt par départ / nourrice",a.projet==="neuf"?"1 lot":"1","N"],["Manchon isolant (eau chaude, local froid)","longueur","C"]]]]}),
  evac:a=>({kit:{t:"Lot évacuation PVC (tube + raccords + colle)",inc:["Tube PVC","Coudes, tés","Colle + décapant"]},groups:[
-  ["Évacuation",[["Tube PVC Ø "+{lavabo:32,evier:40,bain:40,wc:100,groupe:50}[a.app],"longueur + 10 %","N"],["Coudes 45° / 87°30, tés, manchons","selon tracé","N"],["Décapant + colle PVC","1 + 1","N"],["Colliers de fixation","selon longueur","N"]]],
+  ["Évacuation",[["Tube PVC Ø "+{lavabo:32,evier:40,bain:40,wc:100,groupe:50}[a.app],"longueur + 10 %","N"],["Coudes 45° / 87°30, tés, manchons","selon tracé","N"],["Décapant PVC","1","N"],["Colle PVC","1","N"],["Colliers de fixation","selon longueur","N"]]],
   ["Accessoires",[["Siphon",a.app==="lavabo"||a.app==="evier"?"1":"—",a.app==="lavabo"||a.app==="evier"?"N":"O"],["Clapet aérateur",a.vent==="non"?"1":"—",a.vent==="non"?"C":"O"],["Bouchon de dégorgement / tampon de visite","1","C"]]]]}),
  protec:a=>({kit:{t:"Ensemble prêt à poser (organe + vannes)",inc:["Organe de protection","Vannes d'isolement"]},groups:[
   ["Installation",[["Vannes d'isolement amont / aval","2","N"],["Filtre à tamis en amont","1","C"],["Manomètre","1","C"],["Entonnoir de vidange raccordé à l'égout",a.besoin==="remplissage"?"1":"—",a.besoin==="remplissage"?"N":"O"],["By-pass (adoucisseur)",a.besoin==="calcaire"?"1":"—",a.besoin==="calcaire"?"N":"O"]]]]}),
@@ -2196,12 +2201,12 @@ const META={
  clim:{i:"snow",sub:"Split · Multi-split · Gainable",key:"Différentiel type F",specs:[["Différentiel 30 mA","Type F recommandé"],["Liaison unités","Câble selon notice"],["Fluide","Attestation de capacité"],["Condensats","Évacuation ou pompe"]]},
  chauffage:{i:"rad",sub:"Rayonnant · Inertie · Sèche-serviettes",key:"≤ 3 500 W : 1,5 mm² / 16 A",specs:[["≤ 3 500 W","1,5 mm² · 16 A"],["≤ 4 500 W","2,5 mm² · 20 A"],["≤ 5 750 W","4 mm² · 25 A"],["Raccordement","Sortie de câble"],["Pilotage","Fil pilote 6 ordres"]]},
  plancheau:{i:"waves",sub:"Tube PER-BAO · Collecteur · Régulation",key:"Sol : 28 °C maxi en surface",norm:"NF DTU 65.14",specs:[["Pas de pose","10 à 20 cm"],["Tube","PER-BAO Ø 16"],["Boucle","≈ 100 m maxi"],["Eau au départ","30 à 45 °C"]]},
- plancher:{i:"waves",sub:"Sous chape · Natte · Film",key:"≤ 1 700 W : 1,5 mm² / 16 A",specs:[["≤ 1 700 W","1,5 mm² · 16 A"],["≤ 3 400 W","2,5 mm² · 25 A"],["≤ 4 200 W","4 mm² · 32 A"],["≤ 5 400 W","6 mm² · 40 A"],["Thermostat","Sonde de sol"]]},
+ plancher:{i:"waves",sub:"Sous chape · Natte · Film",key:"≤ 1 700 W : 1,5 mm² / 16 A",specs:[["≤ 1 700 W","1,5 mm² · 16 A"],["≤ 3 400 W","2,5 mm² · 20 A"],["≤ 4 200 W","4 mm² · 25 A"],["≤ 5 400 W","6 mm² · 32 A"],["Thermostat","Sonde de sol"]]},
  ecs:{i:"drop",sub:"Électrique · Thermodynamique",key:"2,5 mm² / 20 A",specs:[["Circuit","2,5 mm² · 20 A"],["Commande HC","1,5 mm² · 2 A"],["Plomberie","Groupe de sécurité"],["Raccords","Diélectriques"]]},
  vmc:{i:"wind",sub:"Autoréglable · Hygro · Double flux",key:"1,5 mm² / 2 A",specs:[["Circuit","1,5 mm² · 2 A"],["Débits","Arrêté 24/03/1982"],["Hotte","Jamais sur la VMC"],["Fonctionnement","Permanent"],["Parafoudre","Recommandé"],["Gaines","Isolées Ø 80 / 125"]]},
  pv:{i:"sun",sub:"Autoconsommation · Revente",key:"Guide UTE C 15-712",specs:[["Câble DC","Solaire 6 mm²"],["Connecteurs","MC4 même marque"],["Guide","UTE C 15-712"],["Mise en service","Consuel"]]},
  onduleur:{i:"zap",sub:"String · Hybride · Micro · Site isolé",key:"Guide UTE C 15-712-1",specs:[["Ombre / plusieurs pans","Micro-onduleurs"],["Batterie","Hybride ou couplage AC"],["Différentiel","Type selon notice (A, B)"],["Site isolé","Onduleur-chargeur + batterie"]]},
- irve:{i:"plug",sub:"Prise renforcée · Borne 7–22 kW",key:"Diff. A/F mono, B tri",specs:[["Prise renforcée","2,5 mm² · 20 A"],["Diff. monophasé","Type A ou F"],["Diff. triphasé","Type B"],["Au-delà de 3,7 kW","Installateur IRVE"]]},
+ irve:{i:"plug",sub:"Prise renforcée · Borne 7–22 kW",key:"Diff. B, ou A/F si détection 6 mA DC",specs:[["Prise renforcée","2,5 mm² · 20 A"],["Borne avec détection 6 mA DC","Diff. type A ou F"],["Borne sans détection","Diff. type B"],["Au-delà de 3,7 kW","Installateur IRVE"]]},
  eclco:{i:"bulb",sub:"Micromodule · Va-et-vient sans fil · Variation",key:"Neutre ou compensateur LED",specs:[["Circuit","1,5 mm² · 16 A"],["Points lumineux","8 maxi par circuit"],["Sans neutre","Compensateur LED"],["Variation","LED dimmable"]]},
  priseco:{i:"socket",sub:"Prise 16 A · Sortie fil pilote · Mesure",key:"16 A · 3 680 W maxi",specs:[["Prise connectée","16 A · 3 680 W"],["1,5 mm² · 16 A","8 prises maxi"],["2,5 mm² · 20 A","12 prises maxi"],["Radiateur","Sortie de câble fil pilote"]]},
  voletco:{i:"blinds",sub:"Récepteur · Centralisation · Box",key:"Courant moteur ≤ récepteur",specs:[["Circuit","1,5 mm² · 16 A dédié"],["Tyxia 5630","1 A · 30 Nm"],["Tyxia 5730","2 A · 80 Nm"],["Moteur radio","Rester dans la marque"]]},
@@ -2660,12 +2665,335 @@ Object.assign(META,{vdi:{i:"cable",sub:"Cat. 5e · 6 · 6a · Coaxial · Grade 2
 (()=>{const s=CATALOG.find(c=>c.id==="elec").subs,i=s.indexOf("com");s.splice(i<0?s.length:i+1,0,"vdi");})();
 
 
+
+/* ======================= FICHES MÉTIER COMPLÉMENTAIRES (alignées sur les rayons Téréva) =======================
+   Électricité : salle de bain, mise à la terre, détecteurs de fumée, alarme, interphone / visiophone.
+   Sanitaire : évier et cuisine. Plomberie : cuivre et brasure, pompe de relevage.
+   Chauffage : chauffe-eau solaire. */
+Object.assign(CATS,{
+sdbelec:{
+ name:"Électricité de salle de bain",
+ questions:[
+  {id:"piece",q:"Équipement de la pièce d'eau ?",opts:[["bain","Baignoire"],["receveur","Douche avec receveur"],["italienne","Douche à l'italienne (sans receveur)"]]},
+  {id:"app",q:"Que faut-il installer ?",opts:[["ecl","Éclairage (plafonnier, spots, miroir)"],["prise","Prise de courant"],["ssv","Sèche-serviettes / chauffage"],["ce","Chauffe-eau"],["vmc","Extracteur / bouche VMC"]]},
+  {id:"vol",q:"Où, par rapport à la douche ou à la baignoire ?",opts:[["v0","Dans le bac (volume 0)"],["v1","Au-dessus du bac, jusqu'à 2,25 m (volume 1)"],["v2","À moins de 0,60 m du bac (volume 2)"],["hv","Plus loin (hors volumes)"]]},
+  {id:"projet",q:"Projet ?",opts:[["neuf","Neuf / rénovation complète"],["renov","Ajout dans l'existant"]]}
+ ],
+ example:{piece:"receveur",app:"ecl",vol:"v2",projet:"renov"},
+ rec(a){
+  const notes=[],warns=[],prod=[];let title,why,ok=true,ip,classe;
+  const V={v0:"volume 0",v1:"volume 1",v2:"volume 2",hv:"hors volumes"}[a.vol];
+  if(a.piece==="italienne")notes.push("Douche sans receveur : le volume 1 s'étend sur 1,20 m autour de la sortie d'eau fixe (pomme ou tête de douche) ; au-delà, on applique les règles du volume suivant.");
+  const T={
+   ecl:{v0:[0,"TBTS 12 V CA / 30 V CC, IPX7","Luminaire TBTS 12 V IPX7, transformateur de sécurité hors volumes"],v1:[1,"TBTS 12 V, IPX4 mini","Spot TBTS 12 V IPX4 (ou IPX5 si jet), transformateur de sécurité hors volumes 0, 1 et 2"],v2:[1,"Classe II, IPX4 mini","Luminaire ou spot classe II IPX4 (ou TBTS 12 V)"],hv:[1,"Classe I ou II, IP selon local","Luminaire courant ; IPX1 conseillé"]},
+   prise:{v0:[0,"Interdit",""],v1:[0,"Interdit",""],v2:[0,"Prise rasoir à transformateur de séparation uniquement","Prise rasoir avec transformateur de séparation (20 à 50 VA)"],hv:[1,"Prise 2P+T 16 A, protégée 30 mA","Prise 2P+T 16 A (à éclips), IP conseillé IPX4 près des points d'eau"]},
+   ssv:{v0:[0,"Interdit",""],v1:[0,"Interdit (sauf appareil TBTS 12 V)",""],v2:[1,"Classe II, IPX4 mini","Sèche-serviettes classe II IPX4 sur sortie de câble"],hv:[1,"Classe I ou II","Sèche-serviettes ou radiateur sur sortie de câble"]},
+   ce:{v0:[0,"Interdit",""],v1:[1,"Toléré si impossible ailleurs : chauffe-eau à accumulation, protégé 30 mA","Chauffe-eau électrique à accumulation (horizontal si faible hauteur)"],v2:[1,"Autorisé, protégé 30 mA","Chauffe-eau électrique (classe I relié à la terre)"],hv:[1,"Autorisé","Chauffe-eau électrique"]},
+   vmc:{v0:[0,"Interdit",""],v1:[1,"Extracteur TBTS 12 V ou classe II IPX4 selon la notice","Extracteur IPX4 (TBTS 12 V en volume 1 selon la notice)"],v2:[1,"Classe II, IPX4","Extracteur / bouche classe II IPX4"],hv:[1,"Autorisé","Extracteur ou bouche VMC"]}
+  }[a.app][a.vol];
+  ok=!!T[0];
+  const nom={ecl:"Éclairage",prise:"Prise",ssv:"Sèche-serviettes",ce:"Chauffe-eau",vmc:"Extracteur"}[a.app];
+  title=ok?`${nom} en ${V} : ${T[1]}`:`${nom} interdit en ${V}`;
+  why=ok?"Ce qui est admis dans ce volume selon la NF C 15-100 (partie 7-701, locaux contenant une baignoire ou une douche).":"La norme interdit cet appareil à cet endroit : le déplacer dans un volume où il est admis.";
+  if(ok&&T[2])prod.push(T[2]);
+  if(!ok){warns.push(`Interdit en ${V} : proposer ${a.app==="prise"?"une prise hors volumes (au-delà de 0,60 m du bac)":a.app==="ssv"?"un sèche-serviettes classe II en volume 2 ou hors volumes":"un emplacement plus éloigné du bac"}.`);}
+  if(a.app==="ecl"&&(a.vol==="v0"||a.vol==="v1"))prod.push("Transformateur de sécurité TBTS (hors volumes 0, 1 et 2)");
+  if(a.app==="ssv"&&ok)prod.push("Boîtier de sortie de câble (fil pilote si programmation)");
+  prod.push("Interrupteur différentiel 30 mA (tous les circuits de la salle de bain)");
+  if(a.projet==="neuf")notes.push("Équipement minimal (NF C 15-100) : 1 point d'éclairage et 1 prise 16 A hors volumes ; commande à l'extérieur des volumes ou interrupteur à tirette isolante.");
+  notes.push("Interrupteurs et prises : jamais dans les volumes 0, 1 et 2 (sauf prise rasoir en volume 2).");
+  warns.push("Couper le circuit au tableau et vérifier l'absence de tension avant toute intervention.");
+  return {title,why,normTitle:"NF C 15-100 · partie 7-701",
+   kv:[["Volume",V],["Ce qui est admis",T[1]],["Protection","30 mA sur tous les circuits de la pièce"],["Hauteur volume 1","2,25 m au-dessus du fond du bac"]],
+   prod,
+   elec:["Volume 0 : intérieur de la baignoire ou du receveur — TBTS 12 V CA (30 V CC) IPX7 uniquement","Volume 1 : au-dessus du volume 0 jusqu'à 2,25 m — TBTS 12 V, chauffe-eau à accumulation si impossible ailleurs","Volume 2 : 0,60 m autour du volume 1 (jusqu'à 3 m de hauteur) — classe II IPX4, prise rasoir à transformateur de séparation","Hors volumes : prises 16 A et interrupteurs","Liaison équipotentielle supplémentaire : canalisations métalliques, huisseries et bâti métallique reliés à la terre (2,5 mm² sous conduit ou 4 mm²)","Tous les circuits de la salle de bain protégés par un différentiel 30 mA"],notes,warns};
+ },
+ problems:[
+  {t:"Le différentiel saute quand on utilise la salle de bain",tags:["Disjoncte","Sécurité"],safety:1,ask:["Quel appareil était allumé ?","Humidité, condensation sur un luminaire ?"],causes:[["Eau dans un luminaire ou un boîtier","Traces d'eau, IP insuffisant","Remplacer par un appareil IPX4 / IPX5 adapté au volume"],["Sèche-serviettes ou chauffe-eau en défaut d'isolement","Déclenche à la mise en chauffe","Contrôle d'isolement, remplacement de la résistance"],["Prise mal placée (dans un volume)","Prise à moins de 0,60 m du bac","Déplacer hors volumes"]],prod:["Luminaire IPX4 / IPX5","Prise 2P+T IP44"]},
+  {t:"Picotements en touchant le robinet ou la baignoire",tags:["Sécurité"],safety:1,ask:["Baignoire ou tuyaux métalliques ?","Terre présente au tableau ?"],causes:[["Liaison équipotentielle absente ou coupée","Pas de conducteur vert / jaune sur les canalisations","Faire contrôler par un électricien : refaire la liaison équipotentielle"],["Appareil en défaut sans terre","Chauffe-eau ou sèche-serviettes","Couper le circuit, contrôle par un professionnel"]],prod:["Collier de liaison équipotentielle","Conducteur vert / jaune 4 mm²"]}
+ ]
+},
+terre:{
+ name:"Mise à la terre",
+ questions:[
+  {id:"projet",q:"Projet ?",opts:[["neuf","Construction neuve"],["renov","Logement existant (création ou amélioration)"],["controle","Contrôle / mesure"]]},
+  {id:"sol",q:"Terrain ?",opts:[["terre","Terre végétale, argile"],["sable","Sable, remblai"],["roche","Rocheux / sol sec"]]},
+  {id:"diff",q:"Différentiel de tête (disjoncteur de branchement) ?",opts:[["500","500 mA (cas courant)"],["300","300 mA"],["30","30 mA"]]}
+ ],
+ example:{projet:"renov",sol:"terre",diff:"500"},
+ rec(a){
+  const notes=[],warns=[],prod=[];const Rmax=Math.round(50/(+a.diff/1000));
+  let title,why;
+  if(a.projet==="neuf"){title="Boucle à fond de fouille + conducteur de terre";why="En construction neuve, la prise de terre se fait par une boucle de cuivre nu posée en fond de fouille, sous le béton de propreté, avant les fondations.";prod.push("Câble cuivre nu 25 mm² (boucle à fond de fouille)","Raccords de liaison / connecteurs à serrage","Barrette de coupure (mesure)","Conducteur de terre 16 mm² isolé vert / jaune");}
+  else if(a.projet==="controle"){title="Mesurer la résistance de terre";why=`Avec un différentiel de tête de ${a.diff} mA, la résistance de la prise de terre doit être au plus de ${Rmax} Ω (50 V ÷ ${+a.diff/1000} A) ; viser bien moins.`;prod.push("Contrôleur de terre / multifonction (méthode de boucle ou piquets)","Barrette de coupure accessible");}
+  else {title="Piquet de terre + barrette de coupure";why="Dans l'existant, un ou plusieurs piquets enfoncés verticalement relient l'installation à la terre ; on mesure ensuite la résistance obtenue.";prod.push("Piquet de terre ≥ 2 m (acier cuivré ou galvanisé)","Regard de visite de piquet","Câble cuivre nu 25 mm² ou conducteur de terre 16 mm² isolé","Barrette de coupure (mesure)","Collier ou borne de raccordement au piquet");
+   if(a.sol!=="terre")notes.push("Sol sec, sableux ou rocheux : la résistance sera élevée ; prévoir plusieurs piquets espacés d'au moins leur longueur, reliés entre eux.");}
+  notes.push("La barrette de coupure permet d'isoler la prise de terre pour la mesurer : elle doit rester accessible.");
+  if(a.diff==="500")notes.push(`Repère : ${Rmax} Ω maximum avec un différentiel de 500 mA ; une valeur basse (< 30 Ω) donne de la marge.`);
+  warns.push("Une terre seule ne protège pas : elle fonctionne avec les différentiels 30 mA de l'installation.");
+  return {title,why,normTitle:"NF C 15-100 · prise de terre",
+   kv:[["Résistance maxi",`${Rmax} Ω avec ${a.diff} mA`],["Conducteur de terre","Cuivre 16 mm² isolé (25 mm² si nu enterré)"],["Liaison équipotentielle principale","6 mm² mini (canalisations à l'entrée du bâtiment)"],["Mesure","Barrette de coupure"]],
+   prod,
+   elec:["Neuf : boucle à fond de fouille en cuivre nu 25 mm² obligatoire","Conducteur de terre (prise de terre → borne principale) : cuivre 16 mm² isolé, 25 mm² s'il est nu et enterré","Borne principale de terre au tableau, barrette de coupure démontable à l'outil","Liaison équipotentielle principale (eau, gaz, chauffage, structures métalliques) : 6 mm² minimum","Conducteur de protection (vert / jaune) dans chaque circuit, de même section que les phases","Résistance : R ≤ 50 V ÷ IΔn du différentiel de tête (100 Ω avec 500 mA)"],notes,warns};
+ },
+ problems:[
+  {t:"Le différentiel de tête déclenche souvent",tags:["Disjoncte"],ask:["Par temps humide ?","Après travaux ?"],causes:[["Défaut d'isolement d'un appareil","Test circuit par circuit","Débrancher les appareils un par un"],["Terre partagée ou neutre relié à la terre","Mesure","Contrôle par un électricien"]],prod:["Contrôleur d'isolement"]},
+  {t:"Mesure de terre trop élevée",tags:["Performance","Sécurité"],ask:["Type de sol ?","Combien de piquets ?"],causes:[["Sol sec ou rocheux","Valeur > 100 Ω","Ajouter des piquets espacés, reliés en cuivre nu 25 mm²"],["Raccord oxydé au piquet","Regard humide, connexion verte","Refaire la connexion"]],prod:["Piquet de terre","Câble cuivre nu 25 mm²","Collier de piquet"]}
+ ]
+},
+incendie:{
+ name:"Détecteurs de fumée et de CO",
+ questions:[
+  {id:"log",q:"Logement ?",opts:[["app","Appartement"],["maison1","Maison de plain-pied"],["maison2","Maison à étage(s)"]]},
+  {id:"comb",q:"Appareil à combustion (chaudière, poêle, cheminée) ?",opts:[["non","Non"],["oui","Oui"]]},
+  {id:"inter",q:"Interconnexion souhaitée ?",opts:[["non","Non, détecteurs autonomes"],["oui","Oui, tous sonnent ensemble (radio)"]]}
+ ],
+ example:{log:"maison2",comb:"oui",inter:"non"},
+ rec(a){
+  const n=a.log==="maison2"?2:1,notes=[],warns=[];
+  const prod=[`Détecteur de fumée (DAAF) NF EN 14604, pile lithium 10 ans × ${n}`];
+  if(a.inter==="oui")prod[0]=`DAAF interconnectables radio NF EN 14604 × ${n+1}`;
+  if(a.comb==="oui")prod.push("Détecteur de monoxyde de carbone NF EN 50291 (près de l'appareil à combustion, et dans les chambres si possible)");
+  notes.push("Au plafond, le plus près possible du centre, dans la circulation qui dessert les chambres ; à au moins 30 cm des murs et des luminaires.");
+  notes.push("Pas dans la cuisine ni la salle de bain (fausses alertes) ni près d'une bouche VMC.");
+  if(a.log==="maison2")notes.push("Un détecteur par niveau, en haut de chaque cage d'escalier.");
+  warns.push("Obligatoire dans tout logement : au moins un détecteur de fumée normalisé NF EN 14604 (loi du 9 mars 2010). L'installation est à la charge du propriétaire ; le locataire vérifie le fonctionnement.");
+  return {title:`${a.inter==="oui"?n+1:n} détecteur${(a.inter==="oui"?n+1:n)>1?"s":""} de fumée${a.comb==="oui"?" + détecteur de CO":""}`,why:"Le détecteur de fumée réveille les occupants en cas d'incendie la nuit ; le détecteur de CO alerte d'une intoxication par un appareil à combustion.",normTitle:"Réglementation",
+   kv:[["Norme DAAF","NF EN 14604 (marquage CE)"],["Nombre",a.log==="maison2"?"1 par niveau minimum":"1 minimum"],["Détecteur de CO","NF EN 50291 (conseillé, non obligatoire)"],["Pile","Lithium 10 ans conseillée"]],
+   prod,
+   elec:["Détecteur autonome à pile : aucun raccordement électrique","Version 230 V avec pile de secours possible (raccordement selon notice)","Tester une fois par mois avec le bouton test, dépoussiérer","Remplacer le détecteur à la date indiquée (environ 10 ans)"],notes,warns};
+ },
+ problems:[
+  {t:"Le détecteur émet un bip toutes les minutes",tags:["Ne fonctionne pas"],ask:["Âge du détecteur ?","Pile remplaçable ?"],causes:[["Pile faible","Bip court régulier","Changer la pile ou le détecteur (pile 10 ans scellée)"],["Fin de vie","Date dépassée au dos","Remplacer le détecteur"]],prod:["Détecteur de fumée NF EN 14604","Pile lithium"]},
+  {t:"Fausses alertes",tags:["Performance"],ask:["Près de la cuisine ou de la salle de bain ?","Travaux, poussière ?"],causes:[["Vapeur ou fumée de cuisson","Placé trop près","Déplacer dans le couloir"],["Poussière dans la chambre de détection","Après travaux","Aspirer les ouïes ou remplacer"]],prod:["Détecteur de fumée NF EN 14604"]}
+ ]
+},
+alarme:{
+ name:"Alarme intrusion",
+ questions:[
+  {id:"log",q:"Logement ?",opts:[["app","Appartement"],["maison","Maison"],["pro","Local professionnel / commerce"]]},
+  {id:"tech",q:"Technologie ?",opts:[["radio","Sans fil (radio)"],["filaire","Filaire"]]},
+  {id:"suivi",q:"Qui est prévenu ?",opts:[["local","Sirène seulement"],["appli","Notification sur téléphone"],["tele","Télésurveillance"]]},
+  {id:"animaux",q:"Animaux dans le logement ?",opts:[["non","Non"],["oui","Oui"]]}
+ ],
+ example:{log:"maison",tech:"radio",suivi:"appli",animaux:"non"},
+ rec(a){
+  const notes=[],warns=[];const ir=a.log==="app"?2:3;
+  const prod=["Centrale d'alarme "+(a.tech==="radio"?"radio":"filaire")+(a.suivi!=="local"?" avec transmetteur IP / GSM":""),`Détecteurs de mouvement infrarouge × ${ir}${a.animaux==="oui"?" (immunité animaux)":""}`,"Détecteurs d'ouverture (porte d'entrée, baies accessibles)","Sirène intérieure","Clavier ou badges"];
+  if(a.log!=="app")prod.push("Sirène extérieure avec flash");
+  if(a.suivi==="tele")notes.push("Télésurveillance : contrat avec un télésurveilleur ; matériel souvent exigé certifié NF&A2P.");
+  if(a.log==="pro")warns.push("Local professionnel : l'assureur impose souvent un niveau NF&A2P (1, 2 ou 3 boucliers) ; vérifier le contrat avant de vendre.");
+  notes.push("Détecteurs de mouvement à 2,10–2,30 m, en angle, jamais face à une fenêtre ou une source de chaleur.");
+  notes.push("Sirène extérieure : durée de sonnerie limitée (3 minutes) pour éviter les nuisances.");
+  return {title:`Alarme ${a.tech==="radio"?"sans fil":"filaire"} ${a.log==="app"?"appartement":a.log==="pro"?"local professionnel":"maison"}`,why:a.tech==="radio"?"Sans fil : pose rapide sans saignées, idéal en rénovation ; piles à changer tous les 2 à 5 ans.":"Filaire : pas de piles, plus fiable dans le temps ; à prévoir pendant les travaux (câbles dans les gaines).",normTitle:"Repères",
+   kv:[["Certification","NF&A2P (1 à 3 boucliers) si l'assureur l'exige"],["Détecteurs IR",String(ir)+" minimum"],["Liaison",a.tech==="radio"?"Radio bidirectionnelle conseillée":"Câble alarme blindé (paires 6/10)"],["Alerte",{local:"Sirène",appli:"Application + sirène",tele:"Télésurveillance"}[a.suivi]]],
+   prod,
+   elec:[a.tech==="filaire"?"Câble alarme blindé (ex. 4 paires 6/10), séparé des câbles 230 V":"Aucun câble pour les détecteurs radio","Centrale : alimentation 230 V sur circuit protégé, avec batterie de secours","Sirène extérieure autoalimentée (batterie) et autoprotégée (arrachement)","Transmetteur : box internet ou carte SIM"],notes,warns};
+ },
+ problems:[
+  {t:"L'alarme se déclenche toute seule",tags:["Performance"],ask:["Quelle zone déclenche ?","Animaux, chauffage, rideaux qui bougent ?"],causes:[["Détecteur face à une source de chaleur ou une fenêtre","Zone identifiée dans l'historique","Déplacer ou orienter le détecteur"],["Pile faible d'un détecteur radio","Défaut pile à la centrale","Changer la pile"],["Animal détecté","Détecteur standard","Détecteur immunité animaux"]],prod:["Détecteur immunité animaux","Piles lithium"]}
+ ]
+},
+interphone:{
+ name:"Interphone et visiophone",
+ questions:[
+  {id:"type",q:"Audio ou vidéo ?",opts:[["video","Visiophone (image)"],["audio","Interphone audio"]]},
+  {id:"liaison",q:"Liaison entre la rue et la maison ?",opts:[["2fils","Câble 2 fils (existant ou à poser)"],["radio","Sans fil"],["wifi","Wi-Fi (renvoi sur téléphone)"]]},
+  {id:"ouvre",q:"Que commander ?",opts:[["gache","Gâche ou ventouse du portillon"],["portail","Portail motorisé"],["les2","Les deux"],["rien","Rien"]]},
+  {id:"dist",q:"Distance platine – combiné ?",opts:[["d50","< 50 m"],["d100","50 à 100 m"],["d150","> 100 m"]]}
+ ],
+ example:{type:"video",liaison:"2fils",ouvre:"les2",dist:"d50"},
+ rec(a){
+  const notes=[],warns=[];
+  const prod=[`Kit ${a.type==="video"?"visiophone":"interphone"} ${a.liaison==="2fils"?"2 fils":a.liaison==="radio"?"sans fil":"Wi-Fi"} (platine de rue + poste intérieur)`];
+  if(a.ouvre==="gache"||a.ouvre==="les2")prod.push("Gâche électrique 12 V (à émission ou à rupture) ou ventouse + alimentation");
+  if(a.ouvre==="portail"||a.ouvre==="les2")notes.push("Portail motorisé : le visiophone commande la carte du portail par un contact sec (bornier « ouverture » de l'automatisme).");
+  if(a.liaison==="2fils"){prod.push(a.dist==="d150"?"Câble 2 × 1,5 mm² (grande distance, voir notice)":"Câble 2 fils 2 × 0,75 à 1 mm² (ou une paire de câble téléphonique)");if(a.dist!=="d50")notes.push("Au-delà de 50 m, vérifier la distance maxi et la section dans la notice du kit.");}
+  if(a.liaison==="wifi")notes.push("Wi-Fi : vérifier que le signal atteint la platine de rue (répéteur si besoin) ; l'alimentation de la platine reste filaire ou sur batterie.");
+  if(a.liaison==="radio")notes.push("Sans fil : portée réduite par les murs et le métal ; idéal quand aucun câble n'est possible.");
+  prod.push("Fourreau TPC rouge + grillage avertisseur (traversée de jardin)");
+  return {title:`${a.type==="video"?"Visiophone":"Interphone"} ${a.liaison==="2fils"?"2 fils":a.liaison==="radio"?"sans fil":"Wi-Fi"}`,why:a.liaison==="2fils"?"La technologie 2 fils fait passer l'alimentation, le son et l'image sur deux conducteurs : un ancien câble de sonnette suffit souvent.":"Sans tranchée : pratique quand le portail est loin ou le câble impossible à passer.",normTitle:"Repères",
+   kv:[["Liaison",{["2fils"]:"2 fils non polarisés",radio:"Radio",wifi:"Wi-Fi + application"}[a.liaison]],["Gâche","12 V, à émission ou rupture"],["Portail","Contact sec vers l'automatisme"],["Platine","IP44 mini, à 1,50–1,60 m"]],
+   prod,
+   elec:["Alimentation du poste intérieur : prise ou alimentation modulaire au tableau selon le kit","Câble de liaison dans une gaine séparée des câbles 230 V","Enterré : fourreau TPC rouge à 0,50 m minimum + grillage avertisseur","Gâche à émission (ouvre sous tension) ou à rupture (fermée sous tension : préférée en issue de secours)"],notes,warns};
+ },
+ problems:[
+  {t:"Pas d'image ou image qui saute",tags:["Ne fonctionne pas","Performance"],ask:["Câble existant réutilisé ?","Distance ?"],causes:[["Section trop faible ou câble abîmé","Grande distance, vieux câble","Câble 2 × 1 mm² ou plus selon notice"],["Câble à côté de câbles 230 V","Parasites","Séparer les gaines"]],prod:["Câble 2 × 1 mm²"]},
+  {t:"La gâche ne s'ouvre pas",tags:["Ne fonctionne pas"],ask:["Clic audible ?","Tension aux bornes ?"],causes:[["Alimentation de gâche absente ou trop faible","Pas de clic","Contrôler l'alimentation 12 V"],["Pêne bloqué par la porte","Clic mais porte fermée","Régler la gâche, pêne libre"]],prod:["Gâche électrique 12 V","Alimentation 12 V"]}
+ ]
+},
+cuisine:{
+ name:"Évier et cuisine",
+ questions:[
+  {id:"evier",q:"Évier ?",opts:[["1b","1 bac + égouttoir"],["2b","2 bacs"],["sp","Sous-plan / à fleur de plan"]]},
+  {id:"mat",q:"Matière ?",opts:[["inox","Inox"],["granit","Granit / composite"],["cera","Céramique"]]},
+  {id:"robi",q:"Robinet ?",opts:[["haut","Mitigeur bec haut"],["douchette","Mitigeur douchette extractible"],["bp","Robinet basse pression (petit chauffe-eau sous évier à écoulement libre)"]]},
+  {id:"machines",q:"À raccorder sous l'évier ?",opts:[["lv","Lave-vaisselle"],["lvll","Lave-vaisselle + lave-linge"],["rien","Rien"]]}
+ ],
+ example:{evier:"1b",mat:"inox",robi:"haut",machines:"lv"},
+ rec(a){
+  const notes=[],warns=[];const nb=a.evier==="2b"?2:1;
+  const prod=[`Évier ${a.evier==="sp"?"sous-plan":nb+" bac"+(nb>1?"s":"")} ${a.mat==="inox"?"inox":a.mat==="granit"?"granit / composite":"céramique"}`,a.robi==="bp"?"Robinet basse pression (compatible chauffe-eau sous évier à écoulement libre)":a.robi==="douchette"?"Mitigeur évier à douchette extractible":"Mitigeur évier bec haut orientable",`Vidage ${nb>1?"2 bacs":"1 bac"} avec bonde à panier Ø 90 + siphon Ø 40`];
+  if(a.machines!=="rien")prod.push(a.machines==="lvll"?"Siphon d'évier à 2 piquages machine (lave-vaisselle et lave-linge)":"Siphon d'évier avec piquage lave-vaisselle");
+  if(a.machines!=="rien")prod.push(`Robinet de machine à laver avec clapet anti-retour × ${a.machines==="lvll"?2:1}`);
+  if(a.robi==="bp")warns.push("Avec un petit chauffe-eau sous évier à écoulement libre, seul un robinet basse pression convient : un mitigeur classique fait monter la pression dans la cuve.");
+  if(a.mat==="granit")notes.push("Granit / composite : découpe du plan selon le gabarit fourni, ne pas serrer les pattes de fixation trop fort.");
+  if(a.evier==="sp")notes.push("Sous-plan : plan de travail compatible (pierre, quartz, compact), découpe et polissage en atelier.");
+  notes.push("Flexibles du mitigeur : vérifier le filetage (M10 ou 15 × 21) et prévoir 2 robinets d'arrêt en équerre.");
+  return {title:prod[0],why:"Évier, robinet et vidage se choisissent ensemble : diamètre de bonde, nombre de trous de robinet et raccordement des machines.",normTitle:"Raccordement",
+   kv:[["Bonde","Ø 90 (standard évier)"],["Évacuation","PVC Ø 40, pente 1 à 3 cm/m"],["Alimentation","Robinets d'arrêt + flexibles"],["Machines","Robinet avec clapet anti-retour (NF EN 1717)"]],
+   prod,
+   elec:["Évacuation PVC Ø 40 avec siphon, pente de 1 à 3 cm/m vers la chute","Robinets d'arrêt sur eau froide et eau chaude","Machines : robinet avec clapet anti-retour (protection du réseau, NF EN 1717)","Électricité : prises du plan de travail (6 dont 4 au-dessus du plan), circuits lave-vaisselle et four dédiés 20 A, plaque 32 A","Aucune prise ni boîtier sous l'évier à portée des éclaboussures"],notes,warns};
+ },
+ problems:[
+  {t:"L'évier se vide mal",tags:["Performance"],ask:["Un seul bac ou les deux ?","Odeurs ?"],causes:[["Siphon encrassé (graisses)","Écoulement lent","Démonter et nettoyer le siphon"],["Pente insuffisante ou contre-pente","Eau qui stagne dans le tube","Reprendre la pente (1 à 3 cm/m)"],["Pas de ventilation de chute","Glouglou, siphon qui se vide","Clapet d'aération"]],prod:["Siphon d'évier","Clapet aérateur Ø 40"]},
+  {t:"Fuite sous l'évier",tags:["Eau / fuite"],ask:["À la bonde, au siphon ou aux flexibles ?"],causes:[["Joint de bonde écrasé","Fuite au vidage","Changer le joint, remastiquer si besoin"],["Flexible fatigué","Gouttes au raccord","Changer les flexibles"]],prod:["Joints de bonde","Flexibles de mitigeur"]}
+ ]
+},
+cuivre:{
+ name:"Cuivre et brasure",
+ questions:[
+  {id:"usage",q:"Réseau ?",opts:[["san","Eau sanitaire"],["chauf","Chauffage"],["gaz","Gaz"],["frigo","Frigorifique (clim, PAC)"]]},
+  {id:"diam",q:"Diamètre ?",opts:[["12","12 mm"],["14","14 mm"],["16","16 mm"],["18","18 mm"],["22","22 mm et plus"]]},
+  {id:"assemb",q:"Assemblage ?",opts:[["brasure","Brasure (soudure)"],["sertir","Raccords à sertir"],["compression","Raccords à compression (olive)"]]}
+ ],
+ example:{usage:"san",diam:"14",assemb:"brasure"},
+ rec(a){
+  const notes=[],warns=[],prod=[];
+  const forte=a.usage==="gaz"||a.usage==="frigo";
+  if(a.usage==="frigo"){prod.push("Tube cuivre frigorifique déshydraté et bouchonné (dimensions en pouces : 1/4, 3/8, 1/2, 5/8)","Baguettes de brasure forte cuivre-phosphore (et argent pour laiton)","Azote + détendeur (balayage pendant la brasure)");warns.push("Circuit frigorifique : mise sous vide et charge par un professionnel titulaire de l'attestation de capacité.");}
+  else prod.push(`Tube cuivre ${a.diam==="22"?"22 × 1":a.diam+" × 1"} ${a.diam<=16?"en couronne recuit ou en barre écroui":"en barre écroui"} (NF EN 1057)`);
+  if(a.assemb==="brasure"&&a.usage!=="frigo"){prod.push(forte?"Brasure forte (cuivre-phosphore ou argent) + flux":"Brasure tendre étain-cuivre ou étain-argent sans plomb + décapant",forte?"Chalumeau oxy-gaz ou air-gaz haute température":"Chalumeau air-gaz (cartouche ou bouteille)","Raccords à braser (coudes, tés, manchons)","Toile émeri / brosse de nettoyage");}
+  if(a.assemb==="sertir")prod.push(`Raccords cuivre à sertir Ø ${a.diam} (profil de la marque)`,"Sertisseuse + mâchoires du bon profil");
+  if(a.assemb==="compression")prod.push(`Raccords laiton à compression Ø ${a.diam} (écrou + olive)`);
+  prod.push("Coupe-tube, ébavureur, cintreuse");
+  if(a.usage==="gaz"){warns.push("Gaz : uniquement de la brasure forte (ou des raccords mécaniques certifiés gaz) ; brasure tendre interdite. Essai d'étanchéité obligatoire avant mise en service.");if(a.assemb==="compression")warns.push("Raccords à compression gaz : seulement s'ils sont certifiés gaz et restent visibles et accessibles.");}
+  if(a.usage==="san")notes.push("Eau potable : brasure et décapant sans plomb, compatibles eau potable (ACS) ; rincer le réseau après les travaux.");
+  if(a.assemb==="compression")notes.push("Raccords à compression : jamais encastrés ni noyés ; ils doivent rester accessibles.");
+  notes.push("Ne jamais mettre d'acier galvanisé après du cuivre dans le sens de l'écoulement : le cuivre dissous fait percer le galva.");
+  return {title:a.usage==="frigo"?"Cuivre frigorifique + brasure forte sous azote":`Cuivre ${a.diam} mm — ${a.assemb==="brasure"?(forte?"brasure forte":"brasure tendre"):a.assemb==="sertir"?"raccords à sertir":"raccords à compression"}`,why:forte?"Gaz et frigorifique demandent un assemblage qui tient à haute température et sous vibrations : la brasure forte (au-delà de 450 °C).":"En eau et en chauffage, la brasure tendre (moins de 450 °C) suffit ; le sertissage évite la flamme.",normTitle:"Règles de l'art",
+   kv:[["Tube","NF EN 1057 (diamètre extérieur × épaisseur)"],["Brasure tendre","< 450 °C : eau, chauffage"],["Brasure forte","> 450 °C : gaz, frigorifique"],["Recuit / écroui","Couronne (se cintre) / barre (rigide)"]],
+   prod,
+   elec:["Eau sanitaire : NF DTU 60.1, matériaux compatibles eau potable","Gaz : NF DTU 61.1, brasure forte ou raccords certifiés gaz","Liaison équipotentielle : canalisations métalliques reliées à la terre","Dilatation : lyres ou points fixes sur les longues longueurs d'eau chaude"],notes,warns};
+ },
+ problems:[
+  {t:"Fuite sur une soudure",tags:["Eau / fuite"],ask:["Brasure tendre ou forte ?","Neuve ou ancienne ?"],causes:[["Tube mal nettoyé ou mal décapé","Brasure qui n'a pas pris tout autour","Vider, couper, refaire avec un raccord neuf"],["Surchauffe (décapant brûlé)","Raccord noirci","Refaire, chauffer le raccord et non la brasure"]],prod:["Raccords à braser","Décapant","Brasure"]},
+  {t:"Tube cuivre qui se perce (piqûres)",tags:["Eau / fuite"],ask:["Eau agressive ou très calcaire ?","Galva dans le réseau ?"],causes:[["Corrosion par l'eau (eau douce, agressive)","Petits trous verts","Traitement d'eau, remplacement du tronçon"],["Courants vagabonds / mauvaise terre","Plusieurs fuites","Vérifier la liaison équipotentielle"]],prod:["Tube cuivre","Raccords"]}
+ ]
+},
+relevage:{
+ name:"Pompe et poste de relevage",
+ questions:[
+  {id:"eau",q:"Quelles eaux ?",opts:[["claires","Eaux claires (pluie, infiltration, cave)"],["grises","Eaux usées sans matières (évier, lave-linge, douche)"],["vannes","Eaux-vannes (WC)"]]},
+  {id:"usage",q:"Utilisation ?",opts:[["ponctuel","Ponctuelle (vider une cave inondée)"],["fixe","Installation fixe"]]},
+  {id:"haut",q:"Hauteur de refoulement ?",opts:[["h3","Jusqu'à 3 m"],["h6","3 à 6 m"],["h10","Plus de 6 m"]]}
+ ],
+ example:{eau:"grises",usage:"fixe",haut:"h3"},
+ rec(a){
+  const notes=[],warns=[],prod=[];let title,why;
+  if(a.eau==="claires"){title=a.usage==="ponctuel"?"Pompe vide-cave à flotteur":"Pompe de drainage dans un puisard";why="Pour les eaux sans matières : la pompe démarre seule grâce au flotteur.";prod.push("Pompe vide-cave / drainage à flotteur","Tuyau de refoulement (souple ou PVC pression)","Clapet anti-retour");if(a.usage==="fixe")prod.push("Puisard ou regard avec couvercle");notes.push("Les eaux claires vont au réseau pluvial ou en infiltration, pas au réseau d'eaux usées (réseau séparatif).");}
+  else if(a.eau==="grises"){title="Poste de relevage eaux usées (sans broyage)";why="Une cuve reçoit les eaux grises et une pompe les refoule vers l'évacuation située plus haut.";prod.push("Poste de relevage eaux grises (cuve + pompe + flotteur)","Tube PVC pression Ø 32 / 40 + colle","Clapet anti-retour","Vanne d'isolement");}
+  else {title="Station de relevage eaux-vannes";why="Les eaux de WC demandent une station adaptée aux matières (roue vortex ou dilacérateur) ; le broyeur derrière WC reste réservé aux cas sans autre solution.";prod.push("Station de relevage eaux-vannes (pompe vortex ou dilacératrice)","Ventilation de la cuve (Ø 50 hors toiture ou clapet selon notice)","Clapet anti-retour + vanne","Tube PVC pression au diamètre de la notice");warns.push("Eaux-vannes : la cuve doit être ventilée et accessible pour l'entretien.");}
+  if(a.haut!=="h3")notes.push(`Refoulement ${a.haut==="h6"?"3 à 6 m":"supérieur à 6 m"} : choisir la pompe sur sa courbe (hauteur manométrique totale = hauteur + pertes de charge du tuyau).`);
+  if(a.usage==="fixe")prod.push("Alarme de niveau haut (conseillée)");
+  return {title,why,normTitle:"Raccordement",
+   kv:[["Eaux",{claires:"Claires",grises:"Usées sans matières",vannes:"Eaux-vannes"}[a.eau]],["Démarrage","Flotteur automatique"],["Refoulement",{h3:"≤ 3 m",h6:"3 à 6 m",h10:"> 6 m"}[a.haut]],["Clapet","Anti-retour obligatoire"]],
+   prod,
+   elec:["Alimentation sur circuit protégé par différentiel 30 mA, prise ou boîtier étanche (IP44 mini) hors zone inondable","Refoulement vertical d'abord, puis horizontal avec pente vers le collecteur","Clapet anti-retour et vanne d'isolement sur le refoulement","Rejet : eaux claires au pluvial, eaux usées au réseau d'assainissement"],notes,warns};
+ },
+ problems:[
+  {t:"La pompe tourne mais ne vide pas",tags:["Ne fonctionne pas","Performance"],ask:["Clapet monté dans le bon sens ?","Hauteur de refoulement ?"],causes:[["Clapet bloqué ou inversé","L'eau redescend","Démonter, nettoyer ou retourner le clapet"],["Hauteur trop grande pour la pompe","Débit nul en haut","Pompe plus puissante (courbe)"],["Crépine bouchée","Débris","Nettoyer la crépine"]],prod:["Clapet anti-retour","Pompe de relevage"]},
+  {t:"La pompe démarre sans arrêt",tags:["Bruit","Ne fonctionne pas"],ask:["Flotteur libre ?"],causes:[["Flotteur coincé en position haute","Flotteur contre la paroi","Dégager le flotteur"],["Clapet qui fuit : l'eau revient dans la cuve","Cycles courts","Changer le clapet"]],prod:["Clapet anti-retour","Kit flotteur"]}
+ ]
+},
+solaire:{
+ name:"Chauffe-eau solaire",
+ questions:[
+  {id:"pers",q:"Nombre de personnes ?",opts:[["p2","1 à 2"],["p4","3 à 4"],["p6","5 et plus"]]},
+  {id:"zone",q:"Région ?",opts:[["nord","Nord / Est / montagne"],["centre","Centre / Ouest"],["sud","Sud / Méditerranée"]]},
+  {id:"toit",q:"Toiture ?",opts:[["sud","Pan sud (sud-est à sud-ouest)"],["estouest","Est ou ouest"],["sol","Pose au sol / terrasse"]]},
+  {id:"appoint",q:"Appoint ?",opts:[["elec","Résistance électrique"],["chaud","Chaudière existante"]]}
+ ],
+ example:{pers:"p4",zone:"centre",toit:"sud",appoint:"elec"},
+ rec(a){
+  const notes=[],warns=[];
+  const V={p2:200,p4:300,p6:400}[a.pers],m2=Math.round(({p2:2,p4:3,p6:4.5}[a.pers])*({nord:1.25,centre:1,sud:0.85}[a.zone])*(a.toit==="estouest"?1.2:1)*2)/2;
+  const prod=[`Ballon solaire ${V} L ${a.appoint==="chaud"?"double échangeur (solaire + chaudière)":"avec résistance d'appoint"}`,`Capteurs plans ≈ ${String(m2).replace(".",",")} m²`,"Groupe de transfert (circulateur, régulation différentielle, soupape 6 bar, vase d'expansion solaire)","Liquide caloporteur antigel (propylène glycol)","Tube cuivre ou inox annelé isolé haute température (aller-retour)","Mitigeur thermostatique en sortie de ballon"];
+  if(a.toit==="estouest")notes.push("Orientation est / ouest : environ 20 % de surface de capteurs en plus pour la même production.");
+  notes.push("Couverture solaire attendue : 50 à 70 % des besoins d'eau chaude sur l'année ; le reste par l'appoint.");
+  warns.push("L'eau du ballon peut dépasser 60 °C : mitigeur thermostatique obligatoire en sortie pour limiter à 50 °C aux points de puisage des salles de bain (arrêté du 30 novembre 2005).");
+  notes.push("Aides : installateur certifié RGE QualiSol.");
+  return {title:`Chauffe-eau solaire individuel ${V} L · ≈ ${String(m2).replace(".",",")} m² de capteurs`,why:"Les capteurs chauffent un liquide antigel qui cède sa chaleur à l'eau du ballon ; l'appoint ne fonctionne que quand le soleil ne suffit pas.",normTitle:"Repères d'installation",
+   kv:[["Ballon",`${V} L`],["Capteurs",`≈ ${String(m2).replace(".",",")} m²`],["Orientation","Sud ± 45°, inclinaison 30 à 60°"],["Couverture","50 à 70 % par an"]],
+   prod,
+   elec:["Régulation différentielle : sonde capteur + sonde ballon, circulateur sur circuit protégé","Appoint électrique : circuit dédié 2,5 mm² / 20 A (heures creuses possibles)","Circuit solaire : soupape 6 bar, vase d'expansion dimensionné pour la vaporisation, purgeur manuel haute température","Côté sanitaire : groupe de sécurité 7 bar, mitigeur thermostatique en sortie"],notes,warns};
+ },
+ problems:[
+  {t:"L'eau ne chauffe plus au soleil",tags:["Performance","Ne fonctionne pas"],ask:["Pression du circuit solaire ?","Le circulateur tourne-t-il par beau temps ?"],causes:[["Perte de pression / fuite du circuit glycolé","Manomètre sous 1,5 bar","Recharger en liquide caloporteur, chercher la fuite"],["Sonde capteur HS","Température incohérente","Remplacer la sonde"],["Liquide dégradé (ancien)","Liquide brun, acide","Vidanger et remplacer le liquide"]],prod:["Liquide caloporteur solaire","Sonde PT1000"]}
+ ]
+}
+});
+Object.assign(KITS,{
+sdbelec:a=>({kit:{t:"Équipement électrique de salle de bain",inc:["Appareil adapté au volume","Protection 30 mA","Liaison équipotentielle"]},groups:[
+ ["Appareil",[[{ecl:"Luminaire adapté au volume (IP et classe)",prise:a.vol==="v2"?"Prise rasoir à transformateur de séparation":"Prise 2P+T 16 A IP44",ssv:"Sèche-serviettes classe II",ce:"Chauffe-eau électrique",vmc:"Extracteur IPX4"}[a.app],"1","N"],["Transformateur de sécurité TBTS 12 V",a.app==="ecl"&&(a.vol==="v0"||a.vol==="v1")?"1":"—",a.app==="ecl"&&(a.vol==="v0"||a.vol==="v1")?"N":"O"],["Boîtier de sortie de câble",a.app==="ssv"||a.app==="ce"?"1":"—",a.app==="ssv"||a.app==="ce"?"N":"O"]]],
+ ["Protection et liaison",[["Interrupteur différentiel 30 mA (si circuit non protégé)","1","C"],["Conducteur vert / jaune 4 mm² (liaison équipotentielle)","longueur","C"],["Colliers de liaison équipotentielle","4","C"],["Boîte d'encastrement étanche","1","C"]]]]}),
+terre:a=>({kit:{t:a.projet==="neuf"?"Boucle à fond de fouille + terre":"Prise de terre par piquet",inc:["Prise de terre","Conducteur de terre","Barrette de mesure"]},groups:[
+ ["Prise de terre",[[a.projet==="neuf"?"Câble cuivre nu 25 mm² (boucle à fond de fouille)":"Piquet de terre 2 m",a.projet==="neuf"?"périmètre + 10 %":a.sol==="terre"?"1":"2 à 3",a.projet==="controle"?"O":"N"],["Regard de piquet",a.projet==="neuf"?"—":"1",a.projet==="renov"?"C":"O"],["Collier / connecteur de piquet","1","N"]]],
+ ["Liaison au tableau",[["Conducteur de terre 16 mm² vert / jaune","longueur","N"],["Barrette de coupure","1","N"],["Conducteur de liaison équipotentielle principale 6 mm²","longueur","C"],["Colliers de liaison sur canalisations","3","C"]]],
+ ["Contrôle",[["Contrôleur de terre / multifonction","1",a.projet==="controle"?"N":"O"]]]]}),
+incendie:a=>{const n=a.log==="maison2"?2:1;return {kit:{t:"Lot détection",inc:["Détecteurs de fumée","Fixations"]},groups:[
+ ["Détection",[["Détecteur de fumée NF EN 14604 pile 10 ans",String(a.inter==="oui"?n+1:n),"N"],["Détecteur de monoxyde de carbone NF EN 50291",a.comb==="oui"?"1":"—",a.comb==="oui"?"C":"O"],["Détecteur de chaleur (cuisine, garage)","1","O"]]],
+ ["Pose",[["Chevilles et vis (fournies avec le détecteur)","1 lot","O"]]]]};},
+alarme:a=>({kit:{t:"Kit alarme",inc:["Centrale","Détecteurs","Sirène","Commandes"]},groups:[
+ ["Centrale et commandes",[["Centrale d'alarme"+(a.suivi!=="local"?" + transmetteur IP / GSM":""),"1","N"],["Clavier / lecteur de badges","1","N"],["Badges ou télécommandes","2","C"]]],
+ ["Détection",[["Détecteur de mouvement infrarouge"+(a.animaux==="oui"?" immunité animaux":""),a.log==="app"?"2":"3","N"],["Détecteur d'ouverture","2 et plus","N"],["Détecteur de fumée connecté à la centrale","1","O"]]],
+ ["Signalisation",[["Sirène intérieure","1","N"],["Sirène extérieure flash",a.log==="app"?"—":"1",a.log==="app"?"O":"C"],[a.tech==="filaire"?"Câble alarme blindé 4 paires 6/10":"Piles de rechange lithium",a.tech==="filaire"?"longueur":"1 lot","C"]]]]}),
+interphone:a=>({kit:{t:a.type==="video"?"Kit visiophone":"Kit interphone",inc:["Platine de rue","Poste intérieur","Alimentation"]},groups:[
+ ["Kit",[[a.type==="video"?"Kit visiophone":"Kit interphone","1","N"],["Poste intérieur supplémentaire","1","O"],["Visière / protection de platine","1","O"]]],
+ ["Ouverture",[["Gâche électrique 12 V",a.ouvre==="gache"||a.ouvre==="les2"?"1":"—",a.ouvre==="gache"||a.ouvre==="les2"?"N":"O"],["Alimentation 12 V modulaire (gâche)",a.ouvre==="gache"||a.ouvre==="les2"?"1":"—",a.ouvre==="gache"||a.ouvre==="les2"?"C":"O"]]],
+ ["Liaison",[[a.liaison==="2fils"?"Câble 2 × 1 mm²":"Répéteur Wi-Fi",a.liaison==="2fils"?"longueur":"1",a.liaison==="2fils"?"N":"O"],["Fourreau TPC rouge Ø 40","longueur","C"],["Grillage avertisseur","longueur","C"]]]]}),
+cuisine:a=>{const nb=a.evier==="2b"?2:1,m=a.machines==="lvll"?2:a.machines==="lv"?1:0;return {kit:{t:"Évier + robinet + vidage",inc:["Évier","Mitigeur","Vidage"]},groups:[
+ ["Évier et robinet",[["Évier","1","N"],[a.robi==="bp"?"Robinet basse pression":"Mitigeur évier","1","N"],["Joint / mastic silicone sanitaire","1","N"]]],
+ ["Vidage",[[`Vidage ${nb} bac${nb>1?"s":""} avec bonde à panier Ø 90`,"1","N"],[m?`Siphon Ø 40 à ${m} piquage${m>1?"s":""} machine`:"Siphon d'évier Ø 40","1","N"],["Tube PVC Ø 40","longueur","C"],["Clapet aérateur Ø 40","1","O"]]],
+ ["Alimentation",[["Robinet d'arrêt équerre","2","N"],["Flexibles de raccordement","2","C"],["Robinet de machine à laver avec clapet anti-retour",String(m||"—"),m?"N":"O"]]]]};},
+cuivre:a=>{const forte=a.usage==="gaz"||a.usage==="frigo";return {kit:{t:"Lot cuivre",inc:["Tube","Raccords","Assemblage"]},groups:[
+ ["Tube et raccords",[[a.usage==="frigo"?"Tube cuivre frigorifique déshydraté":`Tube cuivre Ø ${a.diam}`,"longueur","N"],[a.assemb==="sertir"?`Raccords à sertir Ø ${a.diam}`:a.assemb==="compression"?`Raccords à compression Ø ${a.diam}`:"Raccords à braser (coudes, tés, manchons)","selon tracé","N"],["Colliers de fixation","selon longueur","N"]]],
+ ["Assemblage",[[forte?"Brasure forte":"Brasure tendre sans plomb",a.assemb==="brasure"||a.usage==="frigo"?"1":"—",a.assemb==="brasure"||a.usage==="frigo"?"N":"O"],[forte?"Flux brasure forte":"Décapant",a.assemb==="brasure"?"1":"—",a.assemb==="brasure"?"N":"O"],["Chalumeau",a.assemb==="brasure"||a.usage==="frigo"?"1":"—","O"],["Azote + détendeur",a.usage==="frigo"?"1":"—",a.usage==="frigo"?"N":"O"],["Sertisseuse + mâchoires",a.assemb==="sertir"?"1":"—","O"]]],
+ ["Outillage",[["Coupe-tube","1","O"],["Ébavureur","1","O"],["Cintreuse","1","O"]]]]};},
+relevage:a=>({kit:{t:a.eau==="claires"?"Pompe de drainage":"Poste de relevage",inc:["Pompe","Refoulement","Clapet"]},groups:[
+ ["Pompe",[[a.eau==="claires"?"Pompe vide-cave à flotteur":a.eau==="grises"?"Poste de relevage eaux grises":"Station de relevage eaux-vannes","1","N"],["Alarme niveau haut",a.usage==="fixe"?"1":"—",a.usage==="fixe"?"C":"O"]]],
+ ["Refoulement",[["Clapet anti-retour","1","N"],["Vanne d'isolement","1",a.usage==="fixe"?"N":"O"],[a.usage==="ponctuel"?"Tuyau souple de refoulement":"Tube PVC pression","longueur","N"],["Colle PVC pression",a.usage==="fixe"?"1":"—",a.usage==="fixe"?"N":"O"]]],
+ ["Électricité",[["Prise ou boîtier étanche IP44+ protégé 30 mA","1","C"]]]]}),
+solaire:a=>({kit:{t:"CESI prêt à poser",inc:["Ballon","Capteurs","Groupe de transfert","Liquide"]},groups:[
+ ["Solaire",[["Ballon solaire","1","N"],["Capteurs plans + kit de fixation toiture","1 lot","N"],["Groupe de transfert + régulation","1","N"],["Vase d'expansion solaire","1","N"],["Liquide caloporteur antigel","1 lot","N"]]],
+ ["Liaisons",[["Tube inox annelé isolé haute température (aller-retour)","longueur","N"],["Purgeur manuel haute température","1","C"]]],
+ ["Sanitaire",[["Groupe de sécurité NF 7 bar","1","N"],["Siphon d'évacuation du groupe de sécurité","1","N"],["Mitigeur thermostatique de sortie","1","N"],["Raccords diélectriques","2","N"]]]]})
+});
+Object.assign(META,{
+ sdbelec:{i:"shower",sub:"Volumes 0 · 1 · 2 · IP · Classe II · 30 mA",key:"Prises hors volumes, 30 mA partout",norm:"NF C 15-100 · 7-701",specs:[["Volume 0","TBTS 12 V IPX7"],["Volume 1","TBTS 12 V · jusqu'à 2,25 m"],["Volume 2","Classe II IPX4 · 0,60 m"],["Prises 16 A","Hors volumes"]]},
+ terre:{i:"anchor",sub:"Piquet · Fond de fouille · Barrette · Liaisons",key:"R ≤ 100 Ω avec 500 mA",norm:"NF C 15-100",specs:[["Neuf","Boucle fond de fouille 25 mm²"],["Conducteur de terre","16 mm² Cu isolé"],["LEP","6 mm² mini"],["Résistance","≤ 50 V / IΔn"]]},
+ incendie:{i:"alert",sub:"DAAF · Monoxyde de carbone · Interconnexion",key:"1 DAAF NF EN 14604 par logement",norm:"Loi 2010-238 · NF EN 14604",specs:[["Fumée","NF EN 14604"],["CO","NF EN 50291"],["Pose","Plafond, couloir des chambres"],["Durée de vie","≈ 10 ans"]]},
+ alarme:{i:"shield",sub:"Radio · Filaire · Télésurveillance · NF&A2P",key:"Détecteurs hors sources de chaleur",norm:"NF&A2P",specs:[["Détecteur IR","2,10–2,30 m en angle"],["Sirène ext.","3 min maxi"],["Liaison","Radio ou câble blindé"],["Assurance","NF&A2P si exigé"]]},
+ interphone:{i:"home",sub:"Visiophone 2 fils · Wi-Fi · Gâche · Portail",key:"2 fils = alimentation + son + image",norm:"Notice fabricant",specs:[["Câble","2 × 0,75 à 1,5 mm²"],["Gâche","12 V émission / rupture"],["Portail","Contact sec"],["Enterré","TPC rouge + grillage"]]},
+ cuisine:{i:"faucet",sub:"Évier · Mitigeur · Vidage · Machines",key:"Bonde Ø 90, évacuation Ø 40",norm:"NF DTU 60.1 · NF EN 1717",specs:[["Bonde","Ø 90"],["Siphon","Ø 40 + piquages machines"],["Robinet machine","Clapet anti-retour"],["Chauffe-eau sous évier","Robinet basse pression"]]},
+ cuivre:{i:"flame",sub:"Tube · Brasure tendre / forte · Sertir · Compression",key:"Gaz et frigo : brasure forte",norm:"NF EN 1057 · DTU 60.1 · DTU 61.1",specs:[["Tendre","< 450 °C : eau, chauffage"],["Forte","> 450 °C : gaz, frigo"],["Compression","Toujours accessible"],["Galva après cuivre","Interdit"]]},
+ relevage:{i:"drain",sub:"Vide-cave · Eaux grises · Eaux-vannes",key:"Clapet anti-retour obligatoire",norm:"NF EN 12050",specs:[["Eaux claires","Pompe à flotteur"],["Eaux grises","Poste de relevage"],["Eaux-vannes","Station ventilée"],["Électricité","30 mA, IP44+"]]},
+ solaire:{i:"sun",sub:"CESI · Capteurs plans · Ballon solaire",key:"≈ 1 m² de capteur par personne",norm:"Arrêté du 30/11/2005 (ECS) · QualiSol",specs:[["Ballon","200 à 400 L"],["Capteurs","2 à 5 m²"],["Couverture","50 à 70 %"],["Sortie","Mitigeur thermostatique"]]}
+});
+(()=>{const add=(fam,after,keys)=>{const s=CATALOG.find(c=>c.id===fam).subs;keys=keys.filter(k=>!s.includes(k));let i=after?s.indexOf(after):-1;i=i<0?s.length:i+1;s.splice(i,0,...keys);};
+ add("elec","prot",["terre","sdbelec"]);add("elec",null,["incendie","alarme","interphone"]);
+ add("sanitaire","vasque",["cuisine"]);add("plomberie","raccords",["cuivre"]);add("plomberie","evac",["relevage"]);
+ add("ccv","ecs",["solaire"]);})();
+
 const DEF_CATS=CATALOG.map(c=>c.id), DEF_SUBS=()=>Object.fromEntries(CATALOG.map(c=>[c.id,[...c.subs]]));
 const state={cat:"pac",mode:"choisir",answers:{},tags:new Set(),pid:0,kitMode:{},panel:true,dark:false,catOrder:[...DEF_CATS],subOrder:DEF_SUBS(),openCat:"ccv",pane:"subs",edit:false,qty:{},over:{},cart:[],rooms:[],room:"",view:"fiche"};
 const sameSet=(a,b)=>Array.isArray(a)&&a.length===b.length&&b.every(x=>a.includes(x));
 const flatOrder=()=>state.catOrder.flatMap(id=>state.subOrder[id]);
 try{const s=JSON.parse(localStorage.getItem("atc2")||"{}");if(s.answers)state.answers=s.answers;if(s.qty)state.qty=s.qty;if(s.tb)state.tb=s.tb;if(Array.isArray(s.cart))state.cart=s.cart;if(Array.isArray(s.rooms))state.rooms=s.rooms;if(s.house&&Array.isArray(s.house.rooms))state.house=s.house;if(sameSet(s.catOrder,DEF_CATS))state.catOrder=s.catOrder;if(s.subOrder)CATALOG.forEach(c=>{if(sameSet(s.subOrder[c.id],c.subs))state.subOrder[c.id]=s.subOrder[c.id];});if(typeof s.panel==="boolean")state.panel=s.panel;if(typeof s.dark==="boolean")state.dark=s.dark;else state.dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);}catch(e){}
 try{if(state.answers.onduleur&&!["solaire","isole"].includes(state.answers.onduleur.usage))delete state.answers.onduleur.usage;}catch(e){}
+/* Intégrée dans l'appli React (iframe) : un seul récapitulatif, celui des dossiers clients React */
+function cartHost(){try{return window.top!==window&&window.parent.comptoirRecap||null}catch(e){return null}}
+function cartAdd(b){const h=cartHost();if(h){h.ajouter({fiche:b.fam,famille:b.catId,titre:(b.label?b.label+" — ":"")+b.title,piece:b.room||"",outil:1,lignes:b.lines.map(l=>({nom:l.name,qte:l.qty,unite:l.u}))});return;}state.cart.push(b);}
 function save(){try{localStorage.setItem("atc2",JSON.stringify({answers:state.answers,panel:state.panel,dark:state.dark,catOrder:state.catOrder,subOrder:state.subOrder,qty:state.qty,cart:state.cart,tb:state.tb,rooms:state.rooms,house:state.house}));}catch(e){}}
 function fullAnswers(cat){const a=answersFor(cat),ex=CATS[cat].example,f={...a};CATS[cat].questions.forEach(q=>{if(f[q.id]===undefined)f[q.id]=ex[q.id]!==undefined?ex[q.id]:q.opts[0][0];});return f;}
 function visQ(cat){const f=fullAnswers(cat);return CATS[cat].questions.filter(q=>!(cat==="chauffage"&&q.id==="surf"&&HMULTI())&&!(q.show&&!q.show(f)));}
@@ -3399,8 +3727,19 @@ function lineQty(q,Q){
   return {v:1,u:"u"};
 }
 const SRANK={N:0,C:1,O:2};
+/* produit principal : la recommandation devient une ligne du kit (récap et ERP complets).
+   PRINC_ADD : fiches dont le kit ne liste que les accessoires ; PRINC_REN : ligne générique remplacée par la désignation recommandée */
+const PRINC_ADD=new Set(["pac","chauffage","ecs","vmc","irve","pacaa","clim","plancher","robinet","wc","regul","mesure","protec","fixation","pdsan"]);
+const PRINC_REN={chaudiere:"Chaudière choisie",chaufferie:"Équipement choisi",piscine:"Équipement choisi",vannes:"Vanne / robinet choisi",radeau:"Radiateur",traitement:"Adoucisseur (volume selon dureté)",domobox:"Box domotique de la marque choisie",raccords:"Raccord ou passerelle adapté aux deux tubes",exterieur:"Récupérateur aérien",baignoire:"Baignoire",vasque:"Meuble / vasque",broyeur:"Broyeur / pompe",detection:"Robinet électronique",portail:"Moteur coulissant",cuisine:"Évier",ampoule:"Ampoule LED au bon culot",conduits:"Gaine ICTA"};
+function princGroups(cat,r,groups){
+  const t=r&&r.title; if(!t) return groups;
+  const ren=PRINC_REN[cat];
+  if(ren) return groups.map(([g,it])=>[g,it.map(l=>l[0]===ren?[t,...l.slice(1)]:l)]);
+  if(PRINC_ADD.has(cat)&&!groups.some(([,it])=>it.some(l=>l[0]===t))) return [["Produit recommandé",[[t,"1 par appareil","N"]]],...groups];
+  return groups;
+}
 function kitLines(a,r){
-  const K=KITS[state.cat], Q=qOf(state.cat,r), k=K(a,r,Q), ov=state.over[state.cat]||{};
+  const K=KITS[state.cat], Q=qOf(state.cat,r), k0=K(a,r,Q), k={...k0,groups:princGroups(state.cat,r,k0.groups)}, ov=state.over[state.cat]||{};
   return {k,groups:k.groups.map(([g,items])=>[g,items.filter(([,q])=>q!=="—"&&q!==0).map(([name,q,s])=>{const lq=lineQty(q,Q);return {name,q,s,u:lq.u,v:(name in ov)?ov[name]:lq.v};}).map((x,i)=>({x,i})).sort((p,q)=>(SRANK[p.x.s]-SRANK[q.x.s])||(p.i-q.i)).map(o=>o.x)]).filter(([,it])=>it.length).map((g,i)=>({g,i,r:Math.min(...g[1].map(x=>SRANK[x.s]))})).sort((p,q)=>(p.r-q.r)||(p.i-q.i)).map(o=>o.g)};
 }
 function kitView(a,r){
@@ -3568,7 +3907,7 @@ function tbCircuits(t){
   for(let i=0;i<nH;i++)add(`Chauffage ${i+1} (≤ 4 500 W)`,"Chauff.","2,5",20,"heat",null);
   if(nH>0)add("Pilotage fil pilote / gestionnaire","Pilot.","1,5",2,"spec",null);
   const nPl=t.plancher>0?Math.ceil(t.plancher/3400):0;
-  for(let i=0;i<nPl;i++)add(`Plancher chauffant ${i+1} (≤ 3 400 W)`,"Plancher","2,5",25,"heat",null);
+  for(let i=0;i<nPl;i++)add(`Plancher chauffant ${i+1} (≤ 3 400 W)`,"Plancher","2,5",20,"heat",null);
   for(let i=0;i<t.pacAA;i++)add(`PAC air/air${t.pacAA>1?" "+(i+1):""} (calibre notice)`,"PAC A/A",SEC_OF[t.pacAAcal]||"2,5",t.pacAAcal,"spec","F");
   for(let i=0;i<t.pacAE;i++)add(`PAC air/eau${t.pacAE>1?" "+(i+1):""} (calibre notice)`,"PAC A/E",SEC_OF[t.pacAEcal]||"6",t.pacAEcal,"spec","F");
   add("Prises GTL / communication (2 PC)","GTL","1,5",16,"spec",null);
@@ -3593,7 +3932,14 @@ function tbBuild(t){
   if(Ag.length+Fg.length+nAC<2) nAC=2-Ag.length-Fg.length;
   const pool=[...Ag,...Fg];for(let i=0;i<nAC;i++)pool.unshift(mk("AC"));
   /* lumières puis prises réparties sur plusieurs différentiels (continuité de service), puis le reste */
-  ["light","prise","heat","spec"].forEach(k=>rest.filter(c=>c.kind===k).forEach(c=>place(c,pool,"AC")));
+  /* chauffage : le fil pilote et les radiateurs qu'il commande sur le même différentiel (sinon déclenchements intempestifs), placés en premier */
+  const pil=rest.find(c=>c.short==="Pilot."), rads=rest.filter(c=>c.kind==="heat"&&c.short!=="CE"), hset=pil?[pil,...rads]:[];
+  if(hset.length){const ok=g=>g.circuits.length+hset.length<=8&&aval({circuits:[...g.circuits,...hset]})<=63;
+   let g=pool.filter(ok).sort((x,y)=>x.circuits.length-y.circuits.length)[0];
+   if(!g&&hset.length<=8&&aval({circuits:hset})<=63){g=mk("AC");pool.unshift(g);}
+   if(g)g.circuits.push(...hset);else{let h=null;hset.forEach(c=>{if(h&&fits(h,c))h.circuits.push(c);else{place(c,pool,"AC");h=groups.find(x=>x.circuits.includes(c));}});}}
+  ["light","prise"].forEach(k=>rest.filter(c=>c.kind===k).forEach(c=>place(c,pool,"AC")));
+  rest.filter(c=>(c.kind==="heat"||c.kind==="spec")&&!hset.includes(c)).forEach(c=>place(c,pool,"AC"));
   for(let i=groups.length-1;i>=0;i--) if(!groups[i].circuits.length&&groups[i].type==="AC"&&groups.length>2) groups.splice(i,1);
   irve.forEach(c=>{const g=mk("IRVE");g.circuits.push(c);});
   groups.forEach(g=>{const s=aval(g);g.aval=s;g.cal=Math.max(s<=40?40:63, g.type==="IRVE"?40:0);g.label=g.type==="IRVE"?(t.phase==="tri"?"B":"A"):g.type;});
@@ -3911,7 +4257,7 @@ function tbView(){
   const rowsTable=B.groups.map((g,gi)=>g.circuits.map((c,ci)=>`<tr>${ci===0?`<td rowspan="${g.circuits.length}" class="idcell"><span class="idtag ${typeCls[g.label]}">ID ${g.cal} A · ${g.label}</span><small>aval ${g.aval.toLocaleString("fr-FR")} A</small></td>`:""}<td>${esc(c.lab)}</td><td class="num">${c.sec} mm²</td><td class="num">${c.cal} A</td></tr>`).join("")).join("");
   const warns=[];
   if(t.pacAA+t.pacAE>0) warns.push("PAC : calibre et section selon la notice (intensité maximale) ; type F recommandé par la norme 2024.");
-  if(t.irve==="borne") warns.push("Borne au-delà de 3,7 kW : installateur qualifié IRVE ; différentiel dédié type "+(t.phase==="tri"?"B (triphasé)":"A ou F (monophasé)")+".");
+  if(t.irve==="borne") warns.push("Borne au-delà de 3,7 kW : installateur qualifié IRVE ; différentiel dédié type B, ou type A / F si la borne intègre la détection 6 mA DC (notice).");
   if(t.phase==="tri") warns.push("Triphasé : répartir les circuits sur les 3 phases ; différentiels et disjoncteurs des circuits triphasés en 4 pôles.");
   if(B.rows.length>B.groups.length+(B.aux.length?1:0)) warns.push(`${B.rows.length} rangées conseillées pour ${t.surface} m² (repère courant : 2 rangées sous 35 m², 3 jusqu'à 100 m², 4 au-delà).`);
   const freePct=Math.round(B.free/B.cap*100);
@@ -3955,7 +4301,7 @@ function tbView(){
     ${tbVizCard(B,t)}
     <section class="card"><h2 class="cardtitle">Circuits et différentiels</h2>
      <div style="overflow-x:auto"><table class="rtable"><thead><tr><th>Différentiel</th><th>Circuit</th><th class="num">Section</th><th class="num">Disj.</th></tr></thead><tbody>${rowsTable}</tbody></table></div>
-     <ul class="list qhint"><li>Au moins 2 différentiels 30 mA, dont 1 de type A ; 8 circuits maximum par différentiel.</li><li>Type A obligatoire : plaque de cuisson, lave-linge, recharge VE (A ou F en mono, B en tri).</li><li>Type F recommandé : PAC, congélateur (variateurs de vitesse).</li><li>Calibre des différentiels par la règle de l'aval : 1 × (chauffage, chauffe-eau, VE) + 0,5 × (autres) ≤ 40 A → 40 A, sinon 63 A. Règle de l'amont possible : calibre ≥ ${B.agcp} A (disjoncteur d'abonné).</li><li>Réserve d'au moins 20 % de modules, répartie sur les rangées ; liaisons par barres de pontage.</li></ul>
+     <ul class="list qhint"><li>Au moins 2 différentiels 30 mA, dont 1 de type A ; 8 circuits maximum par différentiel.</li><li>Type A obligatoire : plaque de cuisson, lave-linge, recharge VE (type B, ou A / F si la borne détecte le courant continu 6 mA).</li><li>Type F recommandé : PAC, congélateur (variateurs de vitesse).</li><li>Calibre des différentiels par la règle de l'aval : 1 × (chauffage, chauffe-eau, VE) + 0,5 × (autres) ≤ 40 A → 40 A, sinon 63 A. Règle de l'amont possible : calibre ≥ ${B.agcp} A (disjoncteur d'abonné).</li><li>Réserve d'au moins 20 % de modules, répartie sur les rangées ; liaisons par barres de pontage.</li></ul>
     </section>
     <section class="card" id="tbnom"><h2 class="cardtitle">Nomenclature du tableau</h2>
      <table class="rtable"><thead><tr><th>Désignation</th><th class="num">Qté</th><th>Unité</th></tr></thead><tbody>${N.map(l=>`<tr><td>${esc(l.name)}</td><td class="num">${l.qty===""?"à mesurer":l.qty}</td><td>${esc(l.u)}</td></tr>`).join("")}</tbody></table>
@@ -3968,7 +4314,7 @@ function tbBind(){
   const t=tbConf(),B=tbBuild(t),N=tbNomenclature(t,B);
   tbDispose();tbpDispose();if($("tbp3d")||(state.tbv!=="2d"&&$("tb3d")))p3Load(()=>{if($("tbp3d"))tbPlan3D(t);if(state.tbv!=="2d"&&$("tb3d"))tb3D(B,t);});
   const title=`Tableau électrique — ${B.rows.length} rangées, ${B.circ.length} circuits, ${B.groups.length} différentiels`;
-  $("tbadd").onclick=()=>{state.cart.push({catId:"elec",fam:"prot",title,room:"Tableau",mode:"detail",lines:N.map(l=>({name:l.name,qty:l.qty,u:l.u}))});save();$("toastt").innerHTML=`Ajouté. <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;};
+  $("tbadd").onclick=()=>{cartAdd({catId:"elec",fam:"prot",title,room:"Tableau",mode:"detail",lines:N.map(l=>({name:l.name,qty:l.qty,u:l.u}))});save();$("toastt").innerHTML=`Ajouté. <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;};
   $("tbcopy").onclick=()=>copy([title,"",...B.groups.map(g=>`ID ${g.cal} A type ${g.label} : `+g.circuits.map(c=>`${c.lab} ${c.cal} A`).join(", ")),"","Nomenclature :",...N.map(l=>`- ${l.qty===""?"?":l.qty} ${l.u}  ${l.name}`)].join("\n"),$("toastt"),"Copié.");
 }
 
@@ -4115,7 +4461,7 @@ function roomsSummary(a){
 function roomsBind(a){
  document.querySelectorAll("[data-rf]").forEach(el=>{el.onchange=()=>{const[i,f]=el.dataset.rf.split(":");const R=state.rooms[+i];if(!R)return;R[f]=f==="s"?Math.max(0,+el.value||0):f==="q"?Math.max(1,Math.round(+el.value||1)):el.value;delete state.over.chauffage;save();render();const n=document.querySelector(`[data-rf="${i}:${f}"]`);if(n)n.focus();};});
  if(!$("rcart")) return; const pl=hPlan(a);
- $("rcart").onclick=()=>{state.cart.push({catId:catOf("chauffage"),fam:"chauffage",title:`Chauffage électrique — ${pl.nb} pièce${pl.nb>1?"s":""}, ${pl.dev.length} appareils`,room:"Maison",mode:"detail",lines:pl.lines.map(l=>({name:l.name,qty:l.qty,u:l.u}))});save();$("toastrm").innerHTML=`Ajouté. <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;};
+ $("rcart").onclick=()=>{cartAdd({catId:catOf("chauffage"),fam:"chauffage",title:`Chauffage électrique — ${pl.nb} pièce${pl.nb>1?"s":""}, ${pl.dev.length} appareils`,room:"Maison",mode:"detail",lines:pl.lines.map(l=>({name:l.name,qty:l.qty,u:l.u}))});save();$("toastrm").innerHTML=`Ajouté. <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;};
  $("rcopy").onclick=()=>copy(["Chauffage électrique — plusieurs pièces",...pl.rows.map(x=>`- ${x.q>1?x.q+" × ":""}${(HPIECES.find(p=>p[0]===x.R.p)||["",""])[1]} ${x.R.s} m² : ${x.n} × ${x.each} W (${HT[x.type].s})`),"","Circuits :",...pl.circ.map((c,i)=>`- Circuit ${i+1} (${c.rooms.join(", ")}) : ${c.w} W → ${chauffSection(c.w)}`),"","Liste :",...pl.lines.map(l=>`- ${l.name}${l.qty!==""?" : "+l.qty+" "+l.u:""}`)].join("\n"),$("toastrm"),"Copié.");
 }
 /* ===== CRÉATION / REMPLACEMENT pour les familles sans question « Projet » =====
@@ -4480,9 +4826,34 @@ const P3ROOM={sejour:"#fde9c8",chambre:"#dfe8fb",sdb:"#d4f0ef",cuisine:"#fbe0d5"
 const P3K={
  ecl:{n:"Éclairage",c:"#ffd600",h:2.55},pri:{n:"Prises",c:"#2979ff",h:0.12},chauf:{n:"Chauffage",c:"#ff1744",h:0.32},
  spec:{n:"Circuits spécialisés",c:"#ff6d00",h:0.22},vmc:{n:"VMC — extraction",c:"#050505",h:2.75},vmci:{n:"VMC — insufflation",c:"#050505",h:2.85},air:{n:"VMC — sortie de toit / air neuf",c:"#050505",h:2.95},cmd:{n:"Commandes et bus",c:"#c6ff00",h:2.35},frigo:{n:"Liaisons frigorifiques",c:"#00e5ff",h:2.25},
- hydro:{n:"Eau de chauffage",c:"#ff4081",h:0.18},com:{n:"Réseau RJ45",c:"#00e676",h:2.45},pv:{n:"Photovoltaïque",c:"#d500f9",h:2.65}
+ hydro:{n:"Eau de chauffage",c:"#ff4081",h:0.18},com:{n:"Réseau RJ45",c:"#00e676",h:2.45},pv:{n:"Photovoltaïque",c:"#d500f9",h:2.65},
+ ef:{n:"Eau froide",c:"#1565c0",h:0.07},ec:{n:"Eau chaude sanitaire",c:"#e65100",h:0.09},evac:{n:"Évacuations (EU / EV)",c:"#6d4c41",h:0.03}
 };
-const P3DEF=()=>({log:"maison",rooms:[{p:"entree",s:8,q:1},{p:"sejour",s:30,q:1},{p:"cuisine",s:12,q:1},{p:"chambre",s:11,q:3},{p:"sdb",s:6,q:1},{p:"wc",s:3,q:1},{p:"garage",s:20,q:1}],sys:{chauf:"rad",ce:"elec",vmc:"sf",ecl:1,pri:1,spec:1,irve:1,pv:0,com:1}});
+/* lots du tableau des circuits : un circuit peut appartenir à plusieurs lots (ex. l'alimentation d'une PAC = électricité + chauffage) */
+const P3LOTS=[["all","Tout"],["elec","Électricité"],["chauf","Chauffage"],["plomb","Plomberie"],["vent","Ventilation"],["com","Réseau"]];
+function p3Lots(c){
+ const k=c.kind,n=c.name||"";
+ if(k==="ef"||k==="ec"||k==="evac")return ["plomb"];
+ if(k==="chauf")return ["chauf","elec"];
+ if(k==="hydro"||k==="frigo")return ["chauf"];
+ if(k==="air")return /^CET/.test(n)?["plomb","vent"]:["vent"];
+ if(k==="vmc"||k==="vmci")return ["vent"];
+ if(k==="cmd")return /VMC/.test(n)?["vent"]:["chauf"];
+ if(k==="com")return ["com"];
+ if(k==="spec"){if(/PAC|Module hydraulique/.test(n))return ["elec","chauf"];if(/VMC/.test(n))return ["elec","vent"];if(/Chauffe-eau/.test(n))return ["elec","plomb"];}
+ return ["elec"];
+}
+const p3InLot=(c,lot)=>!lot||lot==="all"||p3Lots(c).includes(lot);
+/* repères normatifs affichés sous le tableau selon le lot choisi */
+const P3NORM={
+ all:["Choisir un lot (électricité, chauffage, plomberie…) pour n'afficher que ses circuits et ses repères normatifs. La maquette et le plan suivent le filtre."],
+ elec:["NF C 15-100 : éclairage 8 points max par circuit (1,5 mm² / 16 A) ; prises 12 socles max en 2,5 mm² / 20 A (8 en 1,5 mm² / 16 A).","Circuits spécialisés : plaque 6 mm² / 32 A, four, lave-linge, lave-vaisselle 2,5 mm² / 20 A chacun sur leur propre circuit.","Interrupteurs différentiels 30 mA : 8 circuits maximum chacun ; type A pour plaque, lave-linge et borne (type F conseillé pour PAC et lave-linge).","Tableau dans la GTL, 20 % de place libre ; organes de commande entre 1,00 et 1,80 m (0,75 à 1,30 m en logement accessible PMR)."],
+ chauf:["Radiateurs électriques : 3 500 W max en 1,5 mm² / 16 A, 4 500 W max en 2,5 mm² / 20 A, fil pilote dans la même gaine, sortie de câble (pas de prise).","PAC : circuit dédié depuis le tableau, différentiel 30 mA (type F conseillé), disjoncteur courbe C au calibre de la notice, sectionneur près de l'unité extérieure.","Liaisons frigorifiques : cuivre frigorifique isolé, tirage au vide ; manipulation des fluides réservée à un professionnel titulaire de l'attestation de capacité.","Réseau d'eau de chauffage : soupape 3 bar, vase d'expansion, purgeurs, pot à boues ; remplissage par disconnecteur CA (NF EN 1717).","Neuf : le système de chauffage est fixé par l'étude thermique RE2020."],
+ plomb:["NF DTU 60.1 / 60.11 : pression conseillée de 1 à 3 bar aux points de puisage ; réducteur de pression au-delà de 3 bar (groupe de sécurité du chauffe-eau taré à 7 bar).","Distribution en pieuvre depuis la nourrice : un tube par point (multicouche ou PER Ø 16, Ø 20 pour une baignoire), sous fourreau, sans raccord noyé, robinet d'arrêt par départ.","Chauffe-eau : groupe de sécurité NF taré à 7 bar sur l'eau froide, évacuation par siphon ou entonnoir, raccords diélectriques sur cuve acier.","Eau chaude (arrêté du 30 nov. 2005) : 50 °C max aux points des pièces de toilette (mitigeur thermostatique ou limiteur), 60 °C max ailleurs ; au-delà de 3 L entre production et puisage, bouclage ou traçage.","Évacuations NF DTU 60.11 / 60.33 (PVC) : lavabo Ø 32, évier, douche, baignoire, lave-linge et lave-vaisselle Ø 40, WC Ø 100 ; pente de 1 à 3 cm/m ; un siphon par appareil.","Chute Ø 100 prolongée en ventilation primaire hors toiture ; collecteur enterré pente ≥ 1 cm/m, regard à chaque changement de direction.","Protection du réseau public (NF EN 1717) : clapet anti-retour EA après compteur, robinet extérieur avec anti-retour et purge hors gel.","Salle d'eau : canalisations métalliques reliées à la liaison équipotentielle (NF C 15-100)."],
+ vent:["Arrêté du 24 mars 1982 : extraction en pièces humides (cuisine, salle de bain, WC), entrées d'air dans les pièces sèches, détalonnage des portes.","VMC en fonctionnement permanent : circuit dédié 2 A, pas d'interrupteur sur le circuit (commande 2 vitesses en cuisine uniquement).","NF DTU 68.3 : gaines isolées dans les volumes non chauffés, rayons de courbure larges, rejet hors toiture ; en double flux, prise d'air neuf éloignée du rejet."],
+ com:["NF C 15-100 : coffret de communication dans la GTL, au moins 1 prise RJ45 par pièce principale (2 dans le séjour), câblage en étoile.","Câble catégorie 6 minimum, 100 m max par lien ; grade 2TV (télévision + données) en logement neuf."]
+};
+const P3DEF=()=>({log:"maison",rooms:[{p:"entree",s:8,q:1},{p:"sejour",s:30,q:1},{p:"cuisine",s:12,q:1},{p:"chambre",s:11,q:3},{p:"sdb",s:6,q:1},{p:"wc",s:3,q:1},{p:"garage",s:20,q:1}],sys:{chauf:"rad",ce:"elec",vmc:"sf",ecl:1,pri:1,spec:1,irve:1,pv:0,com:1,eau:1}});
 function p3H(){if(!state.house)state.house=P3DEF();return state.house;}
 function p3Model(H){
  const nm=t=>(HPIECES.find(p=>p[0]===t)||[t,t])[1];
@@ -4535,7 +4906,7 @@ function p3Model(H){
  const heat=rooms.filter(r=>!["garage"].includes(r.type));
  if(S.chauf==="rad"||S.chauf==="plancher"){const dv=[];heat.forEach(r=>{if(S.chauf==="plancher"&&r.type!=="sdb"){const w=Math.round(r.area*100/50)*50;dv.push({w,e:add({t:"thermo",x:r.x+r.w-0.3,y:1.5,z:r.z+0.08,lab:`Thermostat plancher ${w} W`,room:r.name,floor:r})});return;}const x=hRoom({p:r.type,s:r.area,t:"auto"},A);for(let i=0;i<x.n;i++)dv.push({w:x.each,e:add({t:x.type==="sechesv"?"ssv":"rad",x:r.x+r.w*(i+1)/(x.n+1),y:0.45,z:r.z+r.d-0.12,lab:`${HT[x.type].t} ${x.each} W`,room:r.name})});});
   let cur=null;const cap=S.chauf==="plancher"?5400:4500;dv.forEach(d=>{if(!cur||cur.w+d.w>cap||S.chauf==="plancher"){cur={w:0,list:[]};cur.idx=circ.filter(c=>c.kind==="chauf").length+1;circ.push(cur.c={kind:"chauf",name:"",cable:"",prot:"",els:cur.list});}cur.w+=d.w;cur.list.push(d.e);cur.c.w=cur.w;});
-  circ.filter(c=>c.kind==="chauf").forEach((c,i)=>{const w=c.w;c.name=`Chauffage ${i+1} (${w} W)`;if(S.chauf==="plancher"){c.cable=w<=1700?"3G1,5":w<=3400?"3G2,5":w<=4200?"3G4":"3G6";c.prot=w<=1700?"Disj. 16 A":w<=3400?"Disj. 25 A":w<=4200?"Disj. 32 A":"Disj. 40 A";}else{c.cable=(w<=3500?"4G1,5":"4G2,5")+" (fil pilote)";c.prot=w<=3500?"Disj. 16 A":"Disj. 20 A";}});}
+  circ.filter(c=>c.kind==="chauf").forEach((c,i)=>{const w=c.w;c.name=`Chauffage ${i+1} (${w} W)`;if(S.chauf==="plancher"){c.cable=w<=1700?"3G1,5":w<=3400?"3G2,5":w<=4200?"3G4":"3G6";c.prot=w<=1700?"Disj. 16 A":w<=3400?"Disj. 20 A":w<=4200?"Disj. 25 A":"Disj. 32 A";}else{c.cable=(w<=3500?"4G1,5":"4G2,5")+" (fil pilote)";c.prot=w<=3500?"Disj. 16 A":"Disj. 20 A";}});}
  const UE=add({t:"ue",x:W/2,y:0.35,z:Dz+0.9,lab:"Unité extérieure PAC",room:"Extérieur",hide:!(S.chauf==="pacaa"||S.chauf==="pacae")});
  if(S.chauf==="pacaa"){const ui=heat.filter(r=>!["sdb","wc","entree"].includes(r.type)).map(r=>add({t:"split",x:r.x+r.w/2,y:2.15,z:r.z+r.d-0.15,lab:"Unité intérieure murale",room:r.name}));
   C("spec","PAC air/air (unité extérieure)","R2V 3G2,5 à 3G6 selon notice","Diff. 30 mA type F + disj. selon notice",[UE]);
@@ -4552,7 +4923,7 @@ function p3Model(H){
  if(S.chauf==="pacaa")add({t:"telec",x:sj.x+0.9,y:1.5,z:sj.z+0.08,lab:"Télécommande murale / thermostat PAC (option filaire)",room:sj.name});
  if(S.chauf==="pacae"){const md=els.find(e=>e.t==="module");const th=add({t:"thermo",x:sj.x+0.9,y:1.5,z:sj.z+0.08,lab:"Thermostat d'ambiance PAC (filaire ou radio)",room:sj.name});if(md)C("cmd","Thermostat d'ambiance PAC","Câble 2 × 1 mm² ou bus selon notice (radio possible)","—",[th]).from=md;}
  /* IRVE */
- if(S.irve){const g=rooms.find(r=>r.type==="garage");const p=g?{x:g.x+g.w-0.1,y:1.2,z:g.z+g.d/2}:{x:W+0.6,y:1.0,z:0.6};C("spec","Borne de recharge","R2V 3G6 mini (7,4 kW, notice)","Diff. 30 mA type A/F dédié + disj. 32 A",[add({t:"irve",...p,lab:"Borne de recharge VE",room:g?g.name:"Extérieur"})]);mod("Pilotage de la borne (heures creuses / délestage)");}
+ if(S.irve){const g=rooms.find(r=>r.type==="garage");const p=g?{x:g.x+g.w-0.1,y:1.2,z:g.z+g.d/2}:{x:W+0.6,y:1.0,z:0.6};C("spec","Borne de recharge","R2V 3G6 mini (7,4 kW, notice)","Diff. 30 mA dédié (B, ou A/F si détection 6 mA DC) + disj. 32 A",[add({t:"irve",...p,lab:"Borne de recharge VE",room:g?g.name:"Extérieur"})]);mod("Pilotage de la borne (heures creuses / délestage)");}
  /* PV */
  if(S.pv&&H.log==="maison"){const pv=add({t:"pv",x:W*0.62,y:3.9,z:Dz*0.72,lab:"Champ photovoltaïque (toiture)",room:"Toiture",big:{w:Math.min(W*0.4,5),d:Math.min(Dz*0.3,2.6)}});const r=first("garage","entree");const ond=add({t:"ond",x:r.x+0.9,y:1.3,z:r.z+0.08,lab:"Onduleur / coffrets DC-AC",room:r.name});
   const dc=C("pv","Câble solaire DC (panneaux → onduleur)","Câble solaire 4 ou 6 mm²","Coffret DC",[ond]);dc.from=pv;C("spec","Onduleur (AC)","R2V 3G selon onduleur","Coffret AC + disj. dédié",[ond]);}
@@ -4560,10 +4931,35 @@ function p3Model(H){
  {const g=[0,1].map(i=>add({t:"sock",x:T.x+0.42+0.16*i,y:0.95,z:T.z,lab:"Prise 2P+T 16 A de la GTL (box, équipements de communication)",room:ent.name}));C("pri","Prises GTL / communication (2 PC)","3G1,5","Disj. 16 A",g);}
  if(S.com){const com=add({t:"com",x:T.x+0.75,y:1.3,z:T.z,lab:"Coffret de communication (grade 2TV)",room:ent.name});add({t:"dtio",x:T.x+0.75,y:0.75,z:T.z,lab:"DTIO / PTO + box opérateur (arrivée fibre ou cuivre)",room:ent.name});
   rooms.forEach(r=>{const n=r.type==="sejour"?2:["chambre","bureau"].includes(r.type)?1:0;per(r,n,0.32,0.09).forEach(p=>{const e=add({t:"rj45",x:Math.min(r.x+r.w-0.2,Math.max(r.x+0.2,p.x+0.25)),y:0.32,z:p.z,lab:"Prise RJ45",room:r.name});const c=C("com","RJ45 "+r.name,"Câble cat. 6 (étoile, 100 m max)","—",[e]);c.from=com;});});}
+ /* plomberie : arrivée, nourrice (pieuvre), eau chaude depuis le chauffe-eau, évacuations jusqu'à la chute (NF DTU 60.1 / 60.11) */
+ if(S.eau!==0){const mai=H.log==="maison",wet=rooms.filter(r=>["cuisine","sdb","wc"].includes(r.type));
+  if(wet.length){const src=first("garage","cuisine","entree"),front=src.z<0.01;
+   const cpt=add({t:"cpt",x:src.x+0.25,y:0.5,z:src.z+0.1,lab:mai?"Arrivée d'eau : compteur (regard en limite de propriété), robinet d'arrêt général, clapet anti-retour EA, filtre":"Arrivée d'eau du logement (gaine palière) : robinet d'arrêt, compteur divisionnaire, clapet anti-retour EA",room:src.name});
+   const nour=add({t:"nour",x:src.x+0.75,y:0.6,z:src.z+0.1,lab:"Nourrice eau froide (un robinet d'arrêt par départ) + réducteur de pression si > 3 bar",room:src.name});
+   C("ef","Arrivée d'eau générale",mai?"Tube PE Ø 25 enterré (0,80 m, hors gel) puis multicouche 26 × 3":"Tube multicouche 20 × 2 (gaine palière → nourrice)","Robinet d'arrêt + clapet EA + filtre",[nour]).from=cpt;
+   const ceE=els.find(e=>e.t==="ce"||e.t==="cet");
+   if(ceE)C("ef","Eau froide → chauffe-eau","Tube multicouche 20 × 2","Groupe de sécurité NF 7 bar",[ceE]).from=nour;
+   const wr=first("wc","sdb"),chute=add({t:"chute",x:wr.x+0.15,y:1.25,z:wr.z+0.15,lab:mai?"Chute EU / EV Ø 100 (ventilée en toiture)":"Raccordement à la chute collective Ø 100",room:wr.name});
+   const P=[];/* points d'eau : [élément, eau froide, eau chaude, Ø évacuation] */
+   by("cuisine").forEach(r=>{P.push([add({t:"evier",x:r.x+r.w*0.85,y:0.9,z:r.z+r.d-0.35,lab:"Évier (EF + EC, évacuation Ø 40)",room:r.name}),1,1,40]);});
+   by("sdb").forEach(r=>{const bain=r.area>=7;P.push([add({t:"lavabo",x:r.x+0.4,y:0.85,z:r.z+r.d-0.3,lab:"Lavabo (EF + EC, évacuation Ø 32)",room:r.name}),1,1,32]);
+    P.push([add(bain?{t:"bain",x:r.x+r.w-0.45,y:0.28,z:r.z+r.d-0.95,lab:"Baignoire (EF + EC Ø 20, évacuation Ø 40)",room:r.name}:{t:"douche",x:r.x+r.w-0.5,y:0.04,z:r.z+r.d-0.5,lab:"Douche (EF + EC, évacuation Ø 40)",room:r.name}),1,1,40]);});
+   (by("wc").length?by("wc"):by("sdb").slice(0,1)).forEach(r=>P.push([add({t:"wc",x:r.x+r.w/2,y:0.2,z:r.z+0.4,lab:"WC (EF, robinet flotteur ; évacuation Ø 100)",room:r.name}),1,0,100]));
+   els.filter(e=>e.t==="ll"||e.t==="lv").forEach(e=>P.push([e,1,0,40]));
+   const rmOrd=[...new Set(P.map(p=>p[0].room))];
+   rmOrd.forEach(rn=>{const L=P.filter(p=>p[0].room===rn),bain=L.some(p=>p[0].t==="bain"),sdb=/Salle de bain/.test(rn);
+    const ef=L.filter(p=>p[1]).map(p=>p[0]),ec=L.filter(p=>p[2]).map(p=>p[0]);
+    if(ef.length)C("ef","Eau froide — "+rn,bain?"Tube multicouche 16 × 2 (20 × 2 pour la baignoire)":"Tube multicouche 16 × 2 (ou PER Ø 16)","Robinet d'arrêt par départ",ef).from=nour;
+    if(ec.length&&ceE)C("ec","Eau chaude — "+rn,bain?"Tube multicouche 16 × 2 calorifugé (20 × 2 baignoire)":"Tube multicouche 16 × 2 calorifugé",sdb?"Mitigeur thermostatique (50 °C max)":"60 °C max au puisage",ec).from=ceE;
+    [...new Set(L.map(p=>p[3]))].sort((a,b)=>a-b).forEach(d=>C("evac",`Évacuation Ø ${d} — ${rn}`,`Tube PVC Ø ${d} (pente 1 à 3 cm/m)`,"Siphon par appareil",L.filter(p=>p[3]===d).map(p=>p[0])).from=chute);});
+   if(ceE)C("evac","Évacuation groupe de sécurité","Tube PVC Ø 32 + siphon / entonnoir","Garde d'eau (siphon)",[ceE]).from=chute;
+   if(mai){const rob=add({t:"rob",x:src.x+0.5,y:0.6,z:front?-0.08:Dz+0.08,lab:"Robinet extérieur (anti-retour HA, purge hors gel)",room:"Extérieur"});C("ef","Robinet extérieur","Tube multicouche 16 × 2 (ou PER Ø 16)","Robinet de purge + anti-retour (NF EN 1717)",[rob]).from=nour;
+    const vp=add({t:"toit",x:chute.x,y:3.7,z:chute.z,lab:"Ventilation primaire de chute Ø 100 (sortie hors toiture)",room:"Toiture"});C("evac","Ventilation primaire","Tube PVC Ø 100 prolongé hors toiture","Chapeau de ventilation",[vp]).from=chute;
+    const fr=chute.z<Dz/2,rg=add({t:"regard",x:chute.x,y:0,z:fr?-0.6:Dz+0.6,lab:"Regard de branchement (tout-à-l'égout ou assainissement non collectif)",room:"Extérieur"});C("evac","Collecteur → regard","Tube PVC Ø 100 enterré (pente ≥ 1 cm/m)","Regard à chaque changement de direction",[rg]).from=chute;}}}
  /* tracé et longueurs */
  const rt=(a,b,h)=>[[a.x,a.y,a.z],[a.x,h,a.z],[b.x,h,a.z],[b.x,h,b.z],[b.x,b.y,b.z]];
  circ.forEach((c,i)=>{const K=P3K[c.kind],h=K.h+((i%5)-2)*0.02;let from=c.from||tab;const pts=[];
-  const rem=[...c.els];let cur=from;while(rem.length){rem.sort((u,v)=>(Math.abs(u.x-cur.x)+Math.abs(u.z-cur.z))-(Math.abs(v.x-cur.x)+Math.abs(v.z-cur.z)));const nx=rem.shift();const seg=rt(cur,nx,c.kind==="pv"?3.3:c.kind==="air"&&nx.y>3?Math.max(h,cur.y):h);if(!pts.length)pts.push(seg[0]);pts.push(...seg.slice(1));if(!["com","frigo","vmc","vmci","air","cmd"].includes(c.kind))cur=nx;}
+  const rem=[...c.els];let cur=from;while(rem.length){rem.sort((u,v)=>(Math.abs(u.x-cur.x)+Math.abs(u.z-cur.z))-(Math.abs(v.x-cur.x)+Math.abs(v.z-cur.z)));const nx=rem.shift();const seg=rt(cur,nx,c.kind==="pv"?3.3:c.kind==="air"&&nx.y>3?Math.max(h,cur.y):h);if(!pts.length)pts.push(seg[0]);pts.push(...seg.slice(1));if(!["com","frigo","vmc","vmci","air","cmd","ef","ec"].includes(c.kind))cur=nx;}
   c.pts=pts;let L=0;for(let k=1;k<pts.length;k++)L+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1],pts[k][2]-pts[k-1][2]);c.len=Math.ceil(L*1.1);});
  return {rooms,els,circ,W,Dz,T};
 }
@@ -4577,9 +4973,12 @@ const fmt = (n, d = 2) => n.toFixed(d).replace(".", ",");
 const HAUT = {
   sock: "Axe à 0,30 m (≥ 5 cm du sol fini pour un socle 16 A)", sw: "Commande entre 0,90 et 1,30 m (logement neuf)",
   light: "Point de centre DCL au plafond", rad: "Sous la fenêtre, ~0,15 m du sol", rj45: "Comme une prise : ~0,30 m",
-  tab: "Organes de commande entre 0,90 et 1,80 m", sw2: "À côté de l'interrupteur de la cuisine, ~1,10 m",
+  tab: "Organes de commande entre 1,00 et 1,80 m (0,75 à 1,30 m en logement PMR)", sw2: "À côté de l'interrupteur de la cuisine, ~1,10 m",
   bouche: "En partie haute, au plafond ou en haut de mur", ea: "En haut de menuiserie", thermo: "~1,50 m, loin des sources de chaleur",
-  plaque: "Sortie de câble 32 A derrière le plan de travail", irve: "Selon notice, souvent 0,90 à 1,20 m"
+  plaque: "Sortie de câble 32 A derrière le plan de travail", irve: "Selon notice, souvent 0,90 à 1,20 m",
+  evier: "Plan de travail ~0,90 m ; évacuation Ø 40", lavabo: "Plan de vasque ~0,85 m ; évacuation Ø 32", wc: "Alimentation ~0,15 à 0,20 m ; évacuation Ø 100",
+  douche: "Receveur : évacuation Ø 40", bain: "Évacuation Ø 40, trappe de visite", cpt: "Compteur protégé du gel et accessible", nour: "Nourrice accessible (trappe), un robinet par départ",
+  rob: "Robinet purgeable hors gel", chute: "Chute Ø 100 verticale, ventilée en toiture", regard: "En limite de propriété, accessible"
 };
 
 const GEO = () => ({
@@ -4593,13 +4992,18 @@ const GEO = () => ({
   ond: () => new THREE.BoxGeometry(0.45, 0.55, 0.15), module: () => new THREE.BoxGeometry(0.5, 0.8, 0.4), rj45: () => new THREE.BoxGeometry(0.09, 0.09, 0.035),
   thermo: () => new THREE.BoxGeometry(0.09, 0.12, 0.03), ea: () => new THREE.BoxGeometry(0.45, 0.05, 0.07), toit: () => new THREE.CylinderGeometry(0.13, 0.13, 0.6, 16),
   sw2: () => new THREE.BoxGeometry(0.1, 0.14, 0.035), mod: () => new THREE.BoxGeometry(0.17, 0.12, 0.06), grille: () => new THREE.BoxGeometry(0.3, 0.3, 0.04),
-  dtio: () => new THREE.BoxGeometry(0.3, 0.3, 0.07), telec: () => new THREE.BoxGeometry(0.09, 0.13, 0.025)
+  dtio: () => new THREE.BoxGeometry(0.3, 0.3, 0.07), telec: () => new THREE.BoxGeometry(0.09, 0.13, 0.025),
+  evier: () => new THREE.BoxGeometry(0.8, 0.2, 0.5), lavabo: () => new THREE.BoxGeometry(0.6, 0.18, 0.45), douche: () => new THREE.BoxGeometry(0.9, 0.08, 0.9),
+  bain: () => new THREE.BoxGeometry(0.75, 0.55, 1.7), wc: () => new THREE.BoxGeometry(0.38, 0.4, 0.6), cpt: () => new THREE.BoxGeometry(0.25, 0.2, 0.12),
+  nour: () => new THREE.BoxGeometry(0.5, 0.12, 0.12), rob: () => new THREE.BoxGeometry(0.06, 0.12, 0.1), chute: () => new THREE.CylinderGeometry(0.055, 0.055, 2.5, 16),
+  regard: () => new THREE.BoxGeometry(0.45, 0.1, 0.45)
 });
 const SYSBLK = "#151515";
 const ECOL = { light: "#ffd23f", sw: "#ffffff", sock: "#ffffff", rad: SYSBLK, radeau: SYSBLK, ssv: SYSBLK, split: SYSBLK, ue: SYSBLK, ce: SYSBLK, cet: SYSBLK,
   tab: SYSBLK, com: SYSBLK, vmcbox: SYSBLK, vmcdf: SYSBLK, bouche: "#0a0a0a", bouchei: "#0a0a0a", plaque: SYSBLK, four: SYSBLK, lv: SYSBLK, ll: SYSBLK,
   irve: SYSBLK, ond: SYSBLK, module: SYSBLK, rj45: "#2e9d3a", thermo: "#ffffff", ea: "#ffffff", toit: "#0a0a0a", sw2: "#00897b", mod: SYSBLK, grille: "#0a0a0a",
-  dtio: SYSBLK, telec: "#ffffff" };
+  dtio: SYSBLK, telec: "#ffffff", evier: "#b0bec5", lavabo: "#fafafa", douche: "#fafafa", bain: "#fafafa", wc: "#fafafa", cpt: "#1565c0",
+  nour: "#b87333", rob: "#b87333", chute: "#9e9e9e", regard: "#616161" };
 
 /* un équipement en 3D ; dy décale verticalement (vue éclatée) */
 function mkEl(e, i, dy = 0, mat) {
@@ -4625,8 +5029,8 @@ const BLK = k => ["vmc", "vmci", "air"].includes(k);
 function mkCirc(c, j, dy = 0, opt = {}) {
   const pts = c.pts.map(p => new THREE.Vector3(p[0], p[1] + dy, p[2]));
   const col = KN[c.kind].c;
-  const duct = ["hydro", "frigo", "vmc", "vmci", "air"].includes(c.kind);
-  const r = duct ? (c.kind === "air" ? 0.075 : /125/.test(c.cable) ? 0.06 : c.kind === "vmc" || c.kind === "vmci" ? 0.045 : 0.03) : (opt.wire || 0);
+  const duct = ["hydro", "frigo", "vmc", "vmci", "air", "ef", "ec", "evac"].includes(c.kind);
+  const r = duct ? (c.kind === "evac" ? (/100/.test(c.cable) ? 0.05 : 0.025) : c.kind === "ef" || c.kind === "ec" ? 0.015 : c.kind === "air" ? 0.075 : /125/.test(c.cable) ? 0.06 : c.kind === "vmc" || c.kind === "vmci" ? 0.045 : 0.03) : (opt.wire || 0);
   let o;
   if (r) {
     const cv = new THREE.CurvePath(); for (let k = 1; k < pts.length; k++) cv.add(new THREE.LineCurve3(pts[k - 1], pts[k]));
@@ -4753,7 +5157,7 @@ function setM(M) {
   D.els.forEach(e => { if (e.t !== "ea") return; const r = D.rooms.find(r => r.name === e.room); if (r && r.z > 0.01 && Math.abs(r.z - last) < 0.01) e.z = D.Dz - 0.1; });
   ELKIND = D.els.map(() => null);
   D.circ.forEach(c => c.els.forEach(i => { if (!ELKIND[i]) ELKIND[i] = c.kind; }));
-  D.els.forEach((e, i) => { if (!ELKIND[i]) ELKIND[i] = ({ sw: "ecl", ea: "vmc", mod: "spec", dtio: "com", com: "com", tab: "tab", vmcbox: "vmc", vmcdf: "vmc", ond: "pv", pv: "pv", ssv: "chauf", telec: "chauf" })[e.t] || "tab"; });
+  D.els.forEach((e, i) => { if (!ELKIND[i]) ELKIND[i] = ({ sw: "ecl", ea: "vmc", mod: "spec", dtio: "com", com: "com", tab: "tab", vmcbox: "vmc", vmcdf: "vmc", ond: "pv", pv: "pv", ssv: "chauf", telec: "chauf", cpt: "ef", chute: "evac" })[e.t] || "tab"; });
   KINDS = Object.keys(KN).filter(k => D.circ.some(c => c.kind === k));
   return D;
 }
@@ -4907,7 +5311,8 @@ const SYM = {
   bouchei: () => `<circle r="6" class="s f"/><text y="2.5" class="tx">I</text>`,
 };
 const BOX = { tab: ["Tableau", 0.5], com: ["Com", 0.38], dtio: ["DTIO", 0.3], mod: ["", 0.17], plaque: ["PC", 0.58], four: ["F", 0.58], lv: ["LV", 0.58], ll: ["LL", 0.6], ce: ["CE", 0.56], cet: ["CET", 0.64],
-  irve: ["IRVE", 0.3], ond: ["OND", 0.45], vmcbox: ["VMC", 0.6], vmcdf: ["VMC DF", 0.85], toit: ["↑", 0.26], module: ["MOD", 0.5], ue: ["UE", 0.9], split: ["UI", 0.85], telec: ["T", 0.09], grille: ["G", 0.3] };
+  irve: ["IRVE", 0.3], ond: ["OND", 0.45], vmcbox: ["VMC", 0.6], vmcdf: ["VMC DF", 0.85], toit: ["↑", 0.26], module: ["MOD", 0.5], ue: ["UE", 0.9], split: ["UI", 0.85], telec: ["T", 0.09], grille: ["G", 0.3],
+  evier: ["ÉV", 0.8], lavabo: ["LAV", 0.6], douche: ["DO", 0.9], bain: ["BAIN", 0.75], wc: ["WC", 0.38], cpt: ["CPT", 0.25], nour: ["NOUR", 0.5], rob: ["R", 0.06], chute: ["CH", 0.11], regard: ["RG", 0.45] };
 function symbol(e, i) {
   const x = PX(e.x), y = PY(e.z), a = wallAngle(e);
   if (e.t === "rad" || e.t === "ssv" || e.t === "radeau") {
@@ -4958,7 +5363,7 @@ function planSVG() {
   D.rooms.filter(r => r.z < 0.01).forEach(r => s += dim(PX(r.x), yF + 26, PX(r.x + r.w), yF + 26, fmt(r.w)));
   s += `<text x="${(x0 + x1) / 2}" y="${yF + 52}" class="fac">Façade avant (rue)</text>`;
   /* câblage */
-  s += `<g id="wires">${D.circ.map((c, j) => { const o = ((j % 5) - 2) * 1.6; const d = c.pts.map((p, k) => `${k ? "L" : "M"}${(PX(p[0]) + o).toFixed(1)} ${(PY(p[2]) + o).toFixed(1)}`).join(""); return `<path d="${d}" class="wire" data-c="${j}" data-k="${c.kind}" style="stroke:${KN[c.kind].c}" ${["vmc", "vmci", "air", "frigo", "hydro"].includes(c.kind) ? 'stroke-width="4" stroke-opacity=".55"' : ""}/>`; }).join("")}</g>`;
+  s += `<g id="wires">${D.circ.map((c, j) => { const o = ((j % 5) - 2) * 1.6; const d = c.pts.map((p, k) => `${k ? "L" : "M"}${(PX(p[0]) + o).toFixed(1)} ${(PY(p[2]) + o).toFixed(1)}`).join(""); return `<path d="${d}" class="wire" data-c="${j}" data-k="${c.kind}" style="stroke:${KN[c.kind].c}" ${["vmc", "vmci", "air", "frigo", "hydro", "evac"].includes(c.kind) ? 'stroke-width="4" stroke-opacity=".55"' : ""}/>`; }).join("")}</g>`;
   /* symboles */
   s += `<g id="syms">${D.els.map((e, i) => symbol(e, i)).join("")}</g>`;
   return `<svg viewBox="0 0 ${VW} ${VH}" id="plan" role="img" aria-label="Plan d'électricité du logement"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6b7280"/></marker></defs>${s}</svg>`;
@@ -4973,6 +5378,23 @@ function legendSVG() {
 return { setM, build, planSVG, legendSVG, circOfEl, roomCircs, HAUT, get D() { return D; }, get ELKIND() { return ELKIND; } };
 })();
 
+function p3TblTitle(circ,rs){const lot=state.p3lot||"all",l=(P3LOTS.find(x=>x[0]===lot)||P3LOTS[0])[1],n=circ.filter((c,i)=>p3InLot(c,lot)&&(!rs||rs.has(i))).length;
+ return "Circuits et longueurs estimées"+(lot!=="all"?" — "+l:"")+(state.p3room!=null?" — "+state.p3room:"")+(lot!=="all"||state.p3room!=null?` (${n})`:"");}
+function p3NormHTML(lot){const N=P3NORM[lot]||P3NORM.all;return `<p class="sub">${lot==="all"?"Repères":"Repères normatifs et contraintes — "+esc((P3LOTS.find(x=>x[0]===lot)||P3LOTS[0])[1])}</p><ul class="list">${N.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;}
+/* circuits visibles : lot choisi (et pièce choisie pour le tableau) */
+function p3LotSet(){const D=P3V.D;return D?new Set(D.circ.map((c,j)=>p3InLot(c,state.p3lot)?j:-1).filter(j=>j>=0)):null;}
+function p3Rows(){
+ const rs=state.p3room!=null&&P3V.D?P3V.roomCircs(state.p3room):null,M=p3Model(p3H());if(!M)return;
+ document.querySelectorAll("tr[data-p3hl]").forEach(t=>{const j=+t.dataset.p3hl;t.hidden=(!!rs&&!rs.has(j))||!p3InLot(M.circ[j],state.p3lot);});
+ const th=$("p3tblh");if(th)th.textContent=p3TblTitle(M.circ,rs);
+}
+function p3LotSel(k){
+ state.p3lot=k||"all";save();
+ document.querySelectorAll("[data-p3lot]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p3lot===state.p3lot));
+ if(state.p3hl!=null&&P3V.D&&!p3InLot(P3V.D.circ[state.p3hl],state.p3lot)){state.p3hl=null;document.querySelectorAll("tr[data-p3hl]").forEach(t=>t.classList.remove("on"));const inf=$("p3info");if(inf&&state.p3room==null)inf.hidden=true;}
+ p3Rows();const nb=$("p3norm");if(nb)nb.innerHTML=p3NormHTML(state.p3lot);const cl=$("p3cartl");if(cl)cl.textContent=state.p3lot==="plomb"?"Ajouter les tubes au récapitulatif":"Ajouter les câbles au récapitulatif";
+ p3Apply();p3BubBuild();
+}
 function plan3dView(){
  const H=p3H(), M=p3Model(H), S=H.sys;
  const types=HPIECES;
@@ -4982,6 +5404,9 @@ function plan3dView(){
  const byKind={};if(M)M.circ.forEach(c=>{(byKind[c.kind]=byKind[c.kind]||[]).push(c);});
  const off=new Set(state.p3off||[]), mode=state.p3mode==="2d"?"2d":"3d";
  if(M&&state.p3room!=null&&!M.rooms.some(r=>r.name===state.p3room))state.p3room=null;
+ const lots=M?P3LOTS.filter(([k])=>k==="all"||M.circ.some(c=>p3InLot(c,k))):[];
+ if(!lots.some(([k])=>k===state.p3lot))state.p3lot="all";
+ const lot=state.p3lot;
  const room=state.p3room??null, rsv=M&&room!=null?new Set(M.circ.map((c,i)=>c.els.some(e=>e.room===room)?i:-1).filter(i=>i>=0)):null;
  return `<section class="card"><div class="cardhead"><h2 class="cardtitle">Schéma 3D du logement</h2><div class="seg" role="group" aria-label="Logement">${[["maison","Maison"],["appart","Appartement"]].map(([k,l])=>`<button type="button" data-p3log="${k}" aria-pressed="${H.log===k}">${l}</button>`).join("")}</div></div>
   <p class="qhint" style="margin:0">Compose le logement pièce par pièce, choisis les systèmes : l'assistant place les équipements selon la NF C 15-100 et trace le câblage depuis le tableau jusqu'à chaque élément.</p>
@@ -4989,25 +5414,27 @@ function plan3dView(){
   <div><p class="sub">Chauffage</p><div class="chips">${ch.map(([k,l])=>`<button type="button" class="chip" data-p3ch="${k}" aria-pressed="${S.chauf===k}">${esc(l)}</button>`).join("")}</div>
   <p class="sub" style="margin-top:12px">Ventilation</p><div class="chips">${[["0","Aucune"],["sf","Simple flux hygro"],["df","Double flux"]].map(([k,l])=>`<button type="button" class="chip" data-p3opt="vmc:${k}" aria-pressed="${String(S.vmc===1?"sf":S.vmc||0)===k}">${esc(l)}</button>`).join("")}</div>
   <p class="sub" style="margin-top:12px">Eau chaude</p><div class="chips">${[["0","Aucun"],["elec","Chauffe-eau électrique"],["thermo","Thermodynamique (CET)"]].map(([k,l])=>`<button type="button" class="chip" data-p3opt="ce:${k}" aria-pressed="${String(S.ce===1?"elec":S.ce||0)===k}">${esc(l)}</button>`).join("")}</div>
-  <p class="sub" style="margin-top:12px">Systèmes</p><div class="p3chks">${chk("ecl","Éclairage")}${chk("pri","Prises")}${chk("spec","Cuisine et lave-linge")}${chk("com","Réseau RJ45")}${chk("irve","Borne de recharge")}${H.log==="maison"?chk("pv","Photovoltaïque"):""}</div></div></div></section>
+  <p class="sub" style="margin-top:12px">Systèmes</p><div class="p3chks">${chk("ecl","Éclairage")}${chk("pri","Prises")}${chk("spec","Cuisine et lave-linge")}${chk("com","Réseau RJ45")}${chk("irve","Borne de recharge")}${H.log==="maison"?chk("pv","Photovoltaïque"):""}<label class="p3chk"><input type="checkbox" data-p3s="eau" ${S.eau!==0?"checked":""}>Plomberie (eau, évacuations)</label></div></div></div></section>
  <section class="card p3card"><div class="p3bar"><div class="seg" role="group" aria-label="Affichage"><button type="button" data-p3mode="3d" aria-pressed="${mode==="3d"}">Maquette 3D</button><button type="button" data-p3mode="2d" aria-pressed="${mode==="2d"}">Plan 2D</button></div>${mode==="3d"?`<div class="seg" role="group" aria-label="Toiture">${[["off","Sans toit"],["up","Toit soulevé"],["on","Toit posé"]].map(([k,l])=>`<button type="button" data-p3roof="${k}" aria-pressed="${(state.p3roof||"off")===k}">${l}</button>`).join("")}</div><button type="button" class="ghost sm" data-p3look="p3ghost" aria-pressed="${!!state.p3ghost}">Câblage seul</button><button type="button" class="ghost sm" data-p3look="p3night" aria-pressed="${!!state.p3night}">Nuit</button>${p3H().sys.chauf==="plancher"?`<button type="button" class="ghost sm" data-p3look="p3floor" aria-pressed="${!!state.p3floor}">Plancher chauffant éclaté</button>`:""}`:""}</div>
   ${M?`<div class="p3rooms" role="group" aria-label="Voir les circuits d'une pièce"><button type="button" class="chip" data-p3room="" aria-pressed="${room==null}">Tout le logement</button>${M.rooms.map(r=>{const n=M.circ.filter(c=>c.els.some(e=>e.room===r.name)).length;return `<button type="button" class="chip" data-p3room="${esc(r.name)}" aria-pressed="${room===r.name}">${esc(r.name)}<small>${n}</small></button>`;}).join("")}</div>`:""}
   <div class="p3wrap"><div id="p3canvas" class="p3canvas${mode==="2d"?" plan2d":""}" role="img" aria-label="${mode==="2d"?"Plan coté du logement":"Maquette 3D du logement et du câblage"}"><p class="qhint" id="p3msg" style="margin:auto">${mode==="2d"?"Préparation du plan…":"Chargement de la maquette 3D…"}</p></div><div class="p3bub" id="p3bub"></div><div class="p3info" id="p3info" hidden></div><div class="p3cap" id="p3cap" hidden aria-live="polite"><i id="p3capc"></i><div><b id="p3capt"></b><small id="p3caps"></small></div><em id="p3capn"></em></div></div>
   <div class="p3legend"><button type="button" class="p3leg" data-p3k="murs" aria-pressed="${!off.has("murs")}"><i style="background:#d8c9ad"></i>Murs et cloisons</button>${Object.entries(P3K).filter(([k])=>byKind[k]).map(([k,v])=>`<button type="button" class="p3leg" data-p3k="${k}" aria-pressed="${!off.has(k)}"><i style="background:${v.c}"></i>${esc(v.n)}</button>`).join("")}<span class="qhint" style="margin:0 0 0 auto">${mode==="2d"?"Clic sur une pièce, un symbole ou un câble":"Glisser pour tourner · molette pour zoomer · choisir une pièce au-dessus · clic sur un équipement"}</span></div>
   ${M&&mode==="3d"?p3VidPanel(M):M?`<p class="qhint" style="margin:8px 4px 0">La vidéo se crée depuis la maquette 3D.</p>`:""}</section>
- ${M?`<section class="card"><div class="cardhead"><h2 class="cardtitle" id="p3tblh">Circuits et longueurs estimées${room!=null?` — ${esc(room)} (${rsv.size})`:""}</h2></div>
-  <div class="p3tbl"><table><thead><tr><th>Circuit</th><th>Protection</th><th>Câble</th><th>Éléments</th><th>Longueur ≈</th></tr></thead><tbody>${M.circ.map((c,i)=>`<tr data-p3hl="${i}" class="${state.p3hl===i?"on":""}"${rsv&&!rsv.has(i)?" hidden":""}><td><span class="dot" style="background:${P3K[c.kind].c}"></span>${esc(c.name)}</td><td>${esc(c.prot)}</td><td>${esc(c.cable)}</td><td>${c.els.length}</td><td>${c.len} m</td></tr>`).join("")}</tbody></table></div>
+ ${M?`<section class="card"><div class="cardhead"><h2 class="cardtitle" id="p3tblh">${p3TblTitle(M.circ,rsv)}</h2></div>
+  <div class="chips p3lots" role="group" aria-label="Afficher un lot">${lots.map(([k,l])=>{const n=k==="all"?M.circ.length:M.circ.filter(c=>p3InLot(c,k)).length;return `<button type="button" class="chip" data-p3lot="${k}" aria-pressed="${lot===k}">${esc(l)}<small>${n}</small></button>`;}).join("")}</div>
+  <div class="p3tbl"><table><thead><tr><th>Circuit</th><th>Protection / organe</th><th>Câble / tube</th><th>Éléments</th><th>Longueur ≈</th></tr></thead><tbody>${M.circ.map((c,i)=>`<tr data-p3hl="${i}" class="${state.p3hl===i?"on":""}"${(rsv&&!rsv.has(i))||!p3InLot(c,lot)?" hidden":""}><td><span class="dot" style="background:${P3K[c.kind].c}"></span>${esc(c.name)}</td><td>${esc(c.prot)}</td><td>${esc(c.cable)}</td><td>${c.els.length}</td><td>${c.len} m</td></tr>`).join("")}</tbody></table></div>
   <p class="qhint" style="margin:0">Clique sur une ligne pour mettre le circuit en évidence dans la maquette et sur le plan. Longueurs : tracé au plafond ou au sol + 10 %, sur un plan schématique (à reprendre sur le vrai plan). Les pièces sont disposées automatiquement selon leur surface.</p>
-  <div class="actions"><button type="button" class="btn" id="p3cart">${I("box")}Ajouter les câbles au récapitulatif</button><button type="button" class="btn sec" id="p3copy">${I("copy")}Copier les circuits</button><span class="toast" id="toastp3" aria-live="polite"></span></div></section>`:""}`;
+  <div class="p3norm" id="p3norm">${p3NormHTML(lot)}</div>
+  <div class="actions"><button type="button" class="btn" id="p3cart">${I("box")}<span id="p3cartl">${lot==="plomb"?"Ajouter les tubes au récapitulatif":"Ajouter les câbles au récapitulatif"}</span></button><button type="button" class="btn sec" id="p3copy">${I("copy")}Copier les circuits</button><span class="toast" id="toastp3" aria-live="polite"></span></div></section>`:""}`;
 }
 let P3R=null;
 function p3Load(cb){
  if(window.THREE&&THREE.OrbitControls) return cb();
- if(navigator.onLine===false||window.P3FAIL) return p3Fail();
+ if(window.P3FAIL) return p3Fail();
+ /* bibliothèque 3D livrée avec l'appli (vendor/, en cache hors ligne) ; CDN seulement en secours */
+ const js=(urls,ok)=>{const [u,...rest]=urls;const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{s.remove();rest.length?js(rest,ok):p3Fail();};document.head.appendChild(s);};
  clearTimeout(window.P3T);window.P3T=setTimeout(()=>{if(!(window.THREE&&THREE.OrbitControls))p3Fail();},12000);
- const s1=document.createElement("script");s1.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
- s1.onload=()=>{const s2=document.createElement("script");s2.src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js";s2.onload=cb;s2.onerror=()=>p3Fail();document.head.appendChild(s2);};
- s1.onerror=()=>p3Fail();document.head.appendChild(s1);
+ js(["vendor/three.min.js","https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"],()=>js(["vendor/OrbitControls.js","https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"],cb));
 }
 function p3Fail(){window.P3FAIL=1;const m=$("p3msg");if(m)m.textContent="La vue 3D n'a pas pu se charger (hors connexion ou bibliothèque 3D indisponible). Le tableau des circuits reste valable.";
  if($("fv3d")&&state.fvv!=="2d"){state.fvv="2d";render();return;}
@@ -5020,9 +5447,11 @@ function plan3dBind(){
  document.querySelectorAll("[data-p3s]").forEach(el=>el.onchange=()=>{H.sys[el.dataset.p3s]=el.checked?1:0;up();});
  document.querySelectorAll("[data-p3k]").forEach(el=>el.onclick=()=>{const k=el.dataset.p3k,o=new Set(state.p3off||[]);o.has(k)?o.delete(k):o.add(k);state.p3off=[...o];el.setAttribute("aria-pressed",!o.has(k));p3Apply();});
  document.querySelectorAll("tr[data-p3hl]").forEach(el=>el.onclick=()=>{const i=+el.dataset.p3hl;p3SetHL(state.p3hl===i?null:i);});
+ document.querySelectorAll("[data-p3lot]").forEach(el=>el.onclick=()=>p3LotSel(el.dataset.p3lot));
  const M=p3Model(H);
- if(M&&$("p3cart"))$("p3cart").onclick=()=>{const agg={};M.circ.forEach(c=>{const k=c.cable;agg[k]=(agg[k]||0)+c.len;});state.cart.push({catId:"elec",fam:"cables",title:`Schéma 3D — ${M.rooms.length} pièces, ${M.circ.length} circuits`,room:"Logement",mode:"detail",lines:[...Object.entries(agg).map(([k,v])=>({name:(/^Gaine/.test(k)?"":"Câble / liaison : ")+k,qty:v,u:"m"})),...M.els.filter(e=>!e.hide&&["bouche","bouchei","ea","toit","sw2","mod","grille","dtio","telec"].includes(e.t)).reduce((acc,e)=>{const n=e.lab;const f=acc.find(x=>x.name===n);f?f.qty++:acc.push({name:n,qty:1,u:"u"});return acc;},[]),...M.circ.filter(c=>c.prot.startsWith("Disj")).reduce((acc,c)=>{const f=acc.find(x=>x.name===c.prot);f?f.qty++:acc.push({name:c.prot,qty:1,u:"u"});return acc;},[])]});save();$("toastp3").innerHTML=`Ajouté. <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;};
- if(M&&$("p3copy"))$("p3copy").onclick=()=>copy(["Schéma du logement — circuits",...M.circ.map(c=>`- ${c.name} | ${c.prot} | ${c.cable} | ${c.els.length} élément(s) | ≈ ${c.len} m`)].join("\n"),$("toastp3"),"Copié.");
+ const lotC=()=>M.circ.filter(c=>p3InLot(c,state.p3lot)),lotN=()=>state.p3lot&&state.p3lot!=="all"?" — "+(P3LOTS.find(x=>x[0]===state.p3lot)||P3LOTS[0])[1]:"";
+ if(M&&$("p3cart"))$("p3cart").onclick=()=>{const agg={},CC=lotC();CC.forEach(c=>{const k=c.cable;agg[k]=(agg[k]||0)+c.len;});cartAdd({catId:"elec",fam:"cables",title:`Schéma 3D${lotN()} — ${M.rooms.length} pièces, ${CC.length} circuits`,room:"Logement",mode:"detail",lines:[...Object.entries(agg).map(([k,v])=>({name:(/^(Gaine|Tube)/.test(k)?"":"Câble / liaison : ")+k,qty:v,u:"m"})),...M.els.filter(e=>!e.hide&&["bouche","bouchei","ea","toit","sw2","mod","grille","dtio","telec","evier","lavabo","douche","bain","wc","nour","rob","regard"].includes(e.t)&&CC.some(c=>c.els.includes(e))).reduce((acc,e)=>{const n=e.lab;const f=acc.find(x=>x.name===n);f?f.qty++:acc.push({name:n,qty:1,u:"u"});return acc;},[]),...CC.filter(c=>c.prot.startsWith("Disj")).reduce((acc,c)=>{const f=acc.find(x=>x.name===c.prot);f?f.qty++:acc.push({name:c.prot,qty:1,u:"u"});return acc;},[])]});save();$("toastp3").innerHTML=`Ajouté. <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;};
+ if(M&&$("p3copy"))$("p3copy").onclick=()=>copy(["Schéma du logement — circuits"+lotN(),...lotC().map(c=>`- ${c.name} | ${c.prot} | ${c.cable} | ${c.els.length} élément(s) | ≈ ${c.len} m`)].join("\n"),$("toastp3"),"Copié.");
  p3Dispose();
  if(!M){const m=$("p3msg");if(m)m.textContent="Ajoute au moins une pièce avec une surface.";return;}
  if(state.p3mode==="2d")p3Plan(M);else p3Load(()=>p3Scene(M));
@@ -5056,8 +5485,7 @@ function p3RoomSel(name){
  state.p3room=name||null;state.p3hl=null;
  document.querySelectorAll("[data-p3room]").forEach(b=>{if(b.classList.contains("chip"))b.setAttribute("aria-pressed",(b.dataset.p3room||null)===state.p3room);});
  const rs=state.p3room!=null&&P3V.D?P3V.roomCircs(state.p3room):null;
- document.querySelectorAll("tr[data-p3hl]").forEach(t=>{t.hidden=!!rs&&!rs.has(+t.dataset.p3hl);t.classList.remove("on");});
- const th=$("p3tblh");if(th)th.textContent="Circuits et longueurs estimées"+(state.p3room?` — ${state.p3room} (${rs.size})`:"");
+ document.querySelectorAll("tr[data-p3hl]").forEach(t=>t.classList.remove("on"));p3Rows();
  const r=p3Room(),inf=$("p3info");
  if(r&&inf){const D=P3V.D,E=D.els.filter(e=>e.room===r.name);inf.innerHTML=`<b>${esc(r.name)} · ${Math.round(r.area)} m²</b><small>${E.length} équipement${E.length>1?"s":""} · ${rs.size} circuit${rs.size>1?"s":""} — clique sur une bulle pour isoler un circuit</small>${[...rs].map(j=>{const c=D.circ[j];return `<span><i style="background:${P3K[c.kind].c}"></i>${esc(c.name)}${c.prot!=="—"?" — "+esc(c.prot):""}</span>`;}).join("")}`;inf.hidden=false;}
  else if(inf)inf.hidden=true;
@@ -5078,9 +5506,10 @@ function p3ElInfo(i){
 function p3Apply(){
  if(state.p3mode==="2d"){p3PlanHL();return;}
  if(!P3R||!P3R.V) return; const off=new Set(state.p3off||[]), hl=state.p3hl, rs=state.p3room!=null?P3V.roomCircs(state.p3room):null, D=P3V.D;
- P3R.lines.forEach(l=>{const k=l.userData.kind,j=l.userData.circ;l.visible=!off.has(k);l.material.opacity=hl!=null?(hl===j?1:0.1):rs?(rs.has(j)?1:0.07):1;});
+ const ls=p3LotSet(),elOk=i=>!ls||state.p3lot==="all"||D.els[i].t==="tab"||!P3V.circOfEl(i).length||P3V.circOfEl(i).some(({j})=>ls.has(j));
+ P3R.lines.forEach(l=>{const k=l.userData.kind,j=l.userData.circ;l.visible=!off.has(k)&&(!ls||ls.has(j));l.material.opacity=hl!=null?(hl===j?1:0.1):rs?(rs.has(j)?1:0.07):1;});
  P3R.objs.forEach(o=>{if(o.userData.kind)o.visible=!off.has(o.userData.kind);});
- P3R.V.els.forEach(m=>{const e=D.els[m.userData.el];const inC=hl!=null&&(D.circ[hl].els.includes(m.userData.el)||D.circ[hl].from===m.userData.el);m.material.opacity=(rs&&e&&e.room!==state.p3room&&!inC)||(hl!=null&&!inC&&e.t!=="tab")?0.3:1;m.scale.setScalar(inC?1.5:1);});
+ P3R.V.els.forEach(m=>{const e=D.els[m.userData.el];m.visible=elOk(m.userData.el);const inC=hl!=null&&(D.circ[hl].els.includes(m.userData.el)||D.circ[hl].from===m.userData.el);m.material.opacity=(rs&&e&&e.room!==state.p3room&&!inC)||(hl!=null&&!inC&&e.t!=="tab")?0.3:1;m.scale.setScalar(inC?1.5:1);});
  P3R.V.setLook({roof:state.p3floor?"off":(state.p3roof||"off"),floor:!!state.p3floor,ghost:!!state.p3ghost,night:!!state.p3night,dark:!!state.dark});
 }
 /* ----- bulles : une par pièce, ou une par circuit de la pièce choisie ----- */
@@ -5088,7 +5517,7 @@ function p3BubBuild(){
  const L=$("p3bub");if(!L)return;if(!P3R||!P3R.V||state.p3mode==="2d"){L.innerHTML="";if(P3R)P3R.bubs=[];return;}
  const D=P3V.D,items=[];
  if(state.p3room==null){}
- else{const off=new Set(state.p3off||[]);[...P3V.roomCircs(state.p3room)].forEach(j=>{const c=D.circ[j];if(off.has(c.kind))return;const P=c.els.map(i=>D.els[i]).filter(e=>e.room===state.p3room);if(!P.length)return;const a=P.reduce((s,e)=>[s[0]+e.x/P.length,s[1]+e.y/P.length,s[2]+e.z/P.length],[0,0,0]);
+ else{const off=new Set(state.p3off||[]);[...P3V.roomCircs(state.p3room)].forEach(j=>{const c=D.circ[j];if(off.has(c.kind)||!p3InLot(c,state.p3lot))return;const P=c.els.map(i=>D.els[i]).filter(e=>e.room===state.p3room);if(!P.length)return;const a=P.reduce((s,e)=>[s[0]+e.x/P.length,s[1]+e.y/P.length,s[2]+e.z/P.length],[0,0,0]);
   items.push({a:[a[0],a[1]+0.3,a[2]],h:`<button type="button" class="bub${state.p3hl===j?" on":""}" data-p3bhl="${j}" style="--c:${P3K[c.kind].c}" title="${esc(c.name)} — ${esc(c.prot)} · ${esc(c.cable)}"><i></i>${esc(c.name.replace(/ \(\d+ W\)/,""))}${c.prot!=="—"?`<small>${esc(c.prot.replace("Disj. ",""))}</small>`:""}</button>`});});}
  L.innerHTML=items.map(x=>x.h).join("");P3R.bubs=[...L.children].map((el,k)=>({el,v:new THREE.Vector3(...items[k].a)}));
 }
@@ -5111,9 +5540,10 @@ function p3Plan(M){
 }
 function p3PlanHL(){
  if(!$("plan")||!P3V.D)return;const D=P3V.D,off=new Set(state.p3off||[]),hl=state.p3hl,rs=state.p3room!=null?P3V.roomCircs(state.p3room):null;
- document.querySelectorAll("#plan .wire").forEach(p=>{const j=+p.dataset.c;p.style.display=off.has(p.dataset.k)?"none":"";p.classList.toggle("dim",hl!=null?hl!==j:!!rs&&!rs.has(j));p.classList.toggle("on",hl===j);});
+ const ls=p3LotSet(),elOk=i=>!ls||state.p3lot==="all"||D.els[i].t==="tab"||!P3V.circOfEl(i).length||P3V.circOfEl(i).some(({j})=>ls.has(j));
+ document.querySelectorAll("#plan .wire").forEach(p=>{const j=+p.dataset.c;p.style.display=off.has(p.dataset.k)||(ls&&!ls.has(j))?"none":"";p.classList.toggle("dim",hl!=null?hl!==j:!!rs&&!rs.has(j));p.classList.toggle("on",hl===j);});
  const els=hl!=null?new Set([...D.circ[hl].els,D.circ[hl].from].filter(x=>x!=null)):null;
- document.querySelectorAll("#plan .sym").forEach(g=>{const i=+g.dataset.el,e=D.els[i];g.classList.toggle("dim",els?!els.has(i):!!rs&&e.room!==state.p3room);g.classList.toggle("on",!!els&&els.has(i));g.style.display=off.has(P3V.ELKIND[i])?"none":"";});
+ document.querySelectorAll("#plan .sym").forEach(g=>{const i=+g.dataset.el,e=D.els[i];g.classList.toggle("dim",els?!els.has(i):!!rs&&e.room!==state.p3room);g.classList.toggle("on",!!els&&els.has(i));g.style.display=off.has(P3V.ELKIND[i])||!elOk(i)?"none":"";});
  document.querySelectorAll("#plan .room").forEach(r=>r.classList.toggle("sel",r.dataset.room===state.p3room));
 }
 
@@ -5503,8 +5933,8 @@ function schemaFor(cat,a,r){
  else if(cat==="ecs"&&a.role&&a.role!=="princ"){const inst=a.role==="inst";n=[diff("AC ou A"),{t:inst?"Disj. selon notice":"Disj. 16 A",s:inst?"circuit dédié":"ou circuit existant",c:inst?"section selon puissance":"3G1,5 / 2,5"},{t:inst?"Sortie de câble":"Prise 2P+T / sortie",c:""},{t:inst?"Instantané":"Ballon d'appoint",s:inst?"sans réserve":"10 à 30 L"}];cap=inst?"Circuit dédié dimensionné selon la puissance de l'appareil (notice).":"Petit ballon : alimentation par prise ou sortie de câble selon la notice ; groupe de sécurité adapté côté eau.";}
 else if(cat==="ecs"){const hc=a.hc==="oui";n=[diff("AC ou A"),{t:"Disj. 20 A",s:"courbe C",c:hc?"":"R2V 3G2,5"},...(hc?[{t:"Contacteur J/N",s:"heures creuses",c:"R2V 3G2,5"}]:[]),{t:"Sortie de câble",c:""},{t:"Chauffe-eau",s:a.type==="thermo"?"thermodynamique":"électrique"}];if(hc)br=[[{t:"Disj. 2 A",s:"commande",c0:"signal compteur"},{t:"Bobine du contacteur",s:"A1 / A2"}]];cap="Circuit spécialisé 2,5 mm² / 20 A, sortie de câble (pas de prise). En heures creuses, le contacteur jour / nuit est commandé par le compteur via un disjoncteur 2 A.";}
  else if(cat==="vmc"){n=[diff("AC ou A"),{t:"Disj. 2 A",s:"circuit dédié",c:"R2V 3G1,5"},{t:"Commande VMC",s:"inter 2 vitesses",c:"L, N, PE + retour GV"},{t:"Caisson VMC",s:"combles"}];cap="Circuit spécialisé jamais coupé (2 A, 1,5 mm²). La commande 2 vitesses envoie un retour « grande vitesse » au caisson ; en hygroréglable, souvent une seule vitesse et commande cuisine.";}
- else if(cat==="plancher"){n=[diff("AC ou A"),{t:"Disj. selon puissance",s:"16 / 25 / 32 / 40 A",c:"R2V 3G"},{t:"Thermostat",s:"+ sonde de sol",c:"liaison froide"},{t:"Boîte de raccordement",c:""},{t:"Trame chauffante"}];cap="≤ 1 700 W : 1,5 mm² / 16 A ; ≤ 3 400 W : 2,5 mm² / 25 A ; ≤ 4 200 W : 4 mm² / 32 A ; ≤ 5 400 W : 6 mm² / 40 A. La liaison froide de la trame se raccorde en boîte, jamais noyée.";}
- else if(cat==="irve"){const k37=/3,7/.test(r.title),t11=/11 kW/.test(r.title);n=[diff(tri?"B":"A ou F"),{t:k37?"Disj. 20 A":t11?"Disj. 4P 20 A":"Disj. 32 A",s:k37?"courbe C":"selon notice",c:k37?"R2V 3G2,5":t11?"R2V 5G4 à 5G6 (notice)":"R2V 3G6 mini (notice)"},{t:k37?"Prise renforcée":"Borne",s:k37?"3,7 kW":r.title.replace(/^Borne /,"")}];cap="Circuit dédié avec son propre différentiel 30 mA (partie 7-722). Section et calibre de la borne : ceux de la notice ; au-delà de 3,7 kW, pose par un installateur IRVE.";}
+ else if(cat==="plancher"){n=[diff("AC ou A"),{t:"Disj. selon puissance",s:"16 / 20 / 25 / 32 A",c:"R2V 3G"},{t:"Thermostat",s:"+ sonde de sol",c:"liaison froide"},{t:"Boîte de raccordement",c:""},{t:"Trame chauffante"}];cap="≤ 1 700 W : 1,5 mm² / 16 A ; ≤ 3 400 W : 2,5 mm² / 20 A ; ≤ 4 200 W : 4 mm² / 25 A ; ≤ 5 400 W : 6 mm² / 32 A. La liaison froide de la trame se raccorde en boîte, jamais noyée.";}
+ else if(cat==="irve"){const k37=/3,7/.test(r.title),t11=/11 kW/.test(r.title);n=[diff("B (A/F si 6 mA DC)"),{t:k37?"Disj. 20 A":t11?"Disj. 4P 20 A":"Disj. 32 A",s:k37?"courbe C":"selon notice",c:k37?"R2V 3G2,5":t11?"R2V 5G4 à 5G6 (notice)":"R2V 3G6 mini (notice)"},{t:k37?"Prise renforcée":"Borne",s:k37?"3,7 kW":r.title.replace(/^Borne /,"")}];cap="Circuit dédié avec son propre différentiel 30 mA (partie 7-722). Section et calibre de la borne : ceux de la notice ; au-delà de 3,7 kW, pose par un installateur IRVE.";}
  else if(cat==="pv"){const kit=a.obj==="kit",mic=/micro/i.test(r.title);n=kit?[{t:"Panneau",s:"+ micro-onduleur",c:"câble AC"},{t:"Prise dédiée",s:"circuit 2,5 mm²"},{t:"Tableau",s:"disj. + diff. 30 mA"}]:mic?[{t:"Panneaux",s:"+ micro-onduleurs",c:"câble AC (bus)"},{t:"Boîte de jonction",c:"R2V AC"},{t:"Coffret AC",s:"disj. + diff. + parafoudre"},{t:"Tableau / compteur"}]:[{t:"Panneaux",c:"câble solaire DC"},{t:"Coffret DC",s:"sectionneur + parafoudre",c:"DC"},{t:"Onduleur",c:"R2V AC"},{t:"Coffret AC",s:"disj. + diff. + parafoudre",c:""},{t:"Tableau / compteur"}];cap=kit?"Kit plug & play : sur un circuit dédié de préférence, déclaré au gestionnaire de réseau.":mic?"Micro-onduleurs : conversion en courant alternatif sous chaque panneau, pas de câblage DC dans la maison. Puis coffret de protection AC et raccordement au tableau.":"Côté DC : câble solaire, connecteurs MC4 de même marque, coffret DC. Côté AC : coffret de protection puis raccordement au tableau.";}
  else if(cat==="onduleur"){if(false){}
   else if(a.usage==="isole"){n=[{t:"Panneaux",c:"câble solaire DC"},{t:"Coffret DC",s:"sectionneur + parafoudre",c:"DC"},{t:"Onduleur-chargeur",s:"MPPT intégré",c:"AC 230 V"},{t:"Tableau",s:"diff. 30 mA"}];br=[[{t:"Batterie LFP 48 V",s:"+ fusible DC",c:"câbles batterie",c0:""}]];cap="Site isolé : la batterie est le cœur du système ; l'onduleur-chargeur fabrique le 230 V et accepte un groupe électrogène en appoint.";}
@@ -5514,7 +5944,7 @@ else if(cat==="ecs"){const hc=a.hc==="oui";n=[diff("AC ou A"),{t:"Disj. 20 A",s:
     :[{t:"Panneaux",s:/optimiseurs/.test(r.title)?"+ optimiseurs":"",c:"câble solaire DC"},{t:"Coffret DC",s:"sectionneur + parafoudre",c:"DC"},{t:hy?"Onduleur hybride":"Onduleur string",c:"R2V AC"},{t:"Coffret AC",s:"disj. + diff. + parafoudre",c:""},{t:"Tableau / compteur"}];
    if(hy)br=[[{t:"Batterie LFP",s:"même marque",c:"DC batterie",c0:""}]];
    cap=mic?"Conversion sous chaque panneau : pas de haute tension continue dans la maison.":acb?"Couplage AC : la batterie se raccorde au tableau, avec un tore de mesure sur l'arrivée générale.":"Côté DC : câble solaire et MC4 identiques jusqu'au coffret DC. Côté AC : coffret de protection puis tableau.";}}
- else if(cat==="prot"){const T={plaque:["32 A","6 mm²","R2V 3G6","Sortie de câble 32 A","A"],ll:["20 A","2,5 mm²","3G2,5","Prise 16 A dédiée","A"],four:["20 A","2,5 mm²","3G2,5","Prise ou sortie de câble","AC ou A"],ce:["20 A","2,5 mm²","3G2,5","Contacteur J/N → chauffe-eau","AC ou A"],vmc:["2 A","1,5 mm²","3G1,5","Commande VMC → caisson","AC ou A"],rad:["16-32 A","1,5-6 mm²","3G + fil pilote","Radiateurs","AC ou A"],plancher:["16-40 A","1,5-6 mm²","3G","Thermostat → trame","AC ou A"],volets:["16 A","1,5 mm²","3G1,5 + retours","Inters → moteurs","AC ou A"],congel:["20 A","2,5 mm²","3G2,5","Prise dédiée","F"],pac:["notice","notice","R2V 3G / 5G","Sectionneur → PAC","F (A mini)"],irve:["20 A","2,5 mm²","3G2,5","Prise renforcée","A ou F / B"],ext:["20 A","2,5 mm²","R2V sous TPC","Prises / éclairage IP44","AC ou A"]}[a.circ];
+ else if(cat==="prot"){const T={plaque:["32 A","6 mm²","R2V 3G6","Sortie de câble 32 A","A"],ll:["20 A","2,5 mm²","3G2,5","Prise 16 A dédiée","A"],four:["20 A","2,5 mm²","3G2,5","Prise ou sortie de câble","AC ou A"],ce:["20 A","2,5 mm²","3G2,5","Contacteur J/N → chauffe-eau","AC ou A"],vmc:["2 A","1,5 mm²","3G1,5","Commande VMC → caisson","AC ou A"],rad:["16-32 A","1,5-6 mm²","3G + fil pilote","Radiateurs","AC ou A"],plancher:["16-40 A","1,5-6 mm²","3G","Thermostat → trame","AC ou A"],volets:["16 A","1,5 mm²","3G1,5 + retours","Inters → moteurs","AC ou A"],congel:["20 A","2,5 mm²","3G2,5","Prise dédiée","F"],pac:["notice","notice","R2V 3G / 5G","Sectionneur → PAC","F (A mini)"],irve:["20 A","2,5 mm²","3G2,5","Prise renforcée","B (A/F si 6 mA DC)"],ext:["20 A","2,5 mm²","R2V sous TPC","Prises / éclairage IP44","AC ou A"]}[a.circ];
   if(T) n=[diff(T[4]),{t:"Disj. "+T[0],s:T[1],c:T[2]},{t:T[3].split(" → ")[0],c:T[3].includes("→")?"":""},...(T[3].includes("→")?[{t:T[3].split(" → ")[1]}]:[])];cap="Différentiel en tête de rangée, puis disjoncteur divisionnaire calibré sur la section du câble.";}
  else if(cat==="regul"){n=[{t:"Tableau",s:"disj. 2 A",c:"L, N"},{t:a.tech==="radio"?"Box / émetteur":a.tech==="connect"?"Passerelle connectée":"Programmateur",s:a.obj==="delest"?"+ délesteur":"",c:a.tech==="filaire"||a.filpilote==="oui"?"fil pilote (noir)":"radio"},{t:a.equip==="ce"?"Chauffe-eau":a.equip==="pac"?"PAC (contact sec)":"Radiateurs"}];if(a.obj==="delest")br=[[{t:"Tore / TIC compteur",s:"mesure",c0:"mesure"},{t:"Délesteur",s:"coupe par priorité"}]];cap="Le fil pilote (noir) part du programmateur vers chaque radiateur, dans la même gaine que l'alimentation. Une PAC se pilote par contact sec ou bus (notice).";}
  else if(cat==="cables"){n=[{t:"Tableau",s:`disj. ${a.amp} A`,c:r.title.replace(/ sous .*| \+ .*/,"").slice(0,26)},{t:{encastre:"Boîte / appareil",apparent:"Moulure / goulotte",enterre:"Fourreau TPC rouge",annexe:"Tableau divisionnaire",souple:"Rallonge / appareil mobile",reseau:"Coffret de com."}[a.usage]||"Utilisation"}];cap=r.why||"";}
@@ -5558,7 +5988,7 @@ function bind(){
   if((state.cat==="onduleur"||state.cat==="pv")&&state.ondv!=="2d"&&$("ond3d")){const[oa,orr]=ondCtx();p3Load(()=>ond3D(oa,orr));}
     $("copyr").onclick=()=>copy([`${C.name} : ${r.title}`,"",...C.questions.map(q=>`- ${q.q} ${(q.opts.find(o=>o[0]===a[q.id])||["","—"])[1]}`),"",...r.kv.map(([k,v])=>`${k} : ${v}`),"","Produits :",...r.prod.map(p=>"- "+p),...substText(r.prod),"","Électrique :",...r.elec.map(p=>"- "+p),...r.warns.map(w=>"! "+w)].join("\n"),$("toastr"),"Récap copié.");
     const ck=$("copyk"); if(ck) ck.onclick=()=>{const mode=state.kitMode[state.cat]||"detail";const kit=KITS[state.cat](a,r,qOf(state.cat)).kit;const rows=readKit().map(l=>`- ${l.qty===""?"?":l.qty} ${l.u}  ${l.name}`);copy([`${C.name} : ${r.title}`,mode==="kit"?`Kit : ${kit.t}`:"Vente au détail","",...rows].join("\n"),$("toastk"),"Liste copiée.");};
-    const ad=$("addcart"); if(ad) ad.onclick=()=>{const lines=readKit();if(!lines.length){$("toastk").textContent="Aucune ligne cochée.";return;}state.room=$("room").value.trim();const blk={catId:catOf(state.cat),fam:state.cat,title:r.title,room:state.room,mode:state.kitMode[state.cat]||"detail",spec:specOf(state.cat),lines},ei=state.editIdx,upd=ei!=null&&state.cart[ei]&&state.cart[ei].fam===state.cat;if(upd)state.cart[ei]=blk;else state.cart.push(blk);state.editIdx=null;save();$("addcart").innerHTML=I("box")+"Ajouter au récapitulatif";$("toastk").innerHTML=`${upd?"Bloc mis à jour":"Ajouté"} (${lines.length} lignes). <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;};
+    const ad=$("addcart"); if(ad) ad.onclick=()=>{const lines=readKit();if(!lines.length){$("toastk").textContent="Aucune ligne cochée.";return;}state.room=$("room").value.trim();const blk={catId:catOf(state.cat),fam:state.cat,title:r.title,room:state.room,mode:state.kitMode[state.cat]||"detail",spec:specOf(state.cat),lines},ei=state.editIdx,upd=ei!=null&&state.cart[ei]&&state.cart[ei].fam===state.cat;if(upd)state.cart[ei]=blk;else cartAdd(blk);state.editIdx=null;save();$("addcart").innerHTML=I("box")+"Ajouter au récapitulatif";$("toastk").innerHTML=`${upd?"Bloc mis à jour":"Ajouté"} (${lines.length} lignes). <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;};
   } else {
     const p=C.problems[state.pid], b=$("copyp");
     if(b&&p) b.onclick=()=>copy([`${C.name} – ${p.t}`,"","Questions :",...p.ask.map(q=>"- "+q),"","Causes :",...p.causes.map(([c,v,s],j)=>`${j+1}. ${c} | vérifier : ${v} | solution : ${s}`),"","Produits : "+p.prod.join(", "),...substText(p.prod)].join("\n"),$("toastp"),"Fiche copiée.");
@@ -5632,8 +6062,9 @@ document.addEventListener("click",e=>{
   if(d.pnq!==undefined){state.view="pannes";state.pnc="";state.pnf="tout";state.pnq=d.pnq;$("q").value="";$("results").classList.remove("open");render();window.scrollTo({top:0});return;}
   if(d.subf!==undefined){state.subf=d.subf;document.querySelectorAll("[data-subf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.subf===d.subf));substFilter();return;}
   if(d.subsay){const[ri,j]=d.subsay.split(":").map(Number),r=SUBST[ri],[n,w]=r.alt[j];copy(substSay(n,w,substLvl(r.k,n)),$("toastsb"),"Phrase copiée.");return;}
-  if(d.subadd){const[ri,j]=d.subadd.split(":").map(Number),r=SUBST[ri],[n]=r.alt[j],cat=CATALOG.find(c=>c.id===r.f)||CATALOG[0];state.cart.push({catId:cat.id,fam:cat.subs[0],sub:1,label:"Substitution · "+r.k,title:"À la place du produit en rupture",room:"",mode:"detail",lines:[{name:n,qty:1,u:"u"}]});save();const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;const t=$("toastsb");if(t)t.innerHTML=`« ${esc(n)} » ajouté. <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;return;}
+  if(d.subadd){const[ri,j]=d.subadd.split(":").map(Number),r=SUBST[ri],[n]=r.alt[j],cat=CATALOG.find(c=>c.id===r.f)||CATALOG[0];cartAdd({catId:cat.id,fam:cat.subs[0],sub:1,label:"Substitution · "+r.k,title:"À la place du produit en rupture",room:"",mode:"detail",lines:[{name:n,qty:1,u:"u"}]});save();const cc=$("cartcount");cc.textContent=state.cart.length;cc.hidden=false;const t=$("toastsb");if(t)t.innerHTML=`« ${esc(n)} » ajouté. <button type="button" class="linkbtn" data-view="panier">Voir le récapitulatif</button>`;return;}
   if(d.subq!==undefined){state.view="substitutions";state.subq=d.subq;$("q").value="";$("results").classList.remove("open");render();window.scrollTo({top:0});return;}
+  if(d.view==="panier"&&cartHost()){cartHost().aller();return;}
   if(d.view){state.view=d.view;state.confirmClear=false;if(d.rpgo)state.rpgo=d.rpgo;$("results").classList.remove("open");render();window.scrollTo({top:0});return;}
   if(d.gofam){state.editIdx=d.gidx!==undefined?+d.gidx:null;const x=state.cart[state.editIdx];if(x&&x.room!=null)state.room=x.room;state.view="fiche";state.mode="choisir";goCat(d.gofam);return;}
   if(d.eqapply){tbConf();d.eqapply.split(";").forEach(p=>{const[k,v]=p.split(":");state.tb[k]=+v;});save();state.view="tableau";render();window.scrollTo({top:0});return;}
@@ -5709,6 +6140,32 @@ const SR_STOP=new Set("le la les l de du des d un une uns au aux a en et ou pour
 const SR_SYN={cumulus:["chauffe-eau","ballon"],ballon:["chauffe-eau"],plombs:["disjoncteur","fusible"],plomb:["plomb","disjoncteur","fusible"],fusible:["fusible","disjoncteur"],dehors:["exterieur","etanche"],jardin:["exterieur"],terrasse:["exterieur"],garage:["exterieur","garage"],exterieure:["exterieur"],"machine":["lave-linge","lave-vaisselle"],laver:["lave-linge","lave-vaisselle"],linge:["lave-linge","seche-linge"],suspension:["luminaire","eclairage","dcl"],lustre:["luminaire","eclairage"],lampe:["ampoule","eclairage","luminaire"],fuit:["fuite"],fuite:["fuite","goutte"],goutte:["fuite","goutte"],gs:["groupe de securite"],atr:["thermostatique","mitigeur"],borne:["recharge","irve"],voiture:["recharge","irve"],vehicule:["recharge","irve"],recharge:["recharge","irve"],clim:["climatisation","pac air/air","clim"],climatiseur:["climatisation","clim"],condensats:["condensat"],condensat:["condensat"],nourrice:["nourrice","collecteur"],collecteur:["collecteur","nourrice"],saute:["saute","sautent","declenche","disjoncter"],sautent:["saute","declenche","disjoncter"],declenche:["saute","declenche"],chauffe:["chauffe-eau","chauffage","chauffe"],radiateur:["radiateur","chauffage"],wc:["wc","toilette","bati"],toilettes:["wc","toilette"],chiotte:["wc"],evier:["evier","evacuation"],bouche:["bouche","bouchon","engorge"],bouchee:["bouche","bouchon","engorge"],odeur:["odeur","siphon"],prise:["prise"],prises:["prise"],inter:["interrupteur"],tableau:["tableau","differentiel","disjoncteur"],differentiel:["differentiel","id "],pv:["photovoltaique","panneau","onduleur"],solaire:["photovoltaique","solaire","panneau"],portail:["portail","motorisation"],volet:["volet"],gaz:["gaz"],chaudiere:["chaudiere"],pression:["pression"],eau:["eau"],chaude:["chaude"],froide:["froide","froid"],froid:["froid","froide"],bruit:["bruit","claque","siffle"],fibre:["fibre","rj45","box"],internet:["rj45","box","fibre"],tv:["tv","antenne","coaxial"],thermostat:["thermostat"],vmc:["vmc","ventilation"]};
 function srTerms(w){if(SR_SYN[w])return SR_SYN[w];return w.length>=6?[w,w.slice(0,w.length>=8?6:5)]:[w];}
 const SR_KW={appareillage:"exterieur etanche ip44 ip55 jardin terrasse",eclairage:"suspension lustre plafonnier applique",ecs:"cumulus ballon",prot:"plombs fusible disjoncteur",irve:"voiture vehicule electrique",clim:"climatiseur",pacaa:"clim climatiseur"};
+
+/* ===== Fiches métier complémentaires : fonctionnement, mots-clés de recherche, rayons Téréva ===== */
+Object.assign(FONC,{
+ sdbelec:a=>({s:["La salle de bain est découpée en volumes autour de la baignoire ou de la douche : plus on est près de l'eau, plus les appareils autorisés sont protégés.","Volume 0 : dans le bac ; volume 1 : au-dessus, jusqu'à 2,25 m ; volume 2 : une bande de 0,60 m autour.","La TBTS (12 V) est fournie par un transformateur de sécurité placé hors volumes : même en cas de défaut, la tension reste sans danger.","La classe II (double isolation) se passe de terre ; l'indice IP (IPX4, IPX5, IPX7) indique la résistance aux projections ou à l'immersion.","Le différentiel 30 mA coupe le courant dès qu'une fuite passe par le corps ; la liaison équipotentielle met toutes les parties métalliques au même potentiel."],k:["Prises 16 A et interrupteurs : hors volumes.","Volume 2 : classe II IPX4.","30 mA sur tous les circuits."]}),
+ terre:a=>({s:["La prise de terre (piquet ou boucle en fond de fouille) relie l'installation au sol.","Le conducteur de terre amène cette terre à la borne principale du tableau, en passant par la barrette de coupure.","Chaque circuit porte un conducteur vert / jaune jusqu'aux prises et appareils de classe I.","En cas de défaut, le courant de fuite part à la terre : le différentiel le détecte et coupe.","La résistance de terre doit être assez basse pour que la tension de contact reste sous 50 V."],k:["R ≤ 50 V ÷ IΔn.","Barrette de coupure accessible.","Liaison équipotentielle principale 6 mm²."]}),
+ incendie:a=>({s:["Le détecteur optique contient une chambre sombre traversée par un faisceau lumineux.","La fumée qui entre diffuse la lumière vers une cellule : l'alarme sonne à 85 dB.","Les détecteurs interconnectés se préviennent par radio : tous sonnent en même temps.","Le détecteur de CO mesure le gaz par une cellule électrochimique : le CO est inodore et mortel."],k:["NF EN 14604 obligatoire.","Au plafond, dans le couloir.","Test mensuel."]}),
+ alarme:a=>({s:["La centrale surveille les détecteurs (mouvement, ouverture) quand le système est armé.","Le détecteur infrarouge voit la chaleur d'un corps qui se déplace ; le détecteur d'ouverture est un aimant et un contact.","À l'intrusion, la centrale déclenche les sirènes et prévient (application, télésurveillance).","L'autoprotection déclenche aussi l'alarme si on ouvre ou arrache un appareil."],k:["Détecteurs loin des sources de chaleur.","Sirène extérieure : 3 minutes maxi.","NF&A2P si l'assureur l'exige."]}),
+ interphone:a=>({s:["La platine de rue capte le son (et l'image) et appelle le poste intérieur.","En 2 fils, l'alimentation, le son et l'image passent sur la même paire de conducteurs.","Depuis le poste, un bouton alimente la gâche (12 V) ou ferme un contact sec qui ouvre le portail motorisé.","En Wi-Fi, l'appel est renvoyé sur le téléphone par la box."],k:["2 fils non polarisés.","Gaine séparée du 230 V.","Contact sec pour le portail."]}),
+ cuisine:a=>({s:["L'évier se vide par la bonde à panier (Ø 90), puis le siphon garde une garde d'eau contre les odeurs.","Le siphon à piquage reçoit aussi le tuyau de vidange du lave-vaisselle.","Le mitigeur reçoit l'eau froide et l'eau chaude par deux flexibles, après deux robinets d'arrêt.","Le robinet de machine à laver a un clapet qui empêche l'eau de la machine de revenir dans le réseau."],k:["Évacuation Ø 40.","Clapet anti-retour pour les machines.","Robinet basse pression avec un chauffe-eau sous évier ouvert."]}),
+ cuivre:a=>({s:["La brasure est un métal d'apport qui fond à plus basse température que le cuivre et remplit le jeu entre le tube et le raccord par capillarité.","Brasure tendre (moins de 450 °C) : étain ; brasure forte (plus de 450 °C) : cuivre-phosphore ou argent.","Le décapant (ou le flux) nettoie le métal pendant la chauffe pour que la brasure accroche.","Le sertissage écrase le raccord sur le tube avec une pince : pas de flamme, joint torique intégré."],k:["Gaz et frigo : brasure forte.","Compression : toujours accessible.","Pas de galva après du cuivre."]}),
+ relevage:a=>({s:["L'eau arrive dans une cuve ou un puisard.","Quand le niveau monte, le flotteur démarre la pompe.","La pompe refoule l'eau plus haut, vers le réseau d'évacuation.","Le clapet anti-retour empêche l'eau du tuyau de redescendre à l'arrêt."],k:["Clapet anti-retour.","30 mA et prise étanche.","Eaux-vannes : station ventilée."]}),
+ solaire:a=>({s:["Les capteurs chauffent un liquide antigel qui circule en circuit fermé.","La régulation compare la température des capteurs et du ballon : elle lance le circulateur quand les capteurs sont plus chauds.","Le liquide cède sa chaleur à l'eau du ballon par un serpentin.","Quand le soleil ne suffit pas, l'appoint (résistance ou chaudière) chauffe le haut du ballon."],k:["≈ 1 m² de capteur par personne.","Mitigeur thermostatique en sortie.","Installateur QualiSol."]})
+});
+Object.assign(SR_KW,{sdbelec:"salle de bain sdb volume ip44 ipx4 classe 2 spot rasoir electricite douche",terre:"piquet terre barrette coupure fond de fouille equipotentielle lep cuivre nu",incendie:"daaf detecteur fumee co monoxyde incendie",alarme:"alarme intrusion detecteur mouvement sirene telesurveillance",interphone:"visiophone interphone portier gache sonnette carillon",cuisine:"evier bonde vidage mitigeur evier siphon lave vaisselle",cuivre:"cuivre brasure soudure brasage chalumeau etain sertir olive",relevage:"pompe relevage vide cave puisard poste relevage",solaire:"solaire thermique cesi capteur ballon solaire"});
+Object.assign(SR_KW,{prot:(SR_KW.prot||"")+" diff inter diff id interdiff differentiel disj disjoncteur tableau electrique coffret peigne",irve:(SR_KW.irve||"")+" wallbox borne ve recharge",wc:"geberit bati suspendu cuvette",evac:"nicoll pvc evacuation",alim:"per multicouche alimentation eau",douche:"receveur paroi italienne"});
+/* rayons Téréva par fiche (liens directs vers le catalogue) */
+const TVR=(id,n)=>[n,`https://www.tereva.fr/${id}-${n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}`];
+const TV_RAYON={
+ robinet:[TVR("C-150474","Robinetterie")],wc:[TVR("C-150475","WC")],douche:[TVR("C-150550","Receveur de douche"),TVR("C-150547","Paroi de douche")],baignoire:[TVR("C-150443","Bain")],vasque:[TVR("C-150471","Meuble de salle de bains et céramique")],broyeur:[TVR("C-150711","Broyeur WC")],pmr:[TVR("C-442364","PMR")],cuisine:[TVR("C-150477","Cuisine"),TVR("C-150818","Vidage évier")],
+ alim:[TVR("C-150526","Tubes et couronnes")],raccords:[TVR("C-150444","Raccords de plomberie")],cuivre:[TVR("C-150540","Tube et couronne cuivre"),TVR("C-150446","Raccord cuivre"),TVR("C-151379","Brasure et décapant")],vannes:[TVR("C-150529","Vannes plomberie et accessoires"),TVR("C-150673","Collecteur")],evac:[TVR("C-150577","Tube PVC évacuation"),TVR("C-454424","Raccord PVC évacuation")],relevage:[TVR("C-150724","Pompe de relevage eau froide")],protec:[TVR("C-150532","Protection des installations")],traitement:[TVR("C-361014","Traitement de l'eau")],gaz:[TVR("C-150776","Gaz")],exterieur:[TVR("C-371407","Plomberie extérieure")],etancheite:[TVR("C-554187","Etanchéité")],piscine:[TVR("C-371044","Piscine et accessoires")],supportage:[TVR("R-541922","Supportage")],
+ pac:[TVR("C-150481","PAC air eau")],pacaa:[TVR("C-150574","Climatisation")],clim:[TVR("C-150574","Climatisation")],chaudiere:[TVR("C-150449","Chaudière")],ecs:[TVR("C-150462","Eau chaude sanitaire")],solaire:[TVR("C-798595","Chauffe-eau solaire thermique")],chauffage:[TVR("C-150539","Radiateur et sèche-serviettes")],radeau:[TVR("C-454607","Radiateur eau chaude"),TVR("C-150546","Robinetterie de radiateur")],regul:[TVR("C-361358","Régulation de chauffage")],vmc:[TVR("C-150552","Ventilation individuelle et collective")],plancher:[TVR("C-150535","Plancher chauffant")],plancheau:[TVR("C-485591","Plancher chauffant hydraulique")],chaufferie:[TVR("C-150533","Equipement de chaufferie")],
+ irve:[TVR("C-549932","Borne de recharge")],cables:[TVR("C-151233","Fil et câble électrique")],conduits:[TVR("C-151234","Conduit et canalisation")],prot:[TVR("C-151244","Tableau électrique")],boites:[TVR("C-151242","Boite d'encastrement et de dérivation")],appareillage:[TVR("C-151246","Appareillage, prise et interrupteur")],eclairage:[TVR("C-361380","Eclairage")],ampoule:[TVR("C-395033","Lampe et source")],sdbelec:[TVR("C-442444","Eclairage de salle de bain")],terre:[TVR("C-151241","Raccordement au réseau électrique")],incendie:[TVR("C-395855","Sécurité incendie")],alarme:[TVR("C-395854","Sécurité intrusion")],interphone:[TVR("C-151305","Interphone, visiophone, sonnerie et carillon")],com:[TVR("C-671123","Coffret communication")],vdi:[TVR("C-402737","Multimédia")],
+ pv:[TVR("C-402628","Photovoltaïque")],onduleur:[TVR("C-402628","Photovoltaïque")],eclco:[TVR("C-454373","Maison connectée")],priseco:[TVR("C-454373","Maison connectée")],voletco:[TVR("C-454373","Maison connectée")],domobox:[TVR("C-454381","Box connectée")],portailco:[TVR("C-454373","Maison connectée")],
+ outils:[TVR("C-151215","Outillage du plombier chauffagiste"),TVR("C-151207","Outillage à main")],mesure:[TVR("C-378551","Instrument de mesure et de traçage")],fixation:[TVR("C-150860","Droguerie, Fixation et Carrelage")],carrelage:[TVR("C-150860","Droguerie, Fixation et Carrelage")],epielec:[TVR("C-394316","Protection individuelle")],epichantier:[TVR("C-394316","Protection individuelle")],pdce:[TVR("C-366438","Pièces détachées")],pdsan:[TVR("C-579340","Pièces détachées sanitaire")],exapiece:[TVR("C-366438","Pièces détachées")],detection:[TVR("C-150474","Robinetterie")],portail:[TVR("C-151303","Automatismes des ouvrants")]
+};
+
 function srWords(raw,loose){return rpWords(raw,loose).filter(w=>w&&!SR_STOP.has(w));}
 function srScore(ws,title,body){let n=0,sc=0;ws.forEach(w=>{const T=srTerms(w);if(title.includes(w)){n++;sc+=4;}else if(T.some(x=>title.includes(x))){n++;sc+=3;}else if(T.some(x=>body.includes(x))){n++;sc+=1;}});return {n,sc};}
 const srCode=x=>norm(String(x)).replace(/[\s\-_.\/]/g,"");
@@ -6144,17 +6601,18 @@ document.addEventListener("click",e=>{
 
 /* ----- 5. Formations intégrées au site ----- */
 const FORMS=[
- ["chauffage","Chauffage, PAC, eau chaude, VMC","rad","#e0245e","10 modules · 5 calculateurs · examen","formations/chauffage.html"],
- ["plomberie","Plomberie","pipe","#43a047","12 modules · raccords et vannes animés · 4 calculateurs","formations/plomberie.html"],
+ ["electricite","Électricité","zap","#c99700","9 modules · salle de bain, terre, sécurité, recharge · 4 calculateurs","formations/electricite.html"],
+ ["chauffage","Chauffage, PAC, eau chaude, VMC, solaire","rad","#e0245e","11 modules · PAC, chaudière, solaire · 5 calculateurs","formations/chauffage.html"],
+ ["plomberie","Plomberie","pipe","#43a047","14 modules · cuivre et brasure, relevage · raccords animés · 4 calculateurs","formations/plomberie.html"],
  ["photovoltaique","Photovoltaïque","sun","#f57c00","Modules, calculateurs, examen","formations/photovoltaique.html"],
  ["maison-connectee","Maison connectée","rss","#e64980","10 modules · 4 outils de choix · examen","formations/maison-connectee.html"],
- ["sanitaire","Sanitaire et salle de bain","shower","#0284c7","10 modules · 4 calculateurs · examen","formations/sanitaire.html"]
+ ["sanitaire","Sanitaire et salle de bain","shower","#0284c7","11 modules · évier et cuisine · 4 calculateurs","formations/sanitaire.html"]
 ];
 function formationsView(){
  const k=state.fm||FORMS[0][0],f=FORMS.find(x=>x[0]===k)||FORMS[0];
  return `<div class="cphead"><button type="button" class="ghost sm" data-view="catalogue">${I("back")}<span>Catalogue</span></button><div><h1>Formations</h1><p class="qhint" style="margin:0">Les formations expert comptoir, avec leurs quiz et leur progression (enregistrée sur cet appareil).</p></div></div>
  <div class="fmgrid">${FORMS.map(([id,n,ic,c,d])=>`<button type="button" class="fmcard" data-fm="${id}" aria-pressed="${id===f[0]}" style="--c:${c}"><span class="fmic">${I(ic)}</span><span><b>${esc(n)}</b><small>${esc(d)}</small></span></button>`).join("")}
-  <a class="fmcard fmdoc" href="https://claude.ai/artifact/VCzm9AFeGzPYhvcH7qBxPN" target="_blank" rel="noopener" style="--c:#e6a800"><span class="fmic">${I("zap")}</span><span><b>Électricité (fiche de révision) ↗</b><small>Document à part : s'ouvre dans un nouvel onglet</small></span></a></div>
+  <a class="fmcard fmdoc" href="https://claude.ai/artifact/VCzm9AFeGzPYhvcH7qBxPN" target="_blank" rel="noopener" style="--c:#e6a800"><span class="fmic">${I("zap")}</span><span><b>Électricité : fiche de révision ↗</b><small>Résumé à part, en complément de la formation</small></span></a></div>
  <section class="card fmframe"><div class="cardhead"><h2 class="cardtitle">${I(f[2])}Formation ${esc(f[1].toLowerCase())}</h2><a class="ghost sm" href="${f[5]}" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a></div>
  <iframe src="${f[5]}" title="Formation ${esc(f[1])}" loading="lazy"></iframe></section>`;
 }

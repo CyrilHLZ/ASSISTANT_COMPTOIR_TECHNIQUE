@@ -65,7 +65,7 @@ export default function Recap() {
                   <section className="card rsec" key={i} style={{ '--c': f?.c }}>
                     <div className="rsechead">
                       <div><b>{fiche(b.fiche)?.name}{b.piece ? ' · ' + b.piece : ''}</b><small>{b.titre}</small></div>
-                      <button type="button" className="ghost sm" onClick={() => aller(`/fiche/${b.fiche}?bloc=${i}`)}>Modifier</button>
+                      {b.outil ? <span className="qhint" style={{ margin: 0 }}>Outil</span> : <button type="button" className="ghost sm" onClick={() => aller(`/fiche/${b.fiche}?bloc=${i}`)}>Modifier</button>}
                       <button type="button" className="iconbtn" aria-label="Retirer ce bloc" onClick={() => dispatch({ type: 'retirerBloc', index: i })}><Icone nom="x" /></button>
                     </div>
                     <table className="rtable"><thead><tr><th>Désignation</th><th className="num">Qté</th><th>Unité</th><th></th></tr></thead>

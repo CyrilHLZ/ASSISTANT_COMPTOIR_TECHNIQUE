@@ -268,6 +268,16 @@ quiz:[["Que change le règlement F-gas au 1er janvier 2027 ?",["Fin des PAC air/
 ["PAC hybride avec chaudière gaz en 2026 : MaPrimeRénov' par geste ?",["Oui, 5 000 €","Exclue depuis le 1er septembre 2026"],1,"Décret du 25 août 2026."],
 ["Le client demande le montant exact de son aide. Ta réponse ?",["Annoncer 5 000 €","Renvoyer vers un installateur RGE et France Rénov'"],1,"Les montants dépendent des revenus et évoluent en 2027."]]},
 
+{id:"solaire",t:"Chauffe-eau solaire",sec:"Choisir",html:`
+<p class="kicker">Module</p><h2>Le chauffe-eau solaire individuel (CESI)</h2><p class="lead">Des capteurs sur le toit couvrent 50 à 70 % de l'eau chaude de l'année ; un appoint fait le reste.</p>
+<table><thead><tr><th>Personnes</th><th>Ballon</th><th>Capteurs (centre de la France)</th></tr></thead><tbody>
+<tr><td>1 à 2</td><td>200 L</td><td>≈ 2 m²</td></tr><tr><td>3 à 4</td><td>300 L</td><td>≈ 3 m²</td></tr><tr><td>5 et plus</td><td>400 L</td><td>≈ 4,5 m²</td></tr></tbody></table>
+<p>Nord, est et montagne : environ 25 % de capteurs en plus ; plein sud méditerranéen : environ 15 % de moins. Orientation est ou ouest : environ 20 % de plus.</p>
+<div class="key"><b>À vendre avec :</b> groupe de transfert (circulateur, régulation différentielle, soupape 6 bar), vase d'expansion solaire, liquide antigel, tube inox annelé isolé, groupe de sécurité 7 bar, mitigeur thermostatique de sortie.</div>
+<div class="warn"><b>Brûlures :</b> l'eau solaire dépasse souvent 60 °C ; mitigeur thermostatique obligatoire pour ne pas dépasser 50 °C aux points de puisage des salles de bain (arrêté du 30 novembre 2005). Aides : installateur RGE QualiSol.</div>`,
+quiz:[["Surface de capteurs pour 4 personnes au centre de la France ?",["≈ 1 m²","≈ 3 m²","≈ 10 m²"],1,"Repère : environ 1 m² par personne en ballon 300 L."],
+["Pourquoi un mitigeur thermostatique en sortie de ballon solaire ?",["Pour économiser l'eau","Parce que l'eau peut dépasser 60 °C (risque de brûlure)","C'est décoratif"],1,"50 °C maximum aux points de puisage des salles de bain."],
+["Le circuit solaire contient…",["De l'eau du réseau","Un liquide antigel en circuit fermé","Du fluide frigorigène"],1,"Le liquide caloporteur glycolé protège du gel."]]},
 {id:"comptoir",t:"Au comptoir : pannes et vente",sec:"Conseiller",html:`
 <p class="kicker">Module 10</p><h2>Les situations du quotidien</h2>
 <h3>Questions à poser</h3>
@@ -369,7 +379,7 @@ function calcRun(){
  const kwc=v("c_s")*v("c_e")/1000,sz=[2,2.5,3.5,5,7],m=sz.find(s=>s>=kwc)||7,np=Math.max(1,Math.round(v("c_n")));
  $("r3").innerHTML=R(fr(kwc,1)+" kW","besoin de la pièce")+R(String(m).replace(".",",")+" kW","modèle conseillé","ok")+R(np===1?"Mono-split":np<=4?"Multi-split "+np+" sorties":"Gainable","système")+R("Type F","différentiel 30 mA");
  const p=Math.max(1,Math.round(v("e_p"))),L=p<=1?50:p===2?125:p===3?175:p===4?225:250+(p-5)*50,cet=$("e_t").value==="cet";
- $("r4").innerHTML=R(fr(L)+" L","capacité repère (40 °C)","ok")+R(cet?"Air ambiant, extérieur ou air extrait":"Blindée ou stéatite",cet?"source d'air à prévoir":"résistance")+R("2,5 mm² / 20 A","circuit + contacteur heures creuses")+R("7 bar","groupe de sécurité obligatoire");
+ $("r4").innerHTML=R(fr(L)+" L","capacité repère (40 °C)","ok")+R(cet?"Air ambiant, extérieur ou air extrait":"Blindée ou stéatite",cet?"source d'air à prévoir":"résistance")+R("2,5 mm² / 20 A",cet?"alimentation permanente (HC programmées dans l'appareil)":"circuit + contacteur heures creuses")+R("7 bar","groupe de sécurité obligatoire");
  const n2=Math.min(7,Math.max(1,Math.round(v("v_n")))),i=n2-1;
  $("r5").innerHTML=R([35,60,75,90,105,120,135][i]+" m³/h","débit total mini","ok")+R([20,30,45,45,45,45,45][i]+" m³/h","cuisine mini")+R([75,90,105,120,135,135,135][i]+" m³/h","cuisine pointe")+R([15,15,30,30,30,30,30][i]+" m³/h","salle de bains")+R([15,15,15,30,30,30,30][i]+" m³/h","WC unique")+R("1,5 mm² / 2 A","circuit dédié");
 }
@@ -380,12 +390,12 @@ function examHTML(){
  const pct=all.length?Math.round(good/all.length*100):0,complete=answered.length===all.length;
  return `<section class="card"><p class="kicker">Validation</p><h2>Examen final</h2><p class="lead">${all.length} questions, une par notion clé. Les réponses déjà données dans les modules comptent.</p>
  <div class="res">${R(answered.length+" / "+all.length,"questions répondues")+R(good+" bonnes","réponses justes")+R(pct+" %","score",pct>=80?"ok":"ko")}</div>
- ${complete?(pct>=80?`<div class="badge"><div class="medal">★</div><div><b style="font-size:18px">Expert chauffage et PAC comptoir</b><br><span class="lead">Score de ${pct} % : tu maîtrises les PAC, la clim, le chauffage électrique, l'eau chaude, la VMC, la partie électrique et la réglementation 2026.</span></div></div>`:`<div class="warn">Score de ${pct} % : relis les modules où tu t'es trompé, puis recommence l'examen (80 % pour obtenir le badge).</div>`):""}
+ ${complete?(pct>=80?`<div class="badge"><div class="medal">★</div><div><b style="font-size:18px">Expert chauffage et PAC comptoir</b><br><span class="lead">Score de ${pct} % : tu maîtrises les PAC, la clim, le chauffage électrique, l'eau chaude, la VMC, le solaire, la partie électrique et la réglementation 2026.</span></div></div>`:`<div class="warn">Score de ${pct} % : relis les modules où tu t'es trompé, puis recommence l'examen (80 % pour obtenir le badge).</div>`):""}
  <div class="nextbar" style="margin-top:12px"><button type="button" class="btn sec" id="reset">Recommencer toutes les questions</button></div></section>
  <section class="card">${M.map(m=>`<h3>${esc(m.t)}</h3>${quizHTML(m.id,m.quiz)}`).join("")}</section>`;
 }
 function gloHTML(){return `<section class="card"><p class="kicker">Référence</p><h2>Glossaire</h2><div class="glo">${GLO.map(([a,b])=>`<div><b>${esc(a)}</b> — ${esc(b)}</div>`).join("")}</div></section>
-<section class="card"><h2>Normes et sources</h2><p class="src">Références : NF C 15-100, règlement F-gas (UE) 2024/573, arrêté du 24 mars 1982 (VMC), RE2020. Les notices fabricants font foi ; aides et réglementation à revérifier avant de les citer (repères au 20/11/2026).</p><ul class="src">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></section>`;}
+<section class="card"><h2>Normes et sources</h2><p class="src">Références : NF C 15-100, règlement F-gas (UE) 2024/573, arrêté du 24 mars 1982 (VMC), RE2020, arrêté du 30 novembre 2005 (eau chaude). Les notices fabricants font foi ; aides et réglementation à revérifier avant de les citer (repères au 20/11/2026).</p><ul class="src">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></section>`;}
 /* ======================= ÉVÉNEMENTS ======================= */
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;

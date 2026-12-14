@@ -3,6 +3,7 @@
 // - Les dossiers clients (récapitulatifs) vivent ici, dans React.
 // Tout est enregistré dans le navigateur (localStorage).
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { M } from './moteur/index.js';
 
 const CLE_REP = 'comptoir-reponses';
@@ -44,9 +45,20 @@ function dossiersReducer(s, a) {
     default: return s;
   }
 }
+/* Reprise unique des récapitulatifs de l'ancienne version (clés atc2*) : un seul récap désormais */
+const CLE_IMPORT = 'comptoir-import-atc2';
+const blocAncien = b => ({ fiche: b.fam, famille: b.catId, titre: (b.label ? b.label + ' — ' : '') + (b.title || ''), piece: b.room || '', outil: 1,
+  lignes: (b.lines || []).map(l => ({ nom: l.name, qte: l.qty, unite: l.u })) });
+function dossiersAnciens() {
+  if (localStorage.getItem(CLE_IMPORT)) return [];
+  const ancien = lire('atc2', {}), rc = lire('atc2rc', {}), dos = lire('atc2dos', []);
+  const tous = [{ ...rc, cart: ancien.cart }, ...(Array.isArray(dos) ? dos : [])].filter(x => Array.isArray(x?.cart) && x.cart.length);
+  return tous.map((x, i) => ({ id: Date.now() + i + 1, client: x.client || '', chantier: x.chantier || 'Repris de l\'ancienne version', date: x.date || new Date().toLocaleDateString('fr-FR'), blocs: x.cart.map(blocAncien) }));
+}
 const dossiersInitiaux = () => {
-  const s = lire(CLE_DOS, null);
-  if (s && s.liste?.length) return s;
+  const s = lire(CLE_DOS, null), anciens = dossiersAnciens();
+  if (s && s.liste?.length) return { ...s, liste: [...s.liste, ...anciens] };
+  if (anciens.length) return { liste: anciens, courant: anciens[0].id };
   const d = nouveauDossier();
   return { liste: [d], courant: d.id };
 };
@@ -58,7 +70,13 @@ export function StoreProvider({ children }) {
   const [dossiers, dispatch] = useReducer(dossiersReducer, null, dossiersInitiaux);
   const [prefs, setPrefs] = useState(() => lire(CLE_PREF, { sombre: matchMedia('(prefers-color-scheme: dark)').matches, particulier: false }));
 
-  useEffect(() => ecrire(CLE_DOS, dossiers), [dossiers]);
+  useEffect(() => { ecrire(CLE_DOS, dossiers); ecrire(CLE_IMPORT, 1); }, [dossiers]); // reprise faite une seule fois
+  // Outils de l'ancienne version (tableau, schéma, substitutions, dans l'iframe) : ils ajoutent ici
+  const aller = useNavigate();
+  useEffect(() => {
+    window.comptoirRecap = { ajouter: bloc => dispatch({ type: 'ajouterBloc', bloc }), aller: () => aller('/recap') };
+    return () => { delete window.comptoirRecap; };
+  }, [aller]);
   useEffect(() => {
     ecrire(CLE_PREF, prefs);
     document.body.classList.toggle('dark', prefs.sombre);

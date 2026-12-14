@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Icone from './Icone.jsx';
-import { fiche, fonctionnement, lienTereva } from '../moteur/index.js';
+import { fiche, fonctionnement, lienTereva, rayonsTereva } from '../moteur/index.js';
 import { nbManquantes } from './Questions.jsx';
 import { copier } from '../outils.js';
 
@@ -34,6 +34,9 @@ export default function Recommandation({ cat, a, r }) {
         </div>
         <div><p className="sub">{r.normTitle || 'Partie électrique (NF C 15-100)'}</p><ul className="list">{r.elec.map((p, i) => <li key={i}>{p}</li>)}</ul></div>
       </div>
+      {rayonsTereva(cat).length > 0 && (
+        <p className="rayons"><span className="sub">Rayon Téréva</span>{rayonsTereva(cat).map(([n, u]) => <a key={u} className="tvchip" href={u} target="_blank" rel="noopener">{n} ↗</a>)}</p>
+      )}
       <div className="actions">
         <button type="button" className="btn" onClick={() => copier(texte()).then(() => setMsg('Copié.'))}><Icone nom="copy" />Copier la recommandation</button>
         <span className="toast" aria-live="polite">{msg}</span>

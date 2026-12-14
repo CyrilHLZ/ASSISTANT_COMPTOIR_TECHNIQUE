@@ -9,7 +9,13 @@ export function rechercher(texte) {
   if (brut.length < 2) return [];
   let res = chercher(brut, false);
   if (!res.length) res = chercher(brut, true);
-  return [...codes(brut), ...res].slice(0, 30);
+  // Un mot de produit (« disj 16 », « per 16 ») : les fiches passent avant les codes erreur
+  // … sauf si un vrai code erreur est tapé (« pac E1 », « mitsubishi E6 ») : les codes restent devant
+  const toks = norm(brut).split(/\s+/);
+  const mot = !toks.some(t => /^[a-z]{1,3}\.?-?\d+$/.test(t)) && toks.some(t => /^[a-z]{3,}$/.test(t) && !/^(code|err|erreur|defaut)$/.test(t));
+  let fiches = res.filter(x => x.type === 'fiche');
+  if (mot && !fiches.length) fiches = chercher(brut, true).filter(x => x.type === 'fiche');
+  return (mot && fiches.length ? [...fiches.slice(0, 3), ...codes(brut), ...res.filter(x => !fiches.slice(0, 3).some(f => f.cat === x.cat && f.type === x.type))] : [...codes(brut), ...res]).slice(0, 30);
 }
 
 function chercher(brut, souple) {
@@ -55,5 +61,8 @@ function codes(brut) {
       }
     }
   }
-  return out.slice(0, 8);
+  // la marque tapée passe devant (« mitsubishi E6 »)
+  const mots = norm(brut).split(/\s+/).filter(t => /^[a-z]{3,}$/.test(t));
+  const aMarque = r => mots.some(w => norm(r.marque).includes(w)) ? 0 : 1;
+  return out.sort((x, y) => aMarque(x) - aMarque(y)).slice(0, 8);
 }

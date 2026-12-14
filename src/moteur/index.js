@@ -59,3 +59,5 @@ export const substitutions = () => M.SUBST;
 export const lexique = () => M.GLX;
 /** Lien de recherche Téréva pour une désignation */
 export const lienTereva = nom => M.TV_SEARCH(M.tvq(nom));
+/** Rayons du catalogue Téréva pour une fiche : [[libellé, url], …] */
+export const rayonsTereva = cat => M.TV_RAYON[cat] || [];

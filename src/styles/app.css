@@ -56,3 +56,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .rx-atelier iframe{height:calc(100vh - 210px)}
 }
 @media print{.rx-top,.rx-nav,.cpsum .btn,.rcact,.seg,.iconbtn,.rsechead .ghost{display:none!important}.cpgrid{display:block}.rtable input{border:0;width:auto}}
+
+/* Rayon Téréva sous la recommandation */
+.rayons{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+.rayons .sub{margin:0 4px 0 0}
+.rayons .tvchip{background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500;text-decoration:none}
+.rayons .tvchip:hover{box-shadow:0 0 0 1px var(--ok)}
