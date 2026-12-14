@@ -19,63 +19,59 @@ Autres commandes :
 |---|---|
 | `npm run build` | Fabrique la version à mettre en ligne dans `dist/` |
 | `npm run preview` | Teste la version `dist/` en local |
-| `npm run test:moteur` | Vérifie que les 58 fiches calculent sans erreur |
-| `npm run moteur` | Régénère `src/moteur/moteur.js` depuis `public/legacy/` |
+| `npm run test:moteur` | Vérifie que les 67 fiches calculent sans erreur |
 
 ## Comment c'est rangé
 
 ```
 src/
   main.jsx              démarrage : routeur, état global, styles, service worker
-  App.jsx               les routes (une URL = une page)
-  store.jsx             état global : réponses, quantités, dossiers clients, préférences
+  App.jsx               les routes (une URL = une page) ; tableau, schéma et formations chargés à la demande
+  store.jsx             état global : réponses, quantités, tableau, logement du schéma, dossiers clients, préférences
   outils.js             copier dans le presse-papier, télécharger un fichier
   moteur/
-    moteur.js           LE MOTEUR (généré) : fiches, recommandations, kits, codes erreur…
+    moteur.js           LE MOTEUR : fiches, recommandations, kits, codes erreur, pannes, calculs, tableau, schéma 3D…
     index.js            les fonctions qu'utilisent les composants (ne jamais importer moteur.js ailleurs)
     recherche.js        recherche tolérante (synonymes, codes erreur toutes marques)
+    trois.js            three.js (npm) pour les vues 3D
   components/
     Entete.jsx          en-tête, recherche, navigation (en bas sur téléphone)
-    Questions.jsx       questions au client (valeurs par défaut en pointillés, valeur exacte)
-    Recommandation.jsx  produit conseillé, valeurs clés, alertes, « Fonctionnement »
-    Equipement.jsx      équipement complémentaire + « Ajouter au récapitulatif »
-    Pannes.jsx          dépannage : questions, causes, solutions
-    CodesErreur.jsx     codes erreur par marque
-    Securite.jsx        encadré sécurité, bandeau mode Particulier
+    Questions.jsx  Recommandation.jsx  Equipement.jsx  Pannes.jsx  CodesErreur.jsx  Securite.jsx
+    Calcul.jsx          calculateurs (champs + résultat)
+    Saisie.jsx          champ de saisie validé à la frappe, montage des vues 3D
+    Html.jsx            affiche un morceau de HTML écrit par le moteur (tableaux de repères, schémas SVG)
   pages/
-    Catalogue.jsx  Famille.jsx  Fiche.jsx  Recap.jsx  Lexique.jsx  Substitutions.jsx
-    Atelier.jsx         outils pas encore réécrits en React (voir plus bas)
+    Catalogue  Famille  Fiche  Recap  Lexique  Substitutions
+    Pannes.jsx          pannes et mesures
+    Outils.jsx          calculs par métier et tableaux de repères
+    Tableau.jsx         créateur de tableau électrique (pièces, coffret, 3D, unifilaire, nomenclature)
+    Schema3D.jsx        schéma 3D du logement (maquette, plan 2D, circuits, vidéo)
+    Formations.jsx      les 6 formations (modules, quiz, calculateurs, examen, progression)
+  schema3d/scene.js     scène three.js du schéma 3D (maquette, plan, bulles, vidéo)
+  formations/           contenu des formations (un fichier par formation)
   styles/
-    legacy.css          styles de l'appli d'origine (mêmes classes CSS)
+    base.css            styles communs (cartes, puces, tableaux…)
     app.css             mise en page React, téléphone, impression
+    formations.css      styles des formations
 public/
-  legacy/               l'appli d'origine complète (sert à l'Atelier et à générer le moteur)
   manifest.webmanifest  sw.js  icon-*.png   → appli installable et utilisable hors ligne
 tools/
-  extract-moteur.mjs    extrait le moteur de l'appli d'origine (garde les calculs, retire le code de page)
   test-moteur.mjs       teste toutes les fiches
 ```
 
 ### Le principe
 
-1. **Le moteur** (`src/moteur/moteur.js`) contient tout le savoir métier : 58 fiches avec leurs questions
-   (`CATS`), la fonction `rec(a)` qui calcule la recommandation à partir des réponses, les kits (`KITS`),
-   les repères (`META`), les codes erreur (`CODESETS`)…
-2. **Les composants React** ne calculent rien : ils appellent `src/moteur/index.js`
-   (`recommandation(cat)`, `equipement(cat, a, r)`…) et affichent le résultat.
-3. **L'état** (`store.jsx`) : quand on clique une réponse, on la range dans le moteur puis on « rafraîchit »
-   pour que React redessine. Les dossiers clients du récap sont gérés par un `useReducer`.
-   Tout est enregistré dans le navigateur (`localStorage`).
+1. **Le moteur** (`src/moteur/moteur.js`) contient tout le savoir métier : fiches et questions (`CATS`),
+   `rec(a)` qui calcule la recommandation, kits (`KITS`), repères (`META`), codes erreur (`CODESETS`),
+   pannes (`DIAG`), calculs (`CALC`, `XK`), tableau électrique (`tbBuild`), schéma du logement (`p3Model`)…
+   C'est ce fichier qu'on modifie pour changer une donnée ou un calcul.
+2. **Les composants React** ne calculent rien : ils appellent le moteur et affichent le résultat.
+   Les vues 3D (tableau, maquette) sont dessinées par le moteur avec three.js dans une boîte vide que React lui donne.
+3. **L'état** (`store.jsx`) : on range la modification dans le moteur puis on « rafraîchit » pour que React redessine.
+   Tout est enregistré dans le navigateur (`localStorage`), y compris la progression des formations.
 
 Exemple pour ajouter une info à la recommandation : ouvre `components/Recommandation.jsx`,
 la variable `r` contient `title`, `why`, `kv` (tableau [libellé, valeur]), `prod`, `elec`, `notes`, `warns`.
-
-## Ce qui reste dans la version d'origine (Atelier)
-
-Le créateur de tableau électrique, le schéma 3D, les calculs, les pannes et mesures et les formations
-s'affichent depuis `public/legacy/` (page `Atelier.jsx`). Les réécrire en React est un bon exercice,
-un outil à la fois : lire la fonction `…View()` correspondante dans `public/legacy/app.js`, puis créer
-le composant dans `src/pages/`.
 
 ## Mettre en ligne et installer sur un téléphone
 

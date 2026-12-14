@@ -1,85 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formation électricité — expert comptoir</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f7fb;--surface:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#c99700;--accent-2:#f5b800;--accent-soft:#fff6d6;--accent-ink:#7a5c00;--blue:#2563eb;--ok:#059669;--ok-soft:#ecfdf5;--warn:#b45309;--warn-soft:#fffbeb;--danger:#dc2626;--danger-soft:#fef2f2;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;flex:0 0 auto}
-.top h1{font-size:17px;margin:0;line-height:1.2}.top h1 small{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
-.sp{flex:1}
-.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.bar{width:160px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width .3s}
-.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto;gap:20px;padding:20px}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static!important}}
-.nav{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:4px}
-.nav button{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:none;border-radius:10px;padding:8px 10px;text-align:left;font-size:14px;font-weight:500}
-.nav button:hover{background:var(--surface);border-color:var(--line)}
-.nav button[aria-current="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent-ink)}
-.nav .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line);color:var(--muted);flex:0 0 auto}
-.nav .done .n{background:var(--ok);color:#fff}
-.nav .sep{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 10px 2px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;overflow-x:auto}
-h2{font-size:22px;margin:0 0 4px}h3{font-size:16px;margin:18px 0 8px}
-.lead{color:var(--muted);margin:0 0 6px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.box b{display:block;margin-bottom:2px}.box small{color:var(--muted)}
-.key{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-.warn{border-left:4px solid var(--danger);background:var(--danger-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-.tip{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:12.5px}
-td.num{white-space:nowrap;text-align:right}
-ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
-.nextbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:9px 16px;font-weight:600;background:var(--accent);color:#fff}
-.btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
-.q p{margin:0 0 8px;font-weight:600}
-.q .opts{display:flex;flex-direction:column;gap:6px}
-.q .opts button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 12px;text-align:left}
-.q .opts button:hover{border-color:var(--accent)}
-.q .opts button.good{background:var(--ok-soft);border-color:var(--ok)}.q .opts button.bad{background:var(--danger-soft);border-color:var(--danger)}
-.q .ex{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
-.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
-.calc label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
-.calc input,.calc select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--ink)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
-.res div{border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:10px 12px}
-.res b{display:block;font-size:18px;line-height:1.3}.res span{font-size:12.5px;color:var(--muted)}
-.res .ok b{color:var(--ok)}.res .ko b{color:var(--danger)}
-.reco{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);font-size:14px}
-svg.sch{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
-.sch text{font:600 11px Inter,sans-serif;fill:#111827}.sch .s{font-weight:500;font-size:10px;fill:#6b7280}
-.sig{stroke-dasharray:6 6;animation:flow 1s linear infinite}.fan{transform-origin:99px 120px;animation:spin 1.6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes flow{to{stroke-dashoffset:-18}}
-@media(prefers-reduced-motion:reduce){.sig,.fan{animation:none}}
-.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
-.glo div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.glo b{color:var(--accent-ink)}
-.badge{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#fce4ec,#fff3e0);border:1px solid #f48fb1;margin-top:12px}
-.badge .medal{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:28px;flex:0 0 auto}
-.src{font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
-</style>
-</head>
-<body>
-<header class="top">
- <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
- <h1>Formation électricité<small>Devenir l'expert électricité du comptoir · NF C 15-100 · catalogue Téréva</small></h1>
- <span class="sp"></span>
- <div class="prog"><span id="progtxt">0 / 0 modules</span><div class="bar"><i id="progbar"></i></div></div>
-</header>
-<div class="layout">
- <nav class="nav" id="nav" aria-label="Modules de la formation"></nav>
- <main id="main"></main>
-</div>
-<script>
+/* eslint-disable */
+// Contenu de la formation (modules, quiz, calculateurs). Le déroulé (navigation, quiz, progression, examen)
+// est géré par src/pages/Formations.jsx ; les calculateurs gardent leurs id et sont relancés à chaque saisie.
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fr = (n, d = 0) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+
 /* ======================= CONTENU ======================= */
 const M=[
 {id:"bases",t:"Les bases : U, I, P, sections",sec:"Comprendre",html:`
@@ -198,32 +123,9 @@ quiz:[["Le différentiel saute quand il pleut. Cause probable ?",["Surcharge","D
 const GLO=[["AGCP","Appareil général de commande et de protection (disjoncteur de branchement)"],["Classe II","Double isolation, sans raccordement à la terre (symbole double carré)"],["DAAF","Détecteur avertisseur autonome de fumée"],["DCL","Dispositif de connexion pour luminaire"],["GTL","Gaine technique logement : tableau, coffret de communication"],["ID","Interrupteur différentiel 30 mA"],["IP","Indice de protection contre les corps solides et l'eau (IPX4 : projections)"],["IRVE","Infrastructure de recharge de véhicule électrique"],["LEP","Liaison équipotentielle principale"],["TBTS","Très basse tension de sécurité (12 V CA en salle de bain)"],["VAT","Vérification d'absence de tension"]];
 const SOURCES=[["Legrand — guide NF C 15-100","https://www.legrand.fr/sites/default/files/mm216017_guide_norme_nfc-15100_decembre2016_0.pdf"],["Schneider Electric — sous-main NF C 15-100 2024","https://download.schneider-electric.com/doc/ZZ8078/ZZ8078_Sous-main_NFC15-100_FR_2024.pdf"],["Legrand — type de différentiel","https://www.legrand.fr/pro/questions-frequentes/quel-type-de-differentiel-dois-je-utiliser-sur-mon-installation-electrique"],["Service-public — détecteur de fumée","https://www.service-public.fr/particuliers/vosdroits/F19950"],["Téréva — rayon Électricité","https://www.tereva.fr/C-150870-electricite"]];
 
-/* ======================= ÉTAT ======================= */
-const st={cur:"bases",done:{},answers:{}};
-try{const s=JSON.parse(localStorage.getItem("elf1")||"{}");Object.assign(st,s);}catch(e){}
-const save=()=>{try{localStorage.setItem("elf1",JSON.stringify(st));}catch(e){}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fr=(n,d=0)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d});
 const EXTRA=[{id:"calc",t:"Calculateurs",sec:"Pratiquer"},{id:"exam",t:"Examen final",sec:"Valider"},{id:"glossaire",t:"Glossaire et sources",sec:"Valider"}];
 const ALL=[...M,...EXTRA];
 
-function nav(){
- let sec="";$("nav").innerHTML=ALL.map((m,i)=>{const h=m.sec!==sec?`<div class="sep">${esc(m.sec)}</div>`:"";sec=m.sec;return h+`<button type="button" data-go="${m.id}" aria-current="${st.cur===m.id}" class="${st.done[m.id]?"done":""}"><span class="n">${st.done[m.id]?"✓":i+1}</span>${esc(m.t)}</button>`;}).join("");
- const n=M.filter(m=>st.done[m.id]).length;$("progtxt").textContent=`${n} / ${M.length} modules`;$("progbar").style.width=(n/M.length*100)+"%";
-}
-function quizHTML(id,qs){return qs.map(([q,opts,good,ex],k)=>{const key=id+":"+k,a=st.answers[key];return `<div class="q"><p>${esc(q)}</p><div class="opts">${opts.map((o,j)=>`<button type="button" data-a="${key}:${j}" class="${a==null?"":j===good?"good":j===a?"bad":""}"${a!=null?" disabled":""}>${esc(o)}</button>`).join("")}</div>${a!=null?`<p class="ex">${a===good?"✅ Bonne réponse. ":"❌ Pas tout à fait. "}${esc(ex)}</p>`:""}</div>`;}).join("");}
-function page(keep){
- const m=ALL.find(x=>x.id===st.cur)||M[0],i=ALL.indexOf(m),prev=ALL[i-1],next=ALL[i+1];
- let body="";
- if(m.html)body=`<section class="card">${m.html}</section><section class="card"><h3 style="margin-top:0">Vérifie tes acquis</h3>${quizHTML(m.id,m.quiz)}</section>`;
- else if(m.id==="calc")body=calcHTML();
- else if(m.id==="exam")body=examHTML();
- else body=gloHTML();
- $("main").innerHTML=body+`<div class="nextbar">${prev?`<button type="button" class="btn sec" data-go="${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${next?`<button type="button" class="btn" data-go="${next.id}" data-finish="${m.html?m.id:""}">${m.html?"Module terminé · ":""}${esc(next.t)} →</button>`:""}</div>`;
- if(m.id==="calc")calcRun();
- if(!keep)window.scrollTo({top:0,behavior:"smooth"});
-}
 /* ======================= OUTILS ======================= */
 function calcHTML(){return `
 <section class="card"><p class="kicker">Outil 1</p><h2>Section et calibre d'un circuit de chauffage</h2>
@@ -262,29 +164,11 @@ function calcRun(){
  const d=+$("t_d").value;
  $("r4").innerHTML=R(fr(50/(d/1000))+" Ω","résistance maxi","ok")+R("50 V ÷ "+fr(d/1000,2)+" A","calcul")+R("< 30 Ω","valeur confortable visée");
 }
-/* ======================= EXAMEN ======================= */
-function examHTML(){
- const all=M.flatMap(m=>m.quiz.map((q,k)=>({m,q,k})));
- const answered=all.filter(x=>st.answers[x.m.id+":"+x.k]!=null),good=answered.filter(x=>st.answers[x.m.id+":"+x.k]===x.q[2]).length;
- const pct=all.length?Math.round(good/all.length*100):0,complete=answered.length===all.length;
- return `<section class="card"><p class="kicker">Validation</p><h2>Examen final</h2><p class="lead">${all.length} questions, une par notion clé. Les réponses déjà données dans les modules comptent.</p>
- <div class="res">${R(answered.length+" / "+all.length,"questions répondues")+R(good+" bonnes","réponses justes")+R(pct+" %","score",pct>=80?"ok":"ko")}</div>
- ${complete?(pct>=80?`<div class="badge"><div class="medal">★</div><div><b style="font-size:18px">Expert électricité comptoir</b><br><span class="lead">Score de ${pct} % : tu maîtrises les sections et calibres, le tableau, les circuits, la salle de bain, la terre, la sécurité, la recharge et le réseau.</span></div></div>`:`<div class="warn">Score de ${pct} % : relis les modules où tu t'es trompé, puis recommence l'examen (80 % pour obtenir le badge).</div>`):""}
- <div class="nextbar" style="margin-top:12px"><button type="button" class="btn sec" id="reset">Recommencer toutes les questions</button></div></section>
- <section class="card">${M.map(m=>`<h3>${esc(m.t)}</h3>${quizHTML(m.id,m.quiz)}`).join("")}</section>`;
-}
+
 function gloHTML(){return `<section class="card"><p class="kicker">Référence</p><h2>Glossaire</h2><div class="glo">${GLO.map(([a,b])=>`<div><b>${esc(a)}</b> — ${esc(b)}</div>`).join("")}</div></section>
 <section class="card"><h2>Normes et sources</h2><p class="src">Références : NF C 15-100 (révision 2024), loi du 9 mars 2010 (détecteurs de fumée), NF EN 14604. Les notices fabricants font foi ; à revérifier sur le texte de la norme avant de le citer.</p><ul class="src">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></section>`;}
-/* ======================= ÉVÉNEMENTS ======================= */
-document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.a){const[id,k,j]=b.dataset.a.split(":");st.answers[id+":"+k]=+j;save();page(true);nav();return;}
- if(b.dataset.go){if(b.dataset.finish)st.done[b.dataset.finish]=true;st.cur=b.dataset.go;save();nav();page();return;}
- if(b.id==="reset"){st.answers={};save();page();nav();}
-});
-document.addEventListener("input",e=>{if(e.target.closest(".calc"))calcRun();});
-document.addEventListener("change",e=>{if(e.target.closest(".calc"))calcRun();});
-nav();page();
-</script>
-</body>
-</html>
+
+const badge = pct => ({ titre: "Expert électricité comptoir", texte: `Score de ${pct} % : tu maîtrises les sections et calibres, le tableau, les circuits, la salle de bain, la terre, la sécurité, la recharge et le réseau.` });
+const entete = { titre: "Formation électricité", sous: "Devenir l'expert électricité du comptoir · NF C 15-100 · catalogue Téréva", logo: "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2 3 14h9l-1 8 10-12h-9z\"/></svg>" };
+
+export { M, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };

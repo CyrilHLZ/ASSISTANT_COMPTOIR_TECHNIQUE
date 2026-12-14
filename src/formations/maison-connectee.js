@@ -1,85 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formation maison connectée — expert comptoir</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f7fb;--surface:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#ef6c00;--accent-2:#ffa000;--accent-soft:#fff3e0;--accent-ink:#b23c00;--blue:#2563eb;--ok:#059669;--ok-soft:#ecfdf5;--warn:#b45309;--warn-soft:#fffbeb;--danger:#dc2626;--danger-soft:#fef2f2;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;flex:0 0 auto}
-.top h1{font-size:17px;margin:0;line-height:1.2}.top h1 small{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
-.sp{flex:1}
-.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.bar{width:160px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width .3s}
-.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto;gap:20px;padding:20px}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static!important}}
-.nav{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:4px}
-.nav button{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:none;border-radius:10px;padding:8px 10px;text-align:left;font-size:14px;font-weight:500}
-.nav button:hover{background:var(--surface);border-color:var(--line)}
-.nav button[aria-current="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent-ink)}
-.nav .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line);color:var(--muted);flex:0 0 auto}
-.nav .done .n{background:var(--ok);color:#fff}
-.nav .sep{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 10px 2px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;overflow-x:auto}
-h2{font-size:22px;margin:0 0 4px}h3{font-size:16px;margin:18px 0 8px}
-.lead{color:var(--muted);margin:0 0 6px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.box b{display:block;margin-bottom:2px}.box small{color:var(--muted)}
-.key{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-.warn{border-left:4px solid var(--danger);background:var(--danger-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-.tip{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:12.5px}
-td.num{white-space:nowrap;text-align:right}
-ul,ol{padding-left:20px;margin:6px 0}li{margin:3px 0}
-.nextbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:9px 16px;font-weight:600;background:var(--accent);color:#fff}
-.btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
-.q p{margin:0 0 8px;font-weight:600}
-.q .opts{display:flex;flex-direction:column;gap:6px}
-.q .opts button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 12px;text-align:left}
-.q .opts button:hover{border-color:var(--accent)}
-.q .opts button.good{background:var(--ok-soft);border-color:var(--ok)}.q .opts button.bad{background:var(--danger-soft);border-color:var(--danger)}
-.q .ex{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
-.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
-.calc label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
-.calc input,.calc select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--ink)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
-.res div{border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:10px 12px}
-.res b{display:block;font-size:18px;line-height:1.3}.res span{font-size:12.5px;color:var(--muted)}
-.res .ok b{color:var(--ok)}.res .ko b{color:var(--danger)}
-.reco{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);font-size:14px}
-svg.sch{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
-.sch text{font:600 11px Inter,sans-serif;fill:#111827}.sch .s{font-weight:500;font-size:10px;fill:#6b7280}
-.sig{stroke-dasharray:4 5;animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-18}}
-@media(prefers-reduced-motion:reduce){.sig{animation:none}}
-.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
-.glo div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.glo b{color:var(--accent-ink)}
-.badge{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#fff3e0,#fff8e1);border:1px solid #ffcc80;margin-top:12px}
-.badge .medal{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:28px;flex:0 0 auto}
-.src{font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
-</style>
-</head>
-<body>
-<header class="top">
- <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8.5 14.5a5 5 0 0 1 7 0M10.5 17a2 2 0 0 1 3 0"/></svg></div>
- <h1>Formation maison connectée<small>Devenir l'expert maison connectée du comptoir · catalogue Téréva · cours du 19 novembre 2026</small></h1>
- <span class="sp"></span>
- <div class="prog"><span id="progtxt">0 / 0 modules</span><div class="bar"><i id="progbar"></i></div></div>
-</header>
-<div class="layout">
- <nav class="nav" id="nav" aria-label="Modules de la formation"></nav>
- <main id="main"></main>
-</div>
-<script>
+/* eslint-disable */
+// Contenu de la formation (modules, quiz, calculateurs). Le déroulé (navigation, quiz, progression, examen)
+// est géré par src/pages/Formations.jsx ; les calculateurs gardent leurs id et sont relancés à chaque saisie.
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fr = (n, d = 0) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+
 /* ======================= SCHÉMAS ======================= */
 const SCH_ARCHI=`<svg class="sch" viewBox="0 0 760 220" role="img" aria-label="Architecture d'une maison connectée : capteur ou appli, box, actionneur, charge">
 <text x="14" y="22" class="s">Trajet de l'ordre →</text>
@@ -312,32 +237,9 @@ quiz:[["Volet qui ne répond plus à l'appli mais fonctionne en local ?",["Moteu
 const GLO=[["Actionneur / récepteur","Produit qui exécute l'ordre sur la charge 230 V"],["Appairage","Association d'un émetteur et d'un récepteur (ou d'un produit à la box)"],["Bidirectionnel","Le produit renvoie son état (X3D, io-homecontrol)"],["Box / passerelle","Relie les produits à Internet et à l'appli ; traduit les protocoles"],["Compensateur","Petit module qui ajoute de la charge pour les LED faibles sur produit sans neutre"],["Contact sec","Sortie qui envoie une impulsion sans tension, pour piloter un automatisme existant"],["Dimmable","Ampoule compatible avec la variation"],["Fil pilote","Fil qui transmet les ordres de chauffage aux radiateurs"],["GTL","Gaine technique logement : tableau et coffret de communication"],["ICTA","Gaine électrique annelée encastrable"],["io-homecontrol","Radio 868 MHz bidirectionnelle (Somfy io)"],["KNX","Standard pro ouvert, filaire ou radio (Hager)"],["Maillé","Réseau où chaque produit secteur relaie le signal (Zigbee)"],["Matter","Standard multimarque sur Wi-Fi ou Thread"],["Micromodule","Récepteur compact logé derrière l'interrupteur ou au point lumineux"],["Neutre","Conducteur bleu ; nécessaire à beaucoup de produits connectés"],["RTS","Radio 433 MHz unidirectionnelle (Somfy RTS)"],["Scénario","Déclencheur + condition facultative + actions"],["X3D","Radio 868 MHz bidirectionnelle de Delta Dore"],["Zigbee","Radio 2,4 GHz maillée (Legrand with Netatmo, Schneider Wiser)"]];
 const SOURCES=[["Téréva, rayon Maison connectée","https://www.tereva.fr/C-454373-maison-connectee"],["Téréva, éclairage connecté","https://www.tereva-direct.fr/C-454400-eclairage-connecte"],["Téréva, prise électrique connectée","https://www.tereva.fr/C-454402-prise-electrique-connectee"],["Téréva, Legrand with Netatmo","https://www.tereva.fr/C-539089-legrand-with-netatmo"],["Legrand, guide NF C 15-100","https://lafibre.info/images/energie/202207_legrand_guide_norme_nf_c_15-100.pdf"],["Legrand, infographie NF C 15-100","https://assets.legrand.com/general/ouidoo/pdf/infographie-norme-nfc15100-grand-public.pdf"],["Legrand, automatisations Home + Control","https://www.legrand.fr/questions-frequentes/comment-piloter-ma-maison-connectee-avec-les-automatisations-de-lapp-home-control"],["Schneider Electric, nouvelle NF C 15-100","https://blog.se.com/fr/residentiel/2025/09/04/nfc-15-100-regles-cles-pour-le-logement-2025/"]];
 
-/* ======================= ÉTAT ======================= */
-const st={cur:"bases",done:{},answers:{}};
-try{const s=JSON.parse(localStorage.getItem("mcf1")||"{}");Object.assign(st,s);}catch(e){}
-const save=()=>{try{localStorage.setItem("mcf1",JSON.stringify(st));}catch(e){}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fr=(n,d=0)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d});
 const EXTRA=[{id:"calc",t:"Outils de choix",sec:"Pratiquer"},{id:"exam",t:"Examen final",sec:"Valider"},{id:"glossaire",t:"Glossaire et sources",sec:"Valider"}];
 const ALL=[...M,...EXTRA];
 
-function nav(){
- let sec="";$("nav").innerHTML=ALL.map((m,i)=>{const h=m.sec!==sec?`<div class="sep">${esc(m.sec)}</div>`:"";sec=m.sec;return h+`<button type="button" data-go="${m.id}" aria-current="${st.cur===m.id}" class="${st.done[m.id]?"done":""}"><span class="n">${st.done[m.id]?"✓":i+1}</span>${esc(m.t)}</button>`;}).join("");
- const n=M.filter(m=>st.done[m.id]).length;$("progtxt").textContent=`${n} / ${M.length} modules`;$("progbar").style.width=(n/M.length*100)+"%";
-}
-function quizHTML(id,qs){return qs.map(([q,opts,good,ex],k)=>{const key=id+":"+k,a=st.answers[key];return `<div class="q"><p>${esc(q)}</p><div class="opts">${opts.map((o,j)=>`<button type="button" data-a="${key}:${j}" class="${a==null?"":j===good?"good":j===a?"bad":""}"${a!=null?" disabled":""}>${esc(o)}</button>`).join("")}</div>${a!=null?`<p class="ex">${a===good?"✅ Bonne réponse. ":"❌ Pas tout à fait. "}${esc(ex)}</p>`:""}</div>`;}).join("");}
-function page(keep){
- const m=ALL.find(x=>x.id===st.cur)||M[0],i=ALL.indexOf(m),prev=ALL[i-1],next=ALL[i+1];
- let body="";
- if(m.html)body=`<section class="card">${m.html}</section><section class="card"><h3 style="margin-top:0">Vérifie tes acquis</h3>${quizHTML(m.id,m.quiz)}</section>`;
- else if(m.id==="calc")body=calcHTML();
- else if(m.id==="exam")body=examHTML();
- else body=gloHTML();
- $("main").innerHTML=body+`<div class="nextbar">${prev?`<button type="button" class="btn sec" data-go="${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${next?`<button type="button" class="btn" data-go="${next.id}" data-finish="${m.html?m.id:""}">${m.html?"Module terminé · ":""}${esc(next.t)} →</button>`:""}</div>`;
- if(m.id==="calc")calcRun();
- if(!keep)window.scrollTo({top:0,behavior:"smooth"});
-}
 /* ======================= OUTILS ======================= */
 function calcHTML(){return `
 <section class="card"><p class="kicker">Outil 1</p><h2>Choisir l'éclairage connecté</h2><p class="lead">Réponds aux questions du client : l'outil propose le produit et la vente complémentaire.</p>
@@ -402,29 +304,11 @@ function calcRun(){
  $("r4").innerHTML=R(fr(tot)+" W","puissance totale")+R(circ,"circuit"+(circ>1?"s":"")+" chauffage (2,5 mm², 20 A)")+R(okp?"OK":"Trop puissant",sc?"sortie fil pilote 3000 W par radiateur":"prise connectée 3 680 W par radiateur",okp?"ok":"ko");
  $("r4t").innerHTML=`<b>Proposition :</b> ${hn} × ${sc?"sortie de câble connectée fil pilote 3000 W":"prise connectée 16 A"}${okp?"":" — puissance dépassée : vérifier la notice"}.<br><b>À ajouter :</b> thermostat ou gestionnaire d'énergie, sonde extérieure ; 20 % de place libre au tableau.`;
 }
-/* ======================= EXAMEN ======================= */
-function examHTML(){
- const all=M.flatMap(m=>m.quiz.map((q,k)=>({m,q,k})));
- const answered=all.filter(x=>st.answers[x.m.id+":"+x.k]!=null),good=answered.filter(x=>st.answers[x.m.id+":"+x.k]===x.q[2]).length;
- const pct=all.length?Math.round(good/all.length*100):0,complete=answered.length===all.length;
- return `<section class="card"><p class="kicker">Validation</p><h2>Examen final</h2><p class="lead">${all.length} questions, une par notion clé. Les réponses déjà données dans les modules comptent.</p>
- <div class="res">${R(answered.length+" / "+all.length,"questions répondues")+R(good+" bonnes","réponses justes")+R(pct+" %","score",pct>=80?"ok":"ko")}</div>
- ${complete?(pct>=80?`<div class="badge"><div class="medal">★</div><div><b style="font-size:18px">Expert maison connectée comptoir</b><br><span class="lead">Score de ${pct} % : tu maîtrises les protocoles, l'éclairage, les prises, les volets, les portails, les scénarios, la norme et le conseil client.</span></div></div>`:`<div class="warn">Score de ${pct} % : relis les modules où tu t'es trompé, puis recommence l'examen (80 % pour obtenir le badge).</div>`):""}
- <div class="nextbar" style="margin-top:12px"><button type="button" class="btn sec" id="reset">Recommencer toutes les questions</button></div></section>
- <section class="card">${M.map(m=>`<h3>${esc(m.t)}</h3>${quizHTML(m.id,m.quiz)}`).join("")}</section>`;
-}
+
 function gloHTML(){return `<section class="card"><p class="kicker">Référence</p><h2>Glossaire</h2><div class="glo">${GLO.map(([a,b])=>`<div><b>${esc(a)}</b> — ${esc(b)}</div>`).join("")}</div></section>
 <section class="card"><h2>Normes et sources</h2><p class="src">Références : NF C 15-100 (installations électriques basse tension), guides Legrand de la norme. Les notices fabricants font foi ; prix Téréva HT relevés le 19/11/2026, à revérifier avant de les citer.</p><ul class="src">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></section>`;}
-/* ======================= ÉVÉNEMENTS ======================= */
-document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.a){const[id,k,j]=b.dataset.a.split(":");st.answers[id+":"+k]=+j;save();page(true);nav();return;}
- if(b.dataset.go){if(b.dataset.finish)st.done[b.dataset.finish]=true;st.cur=b.dataset.go;save();nav();page();return;}
- if(b.id==="reset"){st.answers={};save();page();nav();}
-});
-document.addEventListener("input",e=>{if(e.target.closest(".calc"))calcRun();});
-document.addEventListener("change",e=>{if(e.target.closest(".calc"))calcRun();});
-nav();page();
-</script>
-</body>
-</html>
+
+const badge = pct => ({ titre: "Expert maison connectée comptoir", texte: `Score de ${pct} % : tu maîtrises les protocoles, l'éclairage, les prises, les volets, les portails, les scénarios, la norme et le conseil client.` });
+const entete = { titre: "Formation maison connectée", sous: "Devenir l'expert maison connectée du comptoir · catalogue Téréva · cours du 19 novembre 2026", logo: "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"/><path d=\"M8.5 14.5a5 5 0 0 1 7 0M10.5 17a2 2 0 0 1 3 0\"/></svg>" };
+
+export { M, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };

@@ -1,5 +1,6 @@
 /* eslint-disable */
-// FICHIER GÉNÉRÉ par tools/extract-moteur.mjs — ne pas modifier à la main.
+// Savoir métier de l'appli (repris de la première version) : c'est ici qu'on modifie les données et les calculs.
+// Les composants React n'importent jamais ce fichier directement : ils passent par ./index.js.
 // Moteur de conseil : fiches (CATS), kits (KITS), repères (META), codes erreur, calculs…
 const SUBST_NORM=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const SUBST=[

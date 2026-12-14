@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Entete from './components/Entete.jsx';
 import Catalogue from './pages/Catalogue.jsx';
 import Famille from './pages/Famille.jsx';
@@ -7,7 +7,12 @@ import Fiche from './pages/Fiche.jsx';
 import Recap from './pages/Recap.jsx';
 import Lexique from './pages/Lexique.jsx';
 import Substitutions from './pages/Substitutions.jsx';
-import Atelier from './pages/Atelier.jsx';
+import Pannes from './pages/Pannes.jsx';
+import Outils from './pages/Outils.jsx';
+// Pages lourdes (3D, formations) chargées seulement à l'ouverture
+const Tableau = lazy(() => import('./pages/Tableau.jsx'));
+const Schema3D = lazy(() => import('./pages/Schema3D.jsx'));
+const Formations = lazy(() => import('./pages/Formations.jsx'));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -16,6 +21,7 @@ export default function App() {
     <>
       <Entete />
       <main className="rx-main main">
+        <Suspense fallback={<p className="qhint">Chargement…</p>}>
         <Routes>
           <Route path="/" element={<Catalogue />} />
           <Route path="/famille/:id" element={<Famille />} />
@@ -23,10 +29,24 @@ export default function App() {
           <Route path="/recap" element={<Recap />} />
           <Route path="/lexique" element={<Lexique />} />
           <Route path="/substitutions" element={<Substitutions />} />
-          <Route path="/atelier/:page" element={<Atelier />} />
+          <Route path="/pannes" element={<Pannes />} />
+          <Route path="/outils" element={<Outils />} />
+          <Route path="/tableau" element={<Tableau />} />
+          <Route path="/schema" element={<Schema3D />} />
+          <Route path="/formations" element={<Formations />} />
+          <Route path="/formations/:id" element={<Formations />} />
+          {/* anciennes adresses */}
+          <Route path="/atelier/plan3d" element={<Navigate to="/schema" replace />} />
+          <Route path="/atelier/:page" element={<AncienneAdresse />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
     </>
   );
+}
+
+function AncienneAdresse() {
+  const { page } = useParams();
+  return <Navigate to={['pannes', 'outils', 'tableau', 'formations'].includes(page) ? '/' + page : '/'} replace />;
 }

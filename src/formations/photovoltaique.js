@@ -1,85 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formation photovoltaïque — expert comptoir</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f7fb;--surface:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#f57c00;--accent-2:#ffb300;--accent-soft:#fff3e0;--accent-ink:#b45309;--blue:#2563eb;--ok:#059669;--ok-soft:#ecfdf5;--warn:#b45309;--warn-soft:#fffbeb;--danger:#dc2626;--danger-soft:#fef2f2;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;flex:0 0 auto}
-.top h1{font-size:17px;margin:0;line-height:1.2}.top h1 small{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
-.sp{flex:1}
-.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.bar{width:160px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width .3s}
-.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto;gap:20px;padding:20px}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static!important}}
-.nav{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:4px}
-.nav button{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:none;border-radius:10px;padding:8px 10px;text-align:left;font-size:14px;font-weight:500}
-.nav button:hover{background:var(--surface);border-color:var(--line)}
-.nav button[aria-current="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent-ink)}
-.nav .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line);color:var(--muted);flex:0 0 auto}
-.nav .done .n{background:var(--ok);color:#fff}
-.nav .sep{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 10px 2px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px}
-h2{font-size:22px;margin:0 0 4px}h3{font-size:16px;margin:18px 0 8px}
-.lead{color:var(--muted);margin:0 0 6px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.box b{display:block;margin-bottom:2px}.box small{color:var(--muted)}
-.key{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-.warn{border-left:4px solid var(--danger);background:var(--danger-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-.tip{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:12.5px}
-ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
-.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;background:var(--accent-soft);color:var(--accent-ink);margin-right:4px}
-.nextbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:9px 16px;font-weight:600;background:var(--accent);color:#fff}
-.btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-/* quiz */
-.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
-.q p{margin:0 0 8px;font-weight:600}
-.q .opts{display:flex;flex-direction:column;gap:6px}
-.q .opts button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 12px;text-align:left}
-.q .opts button:hover{border-color:var(--accent)}
-.q .opts button.good{background:var(--ok-soft);border-color:var(--ok)}.q .opts button.bad{background:var(--danger-soft);border-color:var(--danger)}
-.q .ex{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
-/* calculateurs */
-.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
-.calc label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
-.calc input,.calc select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--ink)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
-.res div{border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:10px 12px}
-.res b{display:block;font-size:20px}.res span{font-size:12.5px;color:var(--muted)}
-.res .ok b{color:var(--ok)}.res .ko b{color:var(--danger)}
-/* schéma */
-svg.sch{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
-.sch text{font:600 11px Inter,sans-serif;fill:#111827}.sch .s{font-weight:500;font-size:10px;fill:#6b7280}
-.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
-.glo div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.glo b{color:var(--accent-ink)}
-.badge{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1px solid #fed7aa;margin-top:12px}
-.badge .medal{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:28px;flex:0 0 auto}
-.src{font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
-</style>
-</head>
-<body>
-<header class="top">
- <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
- <h1>Formation photovoltaïque<small>Devenir l'expert PV du comptoir · règles en vigueur en novembre 2026</small></h1>
- <span class="sp"></span>
- <div class="prog"><span id="progtxt">0 / 0 modules</span><div class="bar"><i id="progbar"></i></div></div>
-</header>
-<div class="layout">
- <nav class="nav" id="nav" aria-label="Modules de la formation"></nav>
- <main id="main"></main>
-</div>
-<script>
+/* eslint-disable */
+// Contenu de la formation (modules, quiz, calculateurs). Le déroulé (navigation, quiz, progression, examen)
+// est géré par src/pages/Formations.jsx ; les calculateurs gardent leurs id et sont relancés à chaque saisie.
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fr = (n, d = 0) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+
 /* ======================= CONTENU ======================= */
 const M=[
 {id:"bases",t:"Les bases : W, Wc, kWh",sec:"Comprendre",html:`
@@ -281,32 +206,9 @@ quiz:[["Défaut d'isolement qui apparaît le matin et disparaît l'après-midi :
 const GLO=[["AGCP","Disjoncteur de branchement (abonné)"],["CACSI","Convention d'autoconsommation sans injection (Enedis)"],["Consuel","Organisme qui vise l'attestation de conformité électrique"],["DP","Déclaration préalable de travaux en mairie"],["EDF OA","EDF Obligation d'Achat : achète le surplus"],["EMS","Gestionnaire d'énergie qui pilote les usages"],["H1Z2Z2-K","Câble solaire DC double isolation (NF EN 50618)"],["IAB / ISB","Intégration (simplifiée) au bâti"],["kWc","Puissance crête aux conditions de test"],["LFP","Lithium fer phosphate : chimie de batterie la plus sûre"],["MC4","Connecteur DC standard ; accoupler le même fabricant"],["MPPT","Suiveur du point de puissance maximale"],["Productible","kWh produits par kWc et par an à un endroit"],["S21","Arrêté tarifaire de l'obligation d'achat"],["String","Chaîne de panneaux en série"],["Ucpv","Tension maximale de service d'un parafoudre DC"],["Voc / Isc","Tension à vide / courant de court-circuit"],["Vmp / Imp","Tension / courant au point de puissance max"]];
 const SOURCES=[["Arrêté S21 modifié, nouveau tarif unique","https://www.photovoltaique.info/fr/actualites/detail/arrete-s21-detail-des-modifications-et-nouveau-tarif-unique/"],["Tarif du surplus et fin de la prime (juin 2026)","https://www.les-energies-renouvelables.eu/article/actualites/energies/solaire-la-fin-des-aides-a-la-revente-voici-le-nouveau-calcul-1035/"],["Conditions de la TVA à 5,5 %","https://selectra.info/energie/actualites/marche/panneaux-solaires-tva-5-5-conditions-devis"],["Attestation Consuel et référentiels (UTE C 15-712-1, XP C 15-712-3)","https://www.photovoltaique.info/fr/realiser-une-installation/regles-conception-mise-en-oeuvre/normes-electriques-applicables-aux-systemes-pv/attestation-consuel-et-rapport-de-controle/"],["Normes produits (connecteurs NF EN 62852, modules)","https://www.photovoltaique.info/fr/realiser-une-installation/regles-conception-mise-en-oeuvre/normes-electriques-applicables-aux-systemes-pv/normes-produits/"],["Kits plug & play : CACSI et NF C 15-100","https://www.potentielsolaire.com/reglementation-kit-balcon"],["Productible à Niort","https://www.potentielsolaire.com/villes/panneaux-solaires-niort"],["Catalogue photovoltaïque Téréva","https://www.tereva.fr/C-402628-photovoltaique"]];
 
-/* ======================= ÉTAT ======================= */
-const st={cur:"bases",done:{},answers:{}};
-try{const s=JSON.parse(localStorage.getItem("pvf1")||"{}");Object.assign(st,s);}catch(e){}
-const save=()=>{try{localStorage.setItem("pvf1",JSON.stringify(st));}catch(e){}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fr=(n,d=0)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d});
 const EXTRA=[{id:"calc",t:"Calculateurs",sec:"Pratiquer"},{id:"exam",t:"Examen final",sec:"Valider"},{id:"glossaire",t:"Glossaire et sources",sec:"Valider"}];
 const ALL=[...M,...EXTRA];
 
-function nav(){
- let sec="";$("nav").innerHTML=ALL.map((m,i)=>{const h=m.sec!==sec?`<div class="sep">${esc(m.sec)}</div>`:"";sec=m.sec;return h+`<button type="button" data-go="${m.id}" aria-current="${st.cur===m.id}" class="${st.done[m.id]?"done":""}"><span class="n">${st.done[m.id]?"✓":i+1}</span>${esc(m.t)}</button>`;}).join("");
- const n=M.filter(m=>st.done[m.id]).length;$("progtxt").textContent=`${n} / ${M.length} modules`;$("progbar").style.width=(n/M.length*100)+"%";
-}
-function quizHTML(id,qs){return qs.map(([q,opts,good,ex],k)=>{const key=id+":"+k,a=st.answers[key];return `<div class="q" data-q="${key}"><p>${esc(q)}</p><div class="opts">${opts.map((o,j)=>`<button type="button" data-a="${key}:${j}" class="${a==null?"":j===good?"good":j===a?"bad":""}"${a!=null?" disabled":""}>${esc(o)}</button>`).join("")}</div>${a!=null?`<p class="ex">${a===good?"✅ Bonne réponse. ":"❌ Pas tout à fait. "}${esc(ex)}</p>`:""}</div>`;}).join("");}
-function page(keep){
- const m=ALL.find(x=>x.id===st.cur)||M[0],i=ALL.indexOf(m),prev=ALL[i-1],next=ALL[i+1];
- let body="";
- if(m.html){body=`<section class="card">${m.html}</section><section class="card"><h3 style="margin-top:0">Vérifie tes acquis</h3>${quizHTML(m.id,m.quiz)}</section>`;}
- else if(m.id==="calc")body=calcHTML();
- else if(m.id==="exam")body=examHTML();
- else body=gloHTML();
- $("main").innerHTML=body+`<div class="nextbar">${prev?`<button type="button" class="btn sec" data-go="${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${next?`<button type="button" class="btn" data-go="${next.id}" data-finish="${m.html?m.id:""}">${m.html?"Module terminé · ":""}${esc(next.t)} →</button>`:""}</div>`;
- if(m.id==="calc")calcRun();
- if(!keep)window.scrollTo({top:0,behavior:"smooth"});
-}
 /* ======================= CALCULATEURS ======================= */
 function calcHTML(){return `
 <section class="card"><p class="kicker">Outil 1</p><h2>Dimensionnement et rentabilité</h2><p class="lead">Estimation rapide pour une maison ; les valeurs par défaut sont des repères à adapter.</p>
@@ -354,30 +256,11 @@ function calcRun(){
  const P=v("a_p"),tri=$("a_ph").value==="tri",U=tri?400:230,I=tri?P/(Math.sqrt(3)*U):P/U,du=(tri?Math.sqrt(3):2)*0.0225*v("a_l")*I/v("a_s"),pc=du/U*100;
  $("r3").innerHTML=R(fr(I,1)+" A","courant de sortie")+R(fr(du,2)+" V","chute de tension")+R(fr(pc,2)+" %",pc<=1?"conforme au repère de 1 %":"trop élevé : section supérieure",pc<=1?"ok":"ko");
 }
-/* ======================= EXAMEN ======================= */
-function examHTML(){
- const all=M.flatMap(m=>m.quiz.map((q,k)=>({m,q,k})));
- const answered=all.filter(x=>st.answers[x.m.id+":"+x.k]!=null),good=answered.filter(x=>st.answers[x.m.id+":"+x.k]===x.q[2]).length;
- const pct=all.length?Math.round(good/all.length*100):0,complete=answered.length===all.length;
- return `<section class="card"><p class="kicker">Validation</p><h2>Examen final</h2><p class="lead">${all.length} questions, une par notion clé. Les réponses déjà données dans les modules comptent.</p>
- <div class="res">${R(answered.length+" / "+all.length,"questions répondues")+R(good+" bonnes","réponses justes")+R(pct+" %","score",pct>=80?"ok":"ko")}</div>
- ${complete?(pct>=80?`<div class="badge"><div class="medal">★</div><div><b style="font-size:18px">Expert photovoltaïque comptoir</b><br><span class="lead">Score de ${pct} % : tu maîtrises les composants, la sécurité DC, la réglementation 2026 et le conseil client.</span></div></div>`:`<div class="warn">Score de ${pct} % : relis les modules où tu t'es trompé, puis recommence l'examen (80 % pour obtenir le badge).</div>`):""}
- <div class="nextbar" style="margin-top:12px"><button type="button" class="btn sec" id="reset">Recommencer toutes les questions</button></div></section>
- <section class="card">${M.map(m=>`<h3>${esc(m.t)}</h3>${quizHTML(m.id,m.quiz)}`).join("")}</section>`;
-}
+
 function gloHTML(){return `<section class="card"><p class="kicker">Référence</p><h2>Glossaire</h2><div class="glo">${GLO.map(([a,b])=>`<div><b>${esc(a)}</b> — ${esc(b)}</div>`).join("")}</div></section>
 <section class="card"><h2>Sources</h2><p class="src">Règles et chiffres vérifiés le 18 novembre 2026. Les tarifs d'achat et la fiscalité évoluent : revérifier avant un devis. Les normes (NF C 15-100, guide UTE C 15-712-1) et les notices fabricants font foi.</p><ul class="src">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></section>`;}
 
-/* ======================= ÉVÉNEMENTS ======================= */
-document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.a){const[id,k,j]=b.dataset.a.split(":");st.answers[id+":"+k]=+j;save();page(true);nav();return;}
- if(b.dataset.go){if(b.dataset.finish)st.done[b.dataset.finish]=true;st.cur=b.dataset.go;save();nav();page();return;}
- if(b.id==="reset"){st.answers={};save();page();nav();}
-});
-document.addEventListener("input",e=>{if(e.target.closest(".calc"))calcRun();});
-document.addEventListener("change",e=>{if(e.target.closest(".calc"))calcRun();});
-nav();page();
-</script>
-</body>
-</html>
+const badge = pct => ({ titre: "Expert photovoltaïque comptoir", texte: `Score de ${pct} % : tu maîtrises les composants, la sécurité DC, la réglementation 2026 et le conseil client.` });
+const entete = { titre: "Formation photovoltaïque", sous: "Devenir l'expert PV du comptoir · règles en vigueur en novembre 2026", logo: "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg>" };
+
+export { M, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };

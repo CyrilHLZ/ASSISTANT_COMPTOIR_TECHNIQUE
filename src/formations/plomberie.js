@@ -1,98 +1,11 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formation plomberie — expert comptoir</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f7fb;--surface:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#0277bd;--accent-2:#26a69a;--accent-soft:#e1f5fe;--accent-ink:#01579b;--blue:#2563eb;--ok:#059669;--ok-soft:#ecfdf5;--warn:#b45309;--warn-soft:#fffbeb;--danger:#dc2626;--danger-soft:#fef2f2;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;flex:0 0 auto}
-.top h1{font-size:17px;margin:0;line-height:1.2}.top h1 small{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
-.sp{flex:1}
-.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.bar{width:160px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width .3s}
-.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1280px;margin:0 auto;gap:20px;padding:20px}
-@media (max-width:900px){.layout{grid-template-columns:1fr}.nav{position:static!important}}
-.nav{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:4px}
-.nav button{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:none;border-radius:10px;padding:8px 10px;text-align:left;font-size:14px;font-weight:500}
-.nav button:hover{background:var(--surface);border-color:var(--line)}
-.nav button[aria-current="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent-ink)}
-.nav .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line);color:var(--muted);flex:0 0 auto}
-.nav .done .n{background:var(--ok);color:#fff}
-.nav .sep{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 10px 2px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px}
-h2{font-size:22px;margin:0 0 4px}h3{font-size:16px;margin:18px 0 8px}
-.lead{color:var(--muted);margin:0 0 6px}
-.kicker{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
-.box b{display:block;margin-bottom:2px}.box small{color:var(--muted)}
-.key{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-.warn{border-left:4px solid var(--danger);background:var(--danger-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-.tip{border-left:4px solid var(--ok);background:var(--ok-soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:12.5px}
-ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
-.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;background:var(--accent-soft);color:var(--accent-ink);margin-right:4px}
-.nextbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:9px 16px;font-weight:600;background:var(--accent);color:#fff}
-.btn.sec{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-/* quiz */
-.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
-.q p{margin:0 0 8px;font-weight:600}
-.q .opts{display:flex;flex-direction:column;gap:6px}
-.q .opts button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:7px 12px;text-align:left}
-.q .opts button:hover{border-color:var(--accent)}
-.q .opts button.good{background:var(--ok-soft);border-color:var(--ok)}.q .opts button.bad{background:var(--danger-soft);border-color:var(--danger)}
-.q .ex{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
-/* calculateurs */
-.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
-.calc label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
-.calc input,.calc select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--surface);color:var(--ink)}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
-.res div{border-radius:12px;background:var(--bg);border:1px solid var(--line);padding:10px 12px}
-.res b{display:block;font-size:20px}.res span{font-size:12.5px;color:var(--muted)}
-.res .ok b{color:var(--ok)}.res .ko b{color:var(--danger)}
-/* schéma */
-svg.sch{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}
-.sch text{font:600 11px Inter,sans-serif;fill:#111827}.sch .s{font-weight:500;font-size:10px;fill:#6b7280}
-.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
-.glo div{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.glo b{color:var(--accent-ink)}
-.badge{display:flex;align-items:center;gap:16px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#e1f5fe,#e0f2f1);border:1px solid #81d4fa;margin-top:12px}
-.badge .medal{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:28px;flex:0 0 auto}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
-.gal figure{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
-.gal svg{display:block;width:100%;height:auto;background:linear-gradient(180deg,#fff,#f1f5f9)}
-.gal figcaption{padding:8px 12px 10px;font-size:13px;color:var(--muted)}.gal figcaption b{display:block;color:var(--ink);font-size:14px}
-.src{font-size:13px;color:var(--muted)}.src a{color:var(--blue)}
-</style>
-</head>
-<body>
-<header class="top">
- <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z"/></svg></div>
- <h1>Formation plomberie<small>Devenir l'expert plomberie du comptoir · catalogue Téréva · règles en vigueur en novembre 2026</small></h1>
- <span class="sp"></span>
- <div class="prog"><span id="progtxt">0 / 0 modules</span><div class="bar"><i id="progbar"></i></div></div>
-</header>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="gBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeea0"/><stop offset=".45" stop-color="#d4ad32"/><stop offset="1" stop-color="#8a6d12"/></linearGradient>
-<linearGradient id="gCu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c4a0"/><stop offset=".45" stop-color="#c46a2e"/><stop offset="1" stop-color="#7a3a12"/></linearGradient>
-<linearGradient id="gSt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset=".5" stop-color="#b8c0c8"/><stop offset="1" stop-color="#646d78"/></linearGradient>
-<linearGradient id="gWh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e5e7eb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient>
-<linearGradient id="gPv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset=".5" stop-color="#9ca3af"/><stop offset="1" stop-color="#4b5563"/></linearGradient>
-<linearGradient id="gBl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfdbfe"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
-</defs></svg>
-<div class="layout">
- <nav class="nav" id="nav" aria-label="Modules de la formation"></nav>
- <main id="main"></main>
-</div>
-<script src="vannes-anim.js"></script>
-<script>
+/* eslint-disable */
+// Contenu de la formation (modules, quiz, calculateurs). Le déroulé (navigation, quiz, progression, examen)
+// est géré par src/pages/Formations.jsx ; les calculateurs gardent leurs id et sont relancés à chaque saisie.
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fr = (n, d = 0) => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d });
+import { VANNES, VAN_NOMS, VAN_VIEW } from './vannes-anim.js';
+
 /* ======================= SCHÉMA ======================= */
 function chain(items,extra){
  const w=112,g=20,x0=12,h=60,y=40;let o="",x=x0;
@@ -442,32 +355,9 @@ const GLO=[["ACS","Attestation de conformité sanitaire des matériaux au contac
 const SOURCES=[["Catalogue plomberie Téréva (11 familles)","https://www.tereva.fr/C-150441-plomberie"]];
 const NORMS="NF DTU 60.1 et 60.11 (plomberie sanitaire), NF EN 1717 (protection contre la pollution par retour), NF EN 1487 (groupes de sécurité), arrêté du 30 novembre 2005 (températures d'eau chaude), NF D 36-121 / 36-125 (flexibles gaz), NF EN 751 (produits d'étanchéité gaz).";
 
-/* ======================= ÉTAT ======================= */
-const st={cur:"bases",done:{},answers:{}};
-try{const s=JSON.parse(localStorage.getItem("plf1")||"{}");Object.assign(st,s);}catch(e){}
-const save=()=>{try{localStorage.setItem("plf1",JSON.stringify(st));}catch(e){}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fr=(n,d=0)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d,minimumFractionDigits:d});
 const EXTRA=[{id:"calc",t:"Calculateurs",sec:"Pratiquer"},{id:"exam",t:"Examen final",sec:"Valider"},{id:"glossaire",t:"Glossaire et sources",sec:"Valider"}];
 const ALL=[...M,...EXTRA];
 
-function nav(){
- let sec="";$("nav").innerHTML=ALL.map((m,i)=>{const h=m.sec!==sec?`<div class="sep">${esc(m.sec)}</div>`:"";sec=m.sec;return h+`<button type="button" data-go="${m.id}" aria-current="${st.cur===m.id}" class="${st.done[m.id]?"done":""}"><span class="n">${st.done[m.id]?"✓":i+1}</span>${esc(m.t)}</button>`;}).join("");
- const n=M.filter(m=>st.done[m.id]).length;$("progtxt").textContent=`${n} / ${M.length} modules`;$("progbar").style.width=(n/M.length*100)+"%";
-}
-function quizHTML(id,qs){return qs.map(([q,opts,good,ex],k)=>{const key=id+":"+k,a=st.answers[key];return `<div class="q" data-q="${key}"><p>${esc(q)}</p><div class="opts">${opts.map((o,j)=>`<button type="button" data-a="${key}:${j}" class="${a==null?"":j===good?"good":j===a?"bad":""}"${a!=null?" disabled":""}>${esc(o)}</button>`).join("")}</div>${a!=null?`<p class="ex">${a===good?"✅ Bonne réponse. ":"❌ Pas tout à fait. "}${esc(ex)}</p>`:""}</div>`;}).join("");}
-function page(keep){
- const m=ALL.find(x=>x.id===st.cur)||M[0],i=ALL.indexOf(m),prev=ALL[i-1],next=ALL[i+1];
- let body="";
- if(m.html){body=`<section class="card">${m.html}</section><section class="card"><h3 style="margin-top:0">Vérifie tes acquis</h3>${quizHTML(m.id,m.quiz)}</section>`;}
- else if(m.id==="calc")body=calcHTML();
- else if(m.id==="exam")body=examHTML();
- else body=gloHTML();
- $("main").innerHTML=body+`<div class="nextbar">${prev?`<button type="button" class="btn sec" data-go="${prev.id}">← ${esc(prev.t)}</button>`:"<span></span>"}${next?`<button type="button" class="btn" data-go="${next.id}" data-finish="${m.html?m.id:""}">${m.html?"Module terminé · ":""}${esc(next.t)} →</button>`:""}</div>`;
- if(m.id==="calc")calcRun();
- if(!keep)window.scrollTo({top:0,behavior:"smooth"});
-}
 /* ======================= CALCULATEURS ======================= */
 const APP=[["lav","Lavabo",0.20],["evier","Évier",0.20],["douche","Douche",0.20],["bain","Baignoire",0.33],["wc","WC",0.12],["ll","Lave-linge",0.20],["lv","Lave-vaisselle",0.10],["ext","Robinet extérieur",0.20]];
 const TUBES=[["Cuivre 14×1",12],["Cuivre 16×1",14],["Cuivre 18×1",16],["Cuivre 22×1",20],["Cuivre 28×1",26],["PER 16×1,5",13],["PER 20×1,9",16.2],["PER 25×2,3",20.4],["Multicouche 16×2",12],["Multicouche 20×2",16],["Multicouche 26×3",20],["Multicouche 32×3",26]];
@@ -510,29 +400,11 @@ function calcRun(){
  const pb=v("p_b"),pr=pb-v("p_h")/10;
  $("r4").innerHTML=R(fr(pr,1)+" bar","pression statique au point d'eau",pr>=1?"ok":"ko")+R(pb>3.5?"Oui":"Non","réducteur de pression conseillé",pb>3.5?"ko":"ok")+R(pr<1?"Insuffisant":"Suffisant",pr<1?"surpresseur à étudier":"pour un usage courant",pr<1?"ko":"ok");
 }
-/* ======================= EXAMEN ======================= */
-function examHTML(){
- const all=M.flatMap(m=>m.quiz.map((q,k)=>({m,q,k})));
- const answered=all.filter(x=>st.answers[x.m.id+":"+x.k]!=null),good=answered.filter(x=>st.answers[x.m.id+":"+x.k]===x.q[2]).length;
- const pct=all.length?Math.round(good/all.length*100):0,complete=answered.length===all.length;
- return `<section class="card"><p class="kicker">Validation</p><h2>Examen final</h2><p class="lead">${all.length} questions, une par notion clé. Les réponses déjà données dans les modules comptent.</p>
- <div class="res">${R(answered.length+" / "+all.length,"questions répondues")+R(good+" bonnes","réponses justes")+R(pct+" %","score",pct>=80?"ok":"ko")}</div>
- ${complete?(pct>=80?`<div class="badge"><div class="medal">★</div><div><b style="font-size:18px">Expert plomberie comptoir</b><br><span class="lead">Score de ${pct} % : tu maîtrises les tubes, raccords, la protection du réseau, l'eau chaude, le gaz et le conseil client.</span></div></div>`:`<div class="warn">Score de ${pct} % : relis les modules où tu t'es trompé, puis recommence l'examen (80 % pour obtenir le badge).</div>`):""}
- <div class="nextbar" style="margin-top:12px"><button type="button" class="btn sec" id="reset">Recommencer toutes les questions</button></div></section>
- <section class="card">${M.map(m=>`<h3>${esc(m.t)}</h3>${quizHTML(m.id,m.quiz)}`).join("")}</section>`;
-}
+
 function gloHTML(){return `<section class="card"><p class="kicker">Référence</p><h2>Glossaire</h2><div class="glo">${GLO.map(([a,b])=>`<div><b>${esc(a)}</b> — ${esc(b)}</div>`).join("")}</div></section>
 <section class="card"><h2>Normes et sources</h2><p class="src">Textes de référence : ${NORMS} Les normes, les avis techniques et les notices fabricants font foi ; revérifier les règles avant un chantier. Contenu à jour au 18 novembre 2026.</p><ul class="src">${SOURCES.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></section>`;}
-/* ======================= ÉVÉNEMENTS ======================= */
-document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.a){const[id,k,j]=b.dataset.a.split(":");st.answers[id+":"+k]=+j;save();page(true);nav();return;}
- if(b.dataset.go){if(b.dataset.finish)st.done[b.dataset.finish]=true;st.cur=b.dataset.go;save();nav();page();return;}
- if(b.id==="reset"){st.answers={};save();page();nav();}
-});
-document.addEventListener("input",e=>{if(e.target.closest(".calc"))calcRun();});
-document.addEventListener("change",e=>{if(e.target.closest(".calc"))calcRun();});
-nav();page();
-</script>
-</body>
-</html>
+
+const badge = pct => ({ titre: "Expert plomberie comptoir", texte: `Score de ${pct} % : tu maîtrises les tubes, raccords, la protection du réseau, l'eau chaude, le gaz et le conseil client.` });
+const entete = { titre: "Formation plomberie", sous: "Devenir l'expert plomberie du comptoir · catalogue Téréva · règles en vigueur en novembre 2026", logo: "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z\"/></svg>" };
+
+export { M, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };

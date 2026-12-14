@@ -32,8 +32,6 @@ body{margin:0}
 .rcact{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rcact .btn{font-size:13px;padding-left:6px;padding-right:6px}
 .rsechead{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rsechead>div{flex:1;display:grid}.rsechead small{color:var(--muted)}
 .rx-gloss{display:grid;gap:8px;margin:0}.rx-gloss div{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:10px}.rx-gloss dt{font-weight:700}.rx-gloss dd{margin:0;color:var(--muted)}
-.rx-atelier{display:flex;flex-direction:column;gap:6px;margin:-8px -10px}
-.rx-atelier iframe{width:100%;height:calc(100vh - 160px);border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .part-note{margin:0}
 body.part .specstrip,body.part .famhero .badge{display:none!important}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -53,7 +51,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .chip,.seg button,.btn,.ghost.sm,.iconbtn,.qchip,.tag{min-height:44px}
   input[type=checkbox]{width:22px;height:22px}
   .rtable input[type=number]{width:58px}
-  .rx-atelier iframe{height:calc(100vh - 210px)}
 }
 @media print{.rx-top,.rx-nav,.cpsum .btn,.rcact,.seg,.iconbtn,.rsechead .ghost{display:none!important}.cpgrid{display:block}.rtable input{border:0;width:auto}}
 
@@ -62,3 +59,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .rayons .sub{margin:0 4px 0 0}
 .rayons .tvchip{background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:500;text-decoration:none}
 .rayons .tvchip:hover{box-shadow:0 0 0 1px var(--ok)}
+
+/* Pages réécrites en React (pannes, outils, formations, tableau, schéma 3D) */
+.rx-c{display:contents}
+.rx-calctitle{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600}
+.fmcard.on{background:color-mix(in srgb,var(--c) 10%,var(--surface));box-shadow:0 0 0 1px var(--c)}
+.fmx{border-radius:16px;padding:0}
+.fmx main{min-width:0}
+.rx-3d{position:relative}
+.rx-3d .p3info{z-index:2}
+.rx-vide{position:absolute;inset:0;display:grid;place-items:center;margin:0}

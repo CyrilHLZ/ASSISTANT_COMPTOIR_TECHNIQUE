@@ -6,13 +6,13 @@ import { useStore } from '../store.jsx';
 // Pages de la barre de navigation (en haut sur PC, en bas sur téléphone)
 const PAGES = [
   ['/', 'Catalogue', 'grid'],
-  ['/atelier/pannes', 'Pannes', 'meter'],
+  ['/pannes', 'Pannes', 'meter'],
   ['/substitutions', 'Ruptures', 'move'],
   ['/lexique', 'Lexique', 'book'],
-  ['/atelier/outils', 'Outils', 'wrench'],
-  ['/atelier/tableau', 'Tableau', 'shield'],
-  ['/atelier/plan3d', 'Schéma', 'box'],
-  ['/atelier/formations', 'Former', 'cap']
+  ['/outils', 'Outils', 'wrench'],
+  ['/tableau', 'Tableau', 'shield'],
+  ['/schema', 'Schéma', 'box'],
+  ['/formations', 'Former', 'cap']
 ];
 
 export default function Entete() {

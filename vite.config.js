@@ -36,6 +36,6 @@ function precache() {
 export default defineConfig({
   plugins: [react(), precache()],
   base: './',
-  build: { chunkSizeWarningLimit: 2000 },
+  build: { chunkSizeWarningLimit: 2000, rollupOptions: { output: { manualChunks: { three: ['three'] } } } },
   port: 3001
 });

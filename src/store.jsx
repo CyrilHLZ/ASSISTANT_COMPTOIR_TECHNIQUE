@@ -3,7 +3,6 @@
 // - Les dossiers clients (récapitulatifs) vivent ici, dans React.
 // Tout est enregistré dans le navigateur (localStorage).
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { M } from './moteur/index.js';
 
 const CLE_REP = 'comptoir-reponses';
@@ -13,10 +12,13 @@ const CLE_PREF = 'comptoir-preferences';
 const lire = (cle, defaut) => { try { return JSON.parse(localStorage.getItem(cle)) ?? defaut; } catch { return defaut; } };
 const ecrire = (cle, v) => { try { localStorage.setItem(cle, JSON.stringify(v)); } catch { /* stockage plein ou bloqué */ } };
 
-// Réponses enregistrées → moteur
-const rep = lire(CLE_REP, {});
+// Réponses, tableau électrique et logement du schéma 3D enregistrés → moteur.
+// Le tableau et le logement de l'ancienne version (clé atc2) sont repris s'il n'y a rien de plus récent.
+const rep = lire(CLE_REP, {}), ancien = lire('atc2', {});
 if (rep.answers) M.state.answers = rep.answers;
 if (rep.qty) M.state.qty = rep.qty;
+if (rep.tb || ancien.tb) M.state.tb = rep.tb || ancien.tb;
+if (rep.house || ancien.house) M.state.house = rep.house || ancien.house;
 
 const nouveauDossier = () => ({ id: Date.now(), client: '', chantier: '', date: new Date().toLocaleDateString('fr-FR'), blocs: [] });
 
@@ -71,20 +73,15 @@ export function StoreProvider({ children }) {
   const [prefs, setPrefs] = useState(() => lire(CLE_PREF, { sombre: matchMedia('(prefers-color-scheme: dark)').matches, particulier: false }));
 
   useEffect(() => { ecrire(CLE_DOS, dossiers); ecrire(CLE_IMPORT, 1); }, [dossiers]); // reprise faite une seule fois
-  // Outils de l'ancienne version (tableau, schéma, substitutions, dans l'iframe) : ils ajoutent ici
-  const aller = useNavigate();
-  useEffect(() => {
-    window.comptoirRecap = { ajouter: bloc => dispatch({ type: 'ajouterBloc', bloc }), aller: () => aller('/recap') };
-    return () => { delete window.comptoirRecap; };
-  }, [aller]);
   useEffect(() => {
     ecrire(CLE_PREF, prefs);
     document.body.classList.toggle('dark', prefs.sombre);
+    M.state.dark = prefs.sombre; // couleurs des vues 3D
     document.body.classList.toggle('part', prefs.particulier);
   }, [prefs]);
 
   const api = useMemo(() => {
-    const rafraichir = () => { ecrire(CLE_REP, { answers: M.state.answers, qty: M.state.qty }); setVersion(v => v + 1); };
+    const rafraichir = () => { ecrire(CLE_REP, { answers: M.state.answers, qty: M.state.qty, tb: M.state.tb, house: M.state.house }); setVersion(v => v + 1); };
     return {
       rafraichir,
       /** Réponse à une question (chip) */
