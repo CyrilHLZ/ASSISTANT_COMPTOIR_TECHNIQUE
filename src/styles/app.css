@@ -29,6 +29,16 @@ body{margin:0}
 .rcdos,.rcmeta{display:grid;gap:8px}
 .rcdos label,.rcmeta label{display:grid;gap:3px;font-size:13px}
 .rcdos select,.rcmeta input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}
+.rceq{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.rceq label{display:grid;gap:3px;font-size:13px}
+.rceq input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;letter-spacing:.05em}
+.rceqtete,.rceqbas{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rceqetat{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line)}
+.rceqetat.ok{color:var(--ok)}.rceqetat.horsligne{color:#b45309}
+.rceqerr{font-size:13px;color:#b91c1c}
+.rceqliste summary{cursor:pointer;font-size:13px;font-weight:600;padding:4px 0}
+.rceqliste button{display:grid;width:100%;text-align:left;gap:1px;margin-top:4px}
+.rceqliste small{opacity:.7}
 .rcact{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rcact .btn{font-size:13px;padding-left:6px;padding-right:6px}
 .rsechead{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rsechead>div{flex:1;display:grid}.rsechead small{color:var(--muted)}
 .rx-gloss{display:grid;gap:8px;margin:0}.rx-gloss div{display:grid;grid-template-columns:minmax(110px,180px) 1fr;gap:10px}.rx-gloss dt{font-weight:700}.rx-gloss dd{margin:0;color:var(--muted)}
@@ -52,7 +62,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   input[type=checkbox]{width:22px;height:22px}
   .rtable input[type=number]{width:58px}
 }
-@media print{.rx-top,.rx-nav,.cpsum .btn,.rcact,.seg,.iconbtn,.rsechead .ghost{display:none!important}.cpgrid{display:block}.rtable input{border:0;width:auto}}
+@media print{.rceq,.rx-top,.rx-nav,.cpsum .btn,.rcact,.seg,.iconbtn,.rsechead .ghost{display:none!important}.cpgrid{display:block}.rtable input{border:0;width:auto}}
 
 /* Rayon Téréva sous la recommandation */
 .rayons{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}

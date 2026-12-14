@@ -8,7 +8,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test:moteur": "node tools/test-moteur.mjs ./src/moteur/moteur.js"
+    "test:moteur": "node tools/test-moteur.mjs ./src/moteur/moteur.js",
+    "serveur:deployer": "cd server && npx --yes wrangler@4 deploy",
+    "serveur:code": "cd server && npx --yes wrangler@4 secret put CODE_EQUIPE"
   },
   "dependencies": {
     "react": "^18.3.1",

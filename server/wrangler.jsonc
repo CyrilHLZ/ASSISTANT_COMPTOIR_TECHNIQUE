@@ -1,0 +1,11 @@
+// Serveur de partage des dossiers clients — Cloudflare Worker.
+// Déployer : npm run serveur:deployer (depuis la racine du projet).
+{
+  "name": "comptoir-dossiers",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "comptoir-dossiers", "database_id": "f29bc40a-ab34-455f-a5cf-4736a3ef4571" }
+  ]
+}

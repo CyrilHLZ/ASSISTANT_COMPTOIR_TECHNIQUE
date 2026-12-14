@@ -83,3 +83,23 @@ Envoie **le contenu du dossier `dist/`** sur ton hébergement (OVH par FTP, GitH
 Le site doit être en **https**. Sur le téléphone : ouvrir le site → menu du navigateur →
 « Ajouter à l'écran d'accueil ». Le service worker (`public/sw.js`) garde l'appli en mémoire
 pour l'ouvrir sans réseau. À chaque mise en ligne, change `VERSION` dans `sw.js`.
+
+## Partage des dossiers clients (serveur)
+
+Les dossiers du récapitulatif peuvent être partagés avec l'équipe. Le serveur est dans [`server/`](server/) :
+un petit programme Cloudflare Worker et une base de données Cloudflare D1 (`comptoir-dossiers`).
+
+- Dans l'appli, page **Récap** → « Partage d'équipe » : saisir le code d'équipe, puis « Partager ce dossier ».
+  Un dossier partagé est envoyé 1 s après chaque modification, et les modifications des collègues
+  arrivent toutes les 30 s (ou avec « Actualiser »). Si deux personnes modifient le même dossier en même temps,
+  la dernière modification l'emporte.
+- Sans le code d'équipe, le serveur refuse tout. Le code est un secret Cloudflare : il n'est jamais écrit dans le dépôt.
+
+| Commande | Rôle |
+|---|---|
+| `npm run serveur:deployer` | met en ligne une nouvelle version du serveur |
+| `npm run serveur:code` | change le code d'équipe (tous les appareils devront saisir le nouveau) |
+
+Il faut être connecté à Cloudflare une fois sur le PC : `npx wrangler login`.
+Pour tester en local : créer `server/.dev.vars` contenant `CODE_EQUIPE=UN-CODE`, lancer `npx wrangler dev` dans `server/`,
+puis `VITE_SERVEUR=http://localhost:8787 npm run dev`.

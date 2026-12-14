@@ -18,10 +18,10 @@ export function listePrelevement(blocs) {
 }
 
 const entete = d => [d.client && 'Client : ' + d.client, d.chantier && 'Chantier : ' + d.chantier, 'Date : ' + d.date].filter(Boolean);
-const libelle = d => (d.client || 'Client sans nom') + (d.chantier ? ' · ' + d.chantier : '') + ` (${d.blocs.length} bloc${d.blocs.length > 1 ? 's' : ''})`;
+const libelle = d => (d.partage ? '⇄ ' : '') + (d.client || 'Client sans nom') + (d.chantier ? ' · ' + d.chantier : '') + ` (${d.blocs.length} bloc${d.blocs.length > 1 ? 's' : ''})`;
 
 export default function Recap() {
-  const { dossiers, courant: d, dispatch } = useStore();
+  const { dossiers, courant: d, dispatch, equipe } = useStore();
   const [total, setTotal] = useState(false);
   const [msg, setMsg] = useState('');
   const [confirmer, setConfirmer] = useState(false);
@@ -89,6 +89,7 @@ export default function Recap() {
               </select></label>
             <button type="button" className="btn sec" onClick={() => dispatch({ type: 'nouveau' })}><Icone nom="plus" />Nouveau client</button>
           </div>
+          <Equipe d={d} dossiers={dossiers} equipe={equipe} dispatch={dispatch} />
           <div className="rcmeta">
             {[['client', 'Client', 'Nom ou entreprise'], ['chantier', 'Chantier', 'Adresse ou référence'], ['date', 'Date', '']].map(([k, lab, ph]) => (
               <label key={k}>{lab}<input value={d[k]} placeholder={ph} onChange={e => dispatch({ type: 'infos', infos: { [k]: e.target.value } })} /></label>
@@ -101,11 +102,54 @@ export default function Recap() {
             <button type="button" className="btn sec" disabled={!d.blocs.length} onClick={envoyer}><Icone nom="move" />Envoyer</button>
           </div>
           <button type="button" className="btn sec" disabled={!d.blocs.length} onClick={() => copier(['Qté\tUnité\tDésignation', ...liste.map(l => `${l.texte}\t${l.unite}\t${l.nom}`)].join('\n')).then(() => flash('Liste de prélèvement copiée (collable dans l\'ERP).'))}><Icone nom="list" />Copier la liste de prélèvement</button>
-          <button type="button" className="btn sec danger" onClick={() => { if (confirmer) { dispatch({ type: 'supprimer' }); setConfirmer(false); } else setConfirmer(true); }}>{confirmer ? 'Confirmer : supprimer ce dossier' : 'Supprimer ce dossier'}</button>
+          <button type="button" className="btn sec danger" onClick={async () => { if (confirmer) { setConfirmer(false); await equipe.supprimer(d); } else setConfirmer(true); }}>{confirmer ? (d.partage ? 'Confirmer : supprimer pour toute l\'équipe' : 'Confirmer : supprimer ce dossier') : 'Supprimer ce dossier'}</button>
           <span className="toast" aria-live="polite">{msg}</span>
-          <p className="qhint" style={{ margin: 0 }}>Les dossiers restent enregistrés dans ce navigateur.</p>
+          <p className="qhint" style={{ margin: 0 }}>{d.partage ? 'Dossier partagé : visible et modifiable par toute l\'équipe.' : 'Ce dossier reste enregistré dans ce navigateur.'}</p>
         </aside>
       </div>
     </>
+  );
+}
+
+const ETATS = { connexion: 'Connexion…', ok: 'Synchronisé', envoi: 'Envoi…', horsligne: 'Hors ligne' };
+
+/** Partage d'équipe : connexion par code, partage du dossier courant, dossiers des collègues */
+function Equipe({ d, dossiers, equipe, dispatch }) {
+  const [code, setCode] = useState('');
+  const locaux = new Set(dossiers.liste.map(x => x.id));
+  const autres = equipe.liste.filter(x => !locaux.has(+x.id));
+
+  if (!equipe.code) return (
+    <form className="rceq" onSubmit={e => { e.preventDefault(); if (code.trim()) equipe.connecter(code).then(ok => ok && setCode('')); }}>
+      <b>Partage d'équipe</b>
+      <label>Code d'équipe<input value={code} onChange={e => setCode(e.target.value)} placeholder="XXXX-XXXX-XXXX" autoComplete="off" autoCapitalize="characters" spellCheck="false" /></label>
+      <button type="submit" className="btn sec" disabled={!code.trim() || equipe.etat === 'connexion'}>{equipe.etat === 'connexion' ? 'Connexion…' : 'Se connecter'}</button>
+      {equipe.message && <span className="rceqerr" role="alert">{equipe.message}</span>}
+    </form>
+  );
+  return (
+    <div className="rceq">
+      <div className="rceqtete"><b>Partage d'équipe</b>
+        <span className={'rceqetat ' + equipe.etat} title={equipe.message}>{ETATS[equipe.etat] || ''}</span></div>
+      {equipe.message && <span className="rceqerr" role="alert">{equipe.message}</span>}
+      {d.partage
+        ? <p className="qhint" style={{ margin: 0 }}>Ce dossier est partagé avec l'équipe.</p>
+        : <button type="button" className="btn sec" onClick={() => dispatch({ type: 'partager' })}><Icone nom="move" />Partager ce dossier avec l'équipe</button>}
+      {autres.length > 0 && (
+        <details className="rceqliste">
+          <summary>Dossiers de l'équipe ({autres.length})</summary>
+          {autres.map(x => (
+            <button type="button" key={x.id} className="ghost sm" onClick={() => equipe.ouvrir(x.id)}>
+              <span>{x.client || 'Client sans nom'}{x.chantier ? ' · ' + x.chantier : ''}</span>
+              <small>{x.nb} bloc{x.nb > 1 ? 's' : ''} · {new Date(x.maj).toLocaleDateString('fr-FR')}</small>
+            </button>
+          ))}
+        </details>
+      )}
+      <div className="rceqbas">
+        <button type="button" className="ghost sm" onClick={equipe.actualiser}>Actualiser</button>
+        <button type="button" className="ghost sm" onClick={equipe.deconnecter}>Se déconnecter</button>
+      </div>
+    </div>
   );
 }
