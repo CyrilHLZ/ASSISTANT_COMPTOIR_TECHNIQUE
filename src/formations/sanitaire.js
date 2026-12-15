@@ -214,7 +214,7 @@ quiz:[["La plaque hydrofuge (verte) est-elle étanche ?",["Oui","Non : elle rés
 ["Joints noirs et moisissures partout. Première cause à chercher ?",["Pression d'eau","Manque de ventilation","Mauvais mitigeur"],1,"Vérifier la bouche VMC et l'entrée d'air."],
 ["Pour une douche à l'italienne, tu vends…",["Un système d'étanchéité complet de la même marque","Juste du silicone","Une plaque hydrofuge seule"],0,"Primaire, résine ou natte, bandes, angles, manchettes, siphon compatible."]]},
 
-{id:"normes",t:"Électricité et accessibilité",sec:"Concevoir",html:`
+{id:"normes",t:"Électricité et accessibilité",sec:"Concevoir",maj:"novembre 2026",verif:["Volumes de la salle de bain pour une douche à l'italienne (NF C 15-100 version 2024)"],html:`
 <p class="kicker">Module 9</p><h2>Les règles à connaître</h2><p class="lead">Dans une salle de bain, l'eau et l'électricité se rencontrent : la norme NF C 15-100 découpe la pièce en volumes.</p>
 ${SCH_VOL}
 <table><thead><tr><th>Volume</th><th>Où</th><th>Ce qui est permis (repères)</th></tr></thead><tbody>
@@ -281,6 +281,24 @@ quiz:[["Le WC coule en permanence dans la cuvette. Pièce probable ?",["Robinet 
 ];
 const GLO=[["Abattant","Siège et couvercle du WC ; frein de chute (« soft close ») en option"],["Aérateur à membrane","Clapet qui laisse entrer l'air dans la chute pour éviter le désiphonnage"],["Bâti-support","Cadre caché qui porte un WC suspendu et son réservoir ; autoportant ou mural"],["Bonde","Pièce d'écoulement au fond du lavabo ou du receveur ; avec ou sans trop-plein"],["Caniveau","Grille d'évacuation linéaire pour douche à l'italienne"],["Cartouche","Cœur du mitigeur qui règle débit et température ; se change"],["Chute","Tuyau vertical Ø 100 qui collecte les évacuations vers l'égout"],["ECAU","Classement NF des robinets : écoulement, confort, acoustique, usure"],["Garde d'eau","Eau restant dans le siphon qui bloque les odeurs (≥ 50 mm)"],["IPX4 / IPX7","Indice de protection contre l'eau : projections / immersion"],["Italienne","Douche de plain-pied, sol en pente, sans receveur visible"],["Mitigeur","Robinet à un seul levier (débit et température)"],["Mousseur","Embout du bec qui mélange air et eau : moins de débit, même confort"],["Pipe","Raccord entre la sortie du WC et l'évacuation"],["Robinet flotteur","Remplit le réservoir et se ferme au bon niveau"],["SEL","Système d'étanchéité liquide (sols de douche, planchers)"],["SPEC","Système de protection à l'eau sous carrelage"],["Siphon","Coude qui garde de l'eau pour bloquer les odeurs"],["TBTS","Très basse tension de sécurité (12 V), seule permise en volume 0"],["Thermostatique","Robinet qui garde la température choisie, butée à 38 °C"],["Trop-plein","Orifice qui évite le débordement d'un lavabo ou d'une baignoire"],["Volumes","Zones 0, 1, 2 de la salle de bain dans la NF C 15-100"]];
 const SOURCES=[["Téréva, rayon Sanitaire (gammes, prix et disponibilités)","https://www.tereva.fr/"],["DTU 60.11 — règles de calcul des installations de plomberie sanitaire (AFNOR)","https://www.boutique.afnor.org/"],["NF C 15-100, partie 7-701 — locaux contenant une baignoire ou une douche","https://www.promotelec.com/"],["Marque NF Robinetterie sanitaire et classement ECAU (CSTB)","https://evaluation.cstb.fr/"]];
+
+/* Banque de l'examen final : questions de cas pratiques, en plus des quiz des modules (tirage au hasard) */
+const EXAM=[
+["Évacuation du WC qui sort dans le sol : quel WC ?",["Sortie horizontale","Sortie verticale"],1,"Mesurer aussi la distance entre le mur et l'axe de la sortie."],
+["WC suspendu devant une cloison légère : quel bâti-support ?",["Mural","Autoportant"],1,"L'autoportant se fixe au sol et tient seul."],
+["Vasque à poser avec un mitigeur standard : quel problème ?",["Aucun","Le bec arrive trop bas : mitigeur rehaussé ou mural"],1,"Piège classique du rayon."],
+["Diamètre du siphon de douche le plus courant ?",["Ø 32 mm","Ø 90 mm","Ø 150 mm"],1,"Siphon Ø 90 avec sortie Ø 40."],
+["Longueur minimale conseillée pour une douche sans porte (walk-in) ?",["80 cm","100 cm","120 cm"],2,"Au moins 120 cm pour ne pas éclabousser."],
+["Butée de sécurité d'un mitigeur thermostatique ?",["30 °C","38 °C","50 °C"],1,"On la dépasse volontairement en appuyant sur le bouton."],
+["Classement ECAU : que signifie A3 ?",["Le plus silencieux","Le débit le plus fort","La cartouche la plus solide"],0,"A pour acoustique : A3 est le plus silencieux."],
+["Évacuation PVC d'une baignoire ?",["Ø 32","Ø 40","Ø 100"],1,"Douche, baignoire, évier, lave-linge : Ø 40."],
+["La plaque de plâtre hydrofuge (H1, verte) suffit-elle en zone de douche ?",["Oui","Non : il faut un SPEC sous le carrelage"],1,"Elle résiste à l'humidité mais n'est pas étanche."],
+["Baignoire balnéo : que prévoir côté électricité ?",["Une prise sous la baignoire","Circuit dédié, 30 mA, trappe de visite","Rien"],1,"Moteur : circuit dédié et protection 30 mA."],
+["Volumes d'une chasse double commande moderne ?",["3 / 6 L","6 / 12 L","9 / 12 L"],0,"Un vieux réservoir consomme 9 à 12 L par chasse."],
+["Hauteur habituelle d'un plan de lavabo ?",["70 à 75 cm","85 à 90 cm","100 à 110 cm"],1,"Avec une vasque à poser, retirer la hauteur de la vasque."],
+["Glouglous et siphons qui se vident : quelle solution si la ventilation en toiture est impossible ?",["Un siphon plus gros","Un aérateur à membrane en bout de colonne","Plus de pente"],1,"Défaut de ventilation de la chute."],
+["Client âgé qui veut remplacer sa baignoire : quoi proposer ?",["Baignoire d'angle","Douche extraplate ou à l'italienne, thermostatique, barre d'appui, siège","Cabine intégrale uniquement"],1,"Accessibilité : pas de ressaut, pas de coup de chaud."]
+];
 
 const EXTRA=[{id:"calc",t:"Calculateurs et outils",sec:"Pratiquer"},{id:"exam",t:"Examen final",sec:"Valider"},{id:"glossaire",t:"Glossaire et sources",sec:"Valider"}];
 const ALL=[...M,...EXTRA];
@@ -353,4 +371,4 @@ function gloHTML(){return `<section class="card"><p class="kicker">Référence</
 const badge = pct => ({ titre: "Expert sanitaire comptoir", texte: `Score de ${pct} % : tu maîtrises les WC, la douche, le bain, le lavabo, la robinetterie, les évacuations, l'étanchéité, la norme et le conseil client.` });
 const entete = { titre: "Formation sanitaire et salle de bain", sous: "Devenir l'expert sanitaire du comptoir · WC, douche, bain, lavabo, robinetterie · cours du 20 novembre 2026", logo: "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 21V8a4 4 0 0 1 8 0\"/><path d=\"M9 8h6\"/><path d=\"M10 12v.01M13 12v.01M16 12v.01M11.5 15v.01M14.5 15v.01M13 18v.01\"/></svg>" };
 
-export { M, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };
+export { M, EXAM, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };

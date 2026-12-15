@@ -7211,7 +7211,7 @@ function calcsBind(){
  document.querySelectorAll("[data-xcalc]").forEach(sct=>xkRun(sct.dataset.xcalc));
 }
 const FORMS=[
- ["electricite","Électricité","zap","#c99700","9 modules · salle de bain, terre, sécurité, recharge · 4 calculateurs","formations/electricite.html"],
+ ["electricite","Électricité","zap","#c99700","14 modules · différentiels, tableau, sections, conformité · 4 calculateurs","formations/electricite.html"],
  ["chauffage","Chauffage, PAC, eau chaude, VMC, solaire","rad","#e0245e","11 modules · PAC, chaudière, solaire · 5 calculateurs","formations/chauffage.html"],
  ["plomberie","Plomberie","pipe","#43a047","14 modules · cuivre et brasure, relevage · raccords animés · 4 calculateurs","formations/plomberie.html"],
  ["photovoltaique","Photovoltaïque","sun","#f57c00","Modules, calculateurs, examen","formations/photovoltaique.html"],

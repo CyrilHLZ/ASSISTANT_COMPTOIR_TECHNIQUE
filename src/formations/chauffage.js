@@ -179,7 +179,7 @@ quiz:[["Quel différentiel pour une PAC inverter ?",["Type AC","Type F recommand
 ["Circuit chauffage en 2,5 mm² / 20 A : puissance maxi ?",["≈ 2 250 W","≈ 4 500 W","≈ 9 000 W"],1,"1,5 mm² / 16 A ≈ 3 500 W ; 4 mm² / 25 A ≈ 5 750 W."],
 ["Obligatoire près de l'unité extérieure ?",["Interrupteur-sectionneur","Prise 16 A","Télérupteur"],0,"Pour couper et isoler en sécurité."]]},
 
-{id:"regle",t:"Réglementation 2026",sec:"Installer",html:`
+{id:"regle",t:"Réglementation 2026",sec:"Installer",maj:"20 novembre 2026",verif:["Calendrier F-gas : PAC air/eau ≤ 12 kW au fluide de PRG ≥ 150", "Montants MaPrimeRénov' par geste et exclusions (PAC hybride, air/air)", "Fin annoncée de MaPrimeRénov' pour les PAC au 1er janvier 2027 et relais par les primes CEE", "Fréquence de l'entretien obligatoire des PAC"],html:`
 <p class="kicker">Module 9</p><h2>Ce qui change en 2026–2027</h2><p class="lead">Repères à jour au 20 novembre 2026 : à revérifier avant de les citer à un client.</p>
 <h3>Fluides frigorigènes (règlement F-gas UE 2024/573)</h3>
 <ul><li>Au <b>1er janvier 2027</b>, les PAC air/eau neuves de 12 kW ou moins (monobloc et split) au fluide de PRG ≥ 150 ne peuvent plus être mises sur le marché : le R32 (PRG 675) en sort sur ce segment ; alternative courante : monobloc au R290 (propane).</li><li>Les appareils déjà installés restent utilisables, réparables et rechargeables.</li><li>Manipuler un fluide exige une <b>attestation de capacité</b> : c'est l'installateur qui la détient.</li></ul>
@@ -193,7 +193,7 @@ quiz:[["Que change le règlement F-gas au 1er janvier 2027 ?",["Fin des PAC air/
 ["PAC hybride avec chaudière gaz en 2026 : MaPrimeRénov' par geste ?",["Oui, 5 000 €","Exclue depuis le 1er septembre 2026"],1,"Décret du 25 août 2026."],
 ["Le client demande le montant exact de son aide. Ta réponse ?",["Annoncer 5 000 €","Renvoyer vers un installateur RGE et France Rénov'"],1,"Les montants dépendent des revenus et évoluent en 2027."]]},
 
-{id:"solaire",t:"Chauffe-eau solaire",sec:"Choisir",html:`
+{id:"solaire",t:"Chauffe-eau solaire",sec:"Choisir",maj:"novembre 2026",verif:["Aides au chauffe-eau solaire et qualification RGE QualiSol"],html:`
 <p class="kicker">Module</p><h2>Le chauffe-eau solaire individuel (CESI)</h2><p class="lead">Des capteurs sur le toit couvrent 50 à 70 % de l'eau chaude de l'année ; un appoint fait le reste.</p>
 <table><thead><tr><th>Personnes</th><th>Ballon</th><th>Capteurs (centre de la France)</th></tr></thead><tbody>
 <tr><td>1 à 2</td><td>200 L</td><td>≈ 2 m²</td></tr><tr><td>3 à 4</td><td>300 L</td><td>≈ 3 m²</td></tr><tr><td>5 et plus</td><td>400 L</td><td>≈ 4,5 m²</td></tr></tbody></table>
@@ -232,6 +232,24 @@ quiz:[["Le différentiel saute quand la PAC démarre. Solution ?",["Différentie
 ];
 const GLO=[["Appoint électrique","Résistance de secours de la PAC, sur circuit séparé"],["Attestation de capacité","Habilitation obligatoire pour manipuler un fluide frigorigène"],["Bi-bloc / monobloc","PAC avec liaisons frigorifiques entre deux unités / tout le fluide dans l'unité extérieure"],["CET","Chauffe-eau thermodynamique : PAC sur ballon"],["COP / SCOP","Chaleur restituée / électricité consommée ; SCOP = moyenne saisonnière"],["Condensats","Eau de condensation d'une unité de climatisation, à évacuer"],["Contacteur jour / nuit","Lance le chauffe-eau en heures creuses (Auto / Marche / Arrêt)"],["Dégivrage","Inversion du cycle pour faire fondre le givre sur l'unité extérieure"],["Délesteur","Coupe un instant les circuits non prioritaires pour ne pas dépasser l'abonnement"],["F-gas","Règlement européen 2024/573 sur les gaz fluorés"],["Fil pilote","Fil qui transmet 6 ordres de chauffage aux radiateurs"],["Gainable","Climatisation cachée dans les combles, distribuée par gaines"],["Hybride","PAC + chaudière gaz pilotées ensemble"],["Hygroréglable","VMC dont les bouches (A) ou aussi les entrées d'air (B) suivent l'humidité"],["Inertie","Capacité d'un radiateur à stocker puis restituer la chaleur"],["Inverter","Compresseur à vitesse variable"],["PRG","Potentiel de réchauffement global d'un fluide (R32 : 675, R290 : 3)"],["R290","Propane : fluide naturel des PAC récentes"],["RE2020","Réglementation environnementale des constructions neuves"],["RGE","Reconnu garant de l'environnement : label requis pour les aides"],["SG Ready","Entrée qui permet de piloter la PAC avec le photovoltaïque"],["Sortie de câble","Raccordement fixe d'un radiateur ou d'un chauffe-eau"]];
 const SOURCES=[["Règlement (UE) 2024/573 (F-gas)","https://eur-lex.europa.eu/eli/reg/2024/573/oj"],["Selectra — PAC R32 interdite au 1er janvier 2027","https://selectra.info/energie/actualites/marche/pompe-a-chaleur-r32-interdite-1er-janvier-2027"],["Selectra — PAC hybride exclue de MaPrimeRénov' au 1er septembre 2026","https://selectra.info/energie/actualites/renovation-energetique/pac-hybride-appoint-fossile-exclue-maprimerenov-1er-septembre-2026"],["Selectra — fin annoncée de MaPrimeRénov' pour les PAC au 1er janvier 2027","https://selectra.info/energie/actualites/marche/maprimerenov-pompe-a-chaleur-fin-1er-janvier-2027"],["CAPEB — panorama des aides, octobre 2026","https://www.capeb.fr/www/capeb/media/national/CPE/panorama-des-aides-renovation-energetique-octobre-2026.pdf"],["Fiche de révision « L'électricité au comptoir »","https://claude.ai/artifact/VCzm9AFeGzPYhvcH7qBxPN"]];
+
+/* Banque de l'examen final : questions de cas pratiques, en plus des quiz des modules (tirage au hasard) */
+const EXAM=[
+["Séjour de 20 m² sous 2,5 m de plafond, isolation moyenne : puissance de radiateurs ?",["≈ 750 W","≈ 1 500 à 2 000 W","≈ 5 000 W"],1,"50 m³ × 30 à 40 W/m³ ≈ 1 500 à 2 000 W."],
+["Maison avec de vieux radiateurs en fonte : quelle PAC air/eau ?",["Basse température","Haute température ou hybride avec chaudière","Air/air"],1,"Les anciens radiateurs demandent une eau à 65–70 °C."],
+["Logement chauffé par convecteurs, sans réseau d'eau : quelle PAC ?",["Air/eau","Air/air","Géothermie"],1,"Pas de réseau d'eau : PAC air/air."],
+["Quelle PAC air/eau évite toute manipulation de fluide frigorigène chez le client ?",["Bi-bloc","Monobloc"],1,"Tout le circuit frigorifique est dans l'unité extérieure."],
+["Capacité de chauffe-eau conseillée pour un T3 ?",["50 L","150 à 200 L","400 L"],1,"Repère Atlantic : 150 à 200 L pour un T3."],
+["Tarage du groupe de sécurité d'un chauffe-eau ?",["3 bar","7 bar","12 bar"],1,"Soupape tarée à 7 bar, siphon raccordé à l'égout."],
+["Le client veut raccorder sa hotte motorisée sur le réseau de VMC. Ta réponse ?",["Oui, avec un té","Jamais"],1,"Une hotte motorisée ne se raccorde jamais au réseau de VMC."],
+["Logement de 3 pièces principales : débit cuisine en pointe de la VMC ?",["75 m³/h","105 m³/h","135 m³/h"],1,"Arrêté de 1982 : 105 m³/h pour 3 pièces principales."],
+["Unité extérieure de PAC à 25 m du tableau : que vérifier en plus ?",["Rien","La chute de tension (section supérieure) et un parafoudre supplémentaire","Le type de fluide"],1,"Au-delà de 10 m du tableau, parafoudre supplémentaire."],
+["Chauffe-eau solaire pour 4 personnes au centre de la France ?",["200 L et ≈ 2 m²","300 L et ≈ 3 m²","500 L et ≈ 6 m²"],1,"3 à 4 personnes : 300 L, environ 3 m² de capteurs."],
+["Température maximale de l'eau aux points de puisage d'une salle de bain ?",["38 °C","50 °C","60 °C"],1,"Arrêté du 30 novembre 2005 : 50 °C maximum."],
+["Quelle entrée permet de piloter une PAC avec une installation photovoltaïque ?",["Fil pilote","SG Ready","Contact heures creuses"],1,"L'entrée SG Ready reçoit les ordres du gestionnaire d'énergie."],
+["Radiateur à inertie contre convecteur : lequel a le meilleur rendement électrique ?",["L'inertie","Le convecteur","Aucun : tous transforment 100 % en chaleur"],2,"La différence vient du confort et de la régulation."],
+["Le différentiel saute au démarrage de la PAC. Solution ?",["Disjoncteur plus gros","Différentiel 30 mA type F dédié","Abonnement plus élevé"],1,"Type AC ou partagé devant un variateur : type F dédié."]
+];
 
 const EXTRA=[{id:"calc",t:"Calculateurs",sec:"Pratiquer"},{id:"exam",t:"Examen final",sec:"Valider"},{id:"glossaire",t:"Glossaire et sources",sec:"Valider"}];
 const ALL=[...M,...EXTRA];
@@ -292,4 +310,4 @@ function gloHTML(){return `<section class="card"><p class="kicker">Référence</
 const badge = pct => ({ titre: "Expert chauffage et PAC comptoir", texte: `Score de ${pct} % : tu maîtrises les PAC, la clim, le chauffage électrique, l'eau chaude, la VMC, le solaire, la partie électrique et la réglementation 2026.` });
 const entete = { titre: "Formation chauffage, PAC, eau chaude, VMC", sous: "Devenir l'expert chauffage du comptoir · catalogue Téréva · repères à jour au 20 novembre 2026", logo: "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z\"/></svg>" };
 
-export { M, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };
+export { M, EXAM, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };

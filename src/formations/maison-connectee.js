@@ -89,7 +89,7 @@ quiz:[["Où sont classés les automatismes de portail et de volets ?",["Maison c
 ["Wiser est la gamme de…",["Schneider","Hager","Somfy"],0,"Schneider Wiser, en Zigbee ; existe aussi en thermostat OpenTherm."],
 ["Prise et éclairage connectés sont dans la famille…",["Box connectée","Confort domestique","Régulation de chauffage"],1,"Confort domestique : purificateur d'air, prise et éclairage connectés."]]},
 
-{id:"eclairage",t:"Éclairage connecté",sec:"Choisir",html:`
+{id:"eclairage",t:"Éclairage connecté",sec:"Choisir",maj:"19 novembre 2026",verif:["Prix catalogue Téréva HT"],html:`
 <p class="kicker">Module 4</p><h2>Connecter l'éclairage</h2><p class="lead">On garde l'interrupteur ou on le remplace par un émetteur, et un récepteur (micromodule) coupe la lampe. Le micromodule se loge derrière l'interrupteur ou dans le point lumineux.</p>
 <table><thead><tr><th>Produit</th><th>Ce qu'il fait</th><th>Prix HT</th></tr></thead><tbody>
 <tr><td>Pack va-et-vient Tyxia 501 avec neutre (Delta Dore)</td><td>Crée un va-et-vient à partir d'un interrupteur existant, tous types d'éclairage. Émetteur Tyxia 2600 + récepteur Tyxia 5610</td><td class="num">117,00 €</td></tr>
@@ -105,7 +105,7 @@ quiz:[["Que contient le pack Tyxia 501 ?",["Émetteur Tyxia 2600 + récepteur Ty
 ["La variation grésille. Première vérification ?",["L'ampoule est-elle dimmable ?","La box est-elle à jour ?","Le disjoncteur"],0,"Ampoule non dimmable ou puissance minimale du récepteur non atteinte."],
 ["L'émetteur Tyxia 2600 est alimenté…",["En 230 V","Par pile lithium fournie","Par la box"],1,"Il se colle où l'on veut : aucun câble."]]},
 
-{id:"prises",t:"Prises connectées",sec:"Choisir",html:`
+{id:"prises",t:"Prises connectées",sec:"Choisir",maj:"19 novembre 2026",verif:["Prix catalogue Téréva HT"],html:`
 <p class="kicker">Module 5</p><h2>Prises et sorties de câble</h2><p class="lead">La prise connectée encastrée remplace une prise 2P+T classique. Chez Legrand with Netatmo : 16 A, 3 680 W maximum, protégée contre les surcharges, avec mesure de consommation. Elle accepte le gros électroménager.</p>
 <table><thead><tr><th>Produit</th><th>Usage</th><th>Prix HT</th></tr></thead><tbody>
 <tr><td>Sortie de câble connectée fil pilote 3000 W (Legrand)</td><td>Piloter un radiateur ou un chauffe-eau raccordé en sortie de câble</td><td class="num">118,48 €</td></tr>
@@ -119,7 +119,7 @@ quiz:[["Limite d'une prise connectée Legrand with Netatmo ?",["10 A, 2 300 W","
 ["Avec un mécanisme de prise Céliane connectée, tu vends aussi…",["L'enjoliveur et la plaque de la même gamme","Un compensateur","Un récepteur volet"],0,"Le mécanisme se vend sans finition."],
 ["La prise connectée peut-elle remplacer le circuit dédié d'un four ?",["Oui","Non"],1,"Les appareils à circuit dédié le gardent."]]},
 
-{id:"volets",t:"Volets roulants",sec:"Choisir",html:`
+{id:"volets",t:"Volets roulants",sec:"Choisir",maj:"19 novembre 2026",verif:["Prix catalogue Téréva HT", "Références de récepteurs disponibles"],html:`
 <p class="kicker">Module 6</p><h2>Connecter les volets</h2><p class="lead">Avant tout, demande le type de moteur.</p>
 <div class="grid2">
  <div class="box"><b>Moteur filaire 3 ou 4 fils</b><small>Montée, descente, neutre, terre : on ajoute un récepteur ou une commande connectée.</small></div>
@@ -173,7 +173,7 @@ quiz:[["Une automatisation se compose de…",["Un déclencheur + une condition f
 ["Quel scénario utilise le pack Tyxia 642 ?",["Sécurité fumée : ouverture des volets","Arrivée : ouverture du portail","Énergie"],0,"Avec un détecteur de fumée Delta Dore compatible."],
 ["L'appli des automatisations Legrand ?",["Tydom","Home + Control","CONNECT GW"],1,"Conditions multiples : éclairage, ouvrants, prises, solaire, météo, ventilation."]]},
 
-{id:"normes",t:"Normes : NF C 15-100",sec:"Concevoir",html:`
+{id:"normes",t:"Normes : NF C 15-100",sec:"Concevoir",maj:"novembre 2026",verif:["Valeurs du tableau de circuits modifiées par la NF C 15-100 version 2024"],html:`
 <p class="kicker">Module 9</p><h2>Le connecté ne change pas les règles du circuit</h2><p class="lead">Un micromodule ou une prise connectée se pose sur un circuit conforme, avec la même section de fil et le même calibre de disjoncteur. Valeurs d'après le guide et l'infographie Legrand de la norme.</p>
 <table><thead><tr><th>Circuit</th><th>Section</th><th>Disjoncteur maxi</th><th>Limite</th></tr></thead><tbody>
 <tr><td>Éclairage</td><td>1,5 mm²</td><td>16 A</td><td>8 points lumineux par circuit ; au moins 2 circuits si logement &gt; 35 m²</td></tr>
@@ -236,6 +236,24 @@ quiz:[["Volet qui ne répond plus à l'appli mais fonctionne en local ?",["Moteu
 ];
 const GLO=[["Actionneur / récepteur","Produit qui exécute l'ordre sur la charge 230 V"],["Appairage","Association d'un émetteur et d'un récepteur (ou d'un produit à la box)"],["Bidirectionnel","Le produit renvoie son état (X3D, io-homecontrol)"],["Box / passerelle","Relie les produits à Internet et à l'appli ; traduit les protocoles"],["Compensateur","Petit module qui ajoute de la charge pour les LED faibles sur produit sans neutre"],["Contact sec","Sortie qui envoie une impulsion sans tension, pour piloter un automatisme existant"],["Dimmable","Ampoule compatible avec la variation"],["Fil pilote","Fil qui transmet les ordres de chauffage aux radiateurs"],["GTL","Gaine technique logement : tableau et coffret de communication"],["ICTA","Gaine électrique annelée encastrable"],["io-homecontrol","Radio 868 MHz bidirectionnelle (Somfy io)"],["KNX","Standard pro ouvert, filaire ou radio (Hager)"],["Maillé","Réseau où chaque produit secteur relaie le signal (Zigbee)"],["Matter","Standard multimarque sur Wi-Fi ou Thread"],["Micromodule","Récepteur compact logé derrière l'interrupteur ou au point lumineux"],["Neutre","Conducteur bleu ; nécessaire à beaucoup de produits connectés"],["RTS","Radio 433 MHz unidirectionnelle (Somfy RTS)"],["Scénario","Déclencheur + condition facultative + actions"],["X3D","Radio 868 MHz bidirectionnelle de Delta Dore"],["Zigbee","Radio 2,4 GHz maillée (Legrand with Netatmo, Schneider Wiser)"]];
 const SOURCES=[["Téréva, rayon Maison connectée","https://www.tereva.fr/C-454373-maison-connectee"],["Téréva, éclairage connecté","https://www.tereva-direct.fr/C-454400-eclairage-connecte"],["Téréva, prise électrique connectée","https://www.tereva.fr/C-454402-prise-electrique-connectee"],["Téréva, Legrand with Netatmo","https://www.tereva.fr/C-539089-legrand-with-netatmo"],["Legrand, guide NF C 15-100","https://lafibre.info/images/energie/202207_legrand_guide_norme_nf_c_15-100.pdf"],["Legrand, infographie NF C 15-100","https://assets.legrand.com/general/ouidoo/pdf/infographie-norme-nfc15100-grand-public.pdf"],["Legrand, automatisations Home + Control","https://www.legrand.fr/questions-frequentes/comment-piloter-ma-maison-connectee-avec-les-automatisations-de-lapp-home-control"],["Schneider Electric, nouvelle NF C 15-100","https://blog.se.com/fr/residentiel/2025/09/04/nfc-15-100-regles-cles-pour-le-logement-2025/"]];
+
+/* Banque de l'examen final : questions de cas pratiques, en plus des quiz des modules (tirage au hasard) */
+const EXAM=[
+["Volets Somfy RTS : le client verra-t-il dans l'appli que le volet est bien fermé ?",["Oui","Non : RTS est unidirectionnel"],1,"io-homecontrol, lui, renvoie la position."],
+["En Zigbee, ajouter des produits sur secteur…",["Affaiblit le réseau","Améliore la couverture (réseau maillé)"],1,"Chaque produit secteur relaie le signal."],
+["Pas de neutre à l'interrupteur et des LED de 5 W : que vendre ?",["Un produit avec neutre","Un produit sans neutre + compensateur"],1,"Sinon la LED scintille ou luit éteinte."],
+["Moteur de volet de 40 Nm : quel récepteur Tyxia ?",["5630 (1 A)","5730 (2 A)"],1,"Au-delà de 30 Nm : 5730."],
+["Portail déjà motorisé, non connecté : quelle solution ?",["Changer tout l'automatisme","Un module à contact sec qui envoie l'impulsion"],1,"Hager TRM694G par exemple."],
+["Radiateur raccordé en sortie de câble à piloter : quel produit ?",["Prise connectée","Sortie de câble connectée fil pilote"],1,"Un radiateur ne se branche jamais sur une prise."],
+["Une automatisation se compose de…",["Une box et une appli","Un déclencheur, une condition facultative et des actions"],1,"Le client achète un scénario, pas un micromodule."],
+["Fréquence radio du protocole X3D de Delta Dore ?",["433 MHz","868 MHz","2,4 GHz"],1,"Bidirectionnel, retour d'état."],
+["Un client Delta Dore veut ajouter un interrupteur Zigbee Legrand. Ta réponse ?",["Ça marche directement","Rester dans sa marque, ou passer par une passerelle qui traduit"],1,"On ne mélange pas les protocoles sans passerelle."],
+["Le client veut brancher son lave-linge sur une prise connectée pour le piloter. Limite à rappeler ?",["Aucune","Elle reste sur un circuit dédié conforme, 16 A maximum"],1,"Une prise connectée ne remplace jamais un circuit dédié."],
+["Le volet descend quand on appuie sur « monter ». Cause ?",["Récepteur HS","Fils montée et descente inversés"],1,"Inverser les deux phases moteur ou le réglage dans l'appli."],
+["La variation grésille ou saute. Piste ?",["Ampoule non dimmable ou puissance minimale non atteinte","Box déconnectée"],0,"Vérifier le logo dimmable et la puissance mini du récepteur."],
+["Rénovation sans saignées : quelle technologie privilégier ?",["Bus filaire KNX","Radio (micromodules, émetteurs sur pile)"],1,"Environ 90 % des ventes comptoir."],
+["Réserve à garder dans le tableau pour ajouter un module connecté ou un gestionnaire d'énergie ?",["5 %","20 %","50 %"],1,"Au moins 20 % d'emplacements libres."]
+];
 
 const EXTRA=[{id:"calc",t:"Outils de choix",sec:"Pratiquer"},{id:"exam",t:"Examen final",sec:"Valider"},{id:"glossaire",t:"Glossaire et sources",sec:"Valider"}];
 const ALL=[...M,...EXTRA];
@@ -311,4 +329,4 @@ function gloHTML(){return `<section class="card"><p class="kicker">Référence</
 const badge = pct => ({ titre: "Expert maison connectée comptoir", texte: `Score de ${pct} % : tu maîtrises les protocoles, l'éclairage, les prises, les volets, les portails, les scénarios, la norme et le conseil client.` });
 const entete = { titre: "Formation maison connectée", sous: "Devenir l'expert maison connectée du comptoir · catalogue Téréva · cours du 19 novembre 2026", logo: "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"/><path d=\"M8.5 14.5a5 5 0 0 1 7 0M10.5 17a2 2 0 0 1 3 0\"/></svg>" };
 
-export { M, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };
+export { M, EXAM, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };

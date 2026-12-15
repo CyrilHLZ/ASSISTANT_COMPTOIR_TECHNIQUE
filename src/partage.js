@@ -31,3 +31,14 @@ export const listeEquipe = code => appel('/dossiers', { code });
 export const lireDossier = id => appel('/dossiers/' + id);
 export const envoyerDossier = d => appel('/dossiers/' + d.id, { method: 'PUT', corps: contenu(d) });
 export const supprimerDossier = id => appel('/dossiers/' + id, { method: 'DELETE' });
+
+/* ---------- Progression des formations ---------- */
+const CLE_VENDEUR = 'comptoir-vendeur';
+export const vendeur = () => localStorage.getItem(CLE_VENDEUR) || '';
+export const enregistrerVendeur = v => (v ? localStorage.setItem(CLE_VENDEUR, v.trim()) : localStorage.removeItem(CLE_VENDEUR));
+
+const chemin = (formation, v) => '/progression/' + encodeURIComponent(formation) + '/' + encodeURIComponent(v);
+export const suiviEquipe = () => appel('/progression');
+export const lireProgression = (formation, v) => appel(chemin(formation, v));
+export const envoyerProgression = (formation, v, data, resume) => appel(chemin(formation, v), { method: 'PUT', corps: { data, resume } });
+export const retirerVendeur = v => appel('/progression/' + encodeURIComponent(v), { method: 'DELETE' });

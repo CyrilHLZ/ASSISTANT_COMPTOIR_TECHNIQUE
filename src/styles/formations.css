@@ -99,3 +99,10 @@ body.dark .fmx .tag{background:color-mix(in srgb,var(--accent) 18%,var(--surface
 body.dark .fmx table td,body.dark .fmx table th{border-color:var(--line)}
 body.dark .fmx tr[data-vanne]:hover,body.dark .fmx tr[data-vanne].on{background:#0c2a3d}
 body.dark .fmx tr[data-vanne] td:first-child{color:#7dd3fc}
+/* Examen tiré au hasard, bandeau de mise à jour, état de synchronisation */
+.fmx .q .opts button.sel{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+body.dark .fmx .q .opts button.sel{background:color-mix(in srgb,var(--accent) 20%,var(--surface))}
+.fmx .majbar{border:1px dashed var(--accent);background:var(--accent-soft);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13px}
+body.dark .fmx .majbar{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.fmx .fmsync{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}
+body.dark .fmx .fmsync{background:color-mix(in srgb,var(--accent) 18%,var(--surface));color:inherit}

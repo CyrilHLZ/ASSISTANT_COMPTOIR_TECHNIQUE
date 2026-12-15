@@ -6,6 +6,11 @@
 //   GET    /dossiers/:id    dossier complet
 //   PUT    /dossiers/:id    crée ou remplace le dossier → { maj }
 //   DELETE /dossiers/:id    supprime le dossier pour toute l'équipe
+//
+//   GET    /progression                       résumé de la progression de toute l'équipe (tableau de suivi)
+//   GET    /progression/:formation/:vendeur   progression complète d'un vendeur (reprise sur un autre appareil)
+//   PUT    /progression/:formation/:vendeur   enregistre la progression → { maj }
+//   DELETE /progression/:vendeur              retire un vendeur du suivi
 
 const ORIGINES = ['https://cyrilhlz.github.io', 'http://localhost:5173', 'http://localhost:4173'];
 const TAILLE_MAX = 512 * 1024; // un dossier fait quelques Ko ; au-delà, c'est une erreur
@@ -37,13 +42,54 @@ async function codeValide(req, env) {
 
 const texte = (v, max = 200) => String(v ?? '').slice(0, max);
 
+const cleVendeur = v => v.trim().toLowerCase().replace(/\s+/g, ' ');
+const decoder = x => { try { return decodeURIComponent(x || ''); } catch { return ''; } };
+
+async function progression(req, env, p) {
+  const a = decoder(p[1]), b = decoder(p[2]);
+  try {
+    if (req.method === 'GET' && !a) {
+      const { results } = await env.DB.prepare('SELECT vendeur, formation, resume, maj FROM progression ORDER BY vendeur_cle, formation').all();
+      return json(req, results.map(r => ({ ...r, resume: JSON.parse(r.resume) })));
+    }
+    if (req.method === 'DELETE' && a && !b) {
+      await env.DB.prepare('DELETE FROM progression WHERE vendeur_cle = ?').bind(cleVendeur(a)).run();
+      return json(req, { supprime: true });
+    }
+    if (!/^[\w-]{1,40}$/.test(a) || !b.trim() || b.length > 40) return json(req, { erreur: 'Adresse invalide' }, 400);
+    if (req.method === 'GET') {
+      const r = await env.DB.prepare('SELECT data, maj FROM progression WHERE vendeur_cle = ? AND formation = ?').bind(cleVendeur(b), a).first();
+      if (!r) return json(req, { erreur: 'Aucune progression' }, 404);
+      return json(req, { data: JSON.parse(r.data), maj: r.maj });
+    }
+    if (req.method === 'PUT') {
+      const brut = await req.text();
+      if (brut.length > TAILLE_MAX) return json(req, { erreur: 'Trop volumineux' }, 413);
+      let d;
+      try { d = JSON.parse(brut); } catch { return json(req, { erreur: 'JSON invalide' }, 400); }
+      if (!d || typeof d.data !== 'object' || typeof d.resume !== 'object') return json(req, { erreur: 'Progression invalide' }, 400);
+      const maj = Date.now();
+      await env.DB.prepare(
+        `INSERT INTO progression (vendeur_cle, formation, vendeur, data, resume, maj) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+         ON CONFLICT(vendeur_cle, formation) DO UPDATE SET vendeur = ?3, data = ?4, resume = ?5, maj = ?6`
+      ).bind(cleVendeur(b), a, b.trim(), JSON.stringify(d.data), JSON.stringify(d.resume), maj).run();
+      return json(req, { maj });
+    }
+    return json(req, { erreur: 'Méthode non prise en charge' }, 405);
+  } catch {
+    return json(req, { erreur: 'Erreur du serveur' }, 500);
+  }
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
     const url = new URL(req.url);
+    const p = url.pathname.match(/^\/progression(?:\/([^/]{1,120}))?(?:\/([^/]{1,120}))?\/?$/);
     const m = url.pathname.match(/^\/dossiers(?:\/([\w-]{1,64}))?\/?$/);
-    if (!m) return json(req, { erreur: 'Adresse inconnue' }, 404);
+    if (!m && !p) return json(req, { erreur: 'Adresse inconnue' }, 404);
     if (!(await codeValide(req, env))) return json(req, { erreur: 'Code d\'équipe incorrect' }, 401);
+    if (p) return progression(req, env, p);
     const id = m[1];
 
     try {

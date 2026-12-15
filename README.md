@@ -103,3 +103,14 @@ un petit programme Cloudflare Worker et une base de données Cloudflare D1 (`com
 Il faut être connecté à Cloudflare une fois sur le PC : `npx wrangler login`.
 Pour tester en local : créer `server/.dev.vars` contenant `CODE_EQUIPE=UN-CODE`, lancer `npx wrangler dev` dans `server/`,
 puis `VITE_SERVEUR=http://localhost:8787 npm run dev`.
+
+## Formations : examen, suivi d'équipe et mise à jour
+
+- **Examen final** : 30 questions tirées au hasard dans la banque de la formation (quiz des modules + cas pratiques `EXAM`
+  de chaque fichier `src/formations/*.js`), réponses mélangées, correction à la fin, badge à partir de 80 %.
+- **Suivi d'équipe** : une fois connecté au partage d'équipe (page Récap), chaque vendeur saisit son prénom dans Formations.
+  Sa progression est enregistrée sur le serveur (table `progression`) : il la retrouve sur tous ses appareils,
+  et la page **Formations → Suivi de l'équipe** montre qui a suivi quoi, les scores et les badges.
+- **Mise à jour annuelle** : les modules qui citent des tarifs, aides, prix ou versions de normes ont un champ `maj`
+  et une liste `verif`, affichés en bandeau dans l'appli. La liste complète est dans
+  [docs/mise-a-jour-formations.md](docs/mise-a-jour-formations.md).

@@ -73,6 +73,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 /* Pages réécrites en React (pannes, outils, formations, tableau, schéma 3D) */
 .rx-c{display:contents}
 .rx-calctitle{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600}
+.fmid{margin:0 0 10px}.fmid .ghost{display:inline-flex;vertical-align:middle}.fmidform{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.fmidform label{display:grid;gap:3px;font-size:13px}.fmidform input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:inherit}
+.fmsuivitab{overflow-x:auto}.fmsuivi td{vertical-align:top;font-size:13px}.fmsuivi td.fmok{background:color-mix(in srgb,var(--ok) 12%,transparent)}
 .fmcard.on{background:color-mix(in srgb,var(--c) 10%,var(--surface));box-shadow:0 0 0 1px var(--c)}
 .fmx{border-radius:16px;padding:0}
 .fmx main{min-width:0}

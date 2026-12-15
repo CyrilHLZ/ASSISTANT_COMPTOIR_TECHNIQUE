@@ -268,7 +268,7 @@ quiz:[["1 °f correspond à…",["1 mg/L de CaCO₃","10 mg/L de CaCO₃","100 m
 ["Où se raccorde l'évacuation de l'adoucisseur ?",["Directement au tube d'égout sans garde d'air","À l'égout avec une rupture de charge","Au jardin"],1,"La garde d'air empêche tout retour d'eaux usées (NF EN 1717)."],
 ["Pour un goût de chlore à l'eau du robinet de cuisine ?",["Adoucisseur","Filtre à charbon actif","Réducteur de pression"],1,"Le charbon actif retient le chlore et les goûts."]]},
 
-{id:"gaz",t:"Gaz : flexibles, détendeurs, sécurité",sec:"Conseiller",html:`
+{id:"gaz",t:"Gaz : flexibles, détendeurs, sécurité",sec:"Conseiller",maj:"novembre 2026",verif:["Normes des flexibles gaz et numéro d'urgence gaz naturel"],html:`
 <p class="kicker">Module 10</p><h2>Le gaz au comptoir</h2><p class="lead">Famille Téréva « Gaz ». Au comptoir on vend les raccordements d'appareils ; la modification d'une installation intérieure relève d'un professionnel qualifié.</p>
 <table><thead><tr><th>Gaz</th><th>Pression d'utilisation</th><th>Où</th></tr></thead><tbody>
 <tr><td>Butane</td><td>28 mbar</td><td>Bouteille à l'intérieur (ne se vaporise plus sous 0 °C)</td></tr>
@@ -355,6 +355,24 @@ const GLO=[["ACS","Attestation de conformité sanitaire des matériaux au contac
 const SOURCES=[["Catalogue plomberie Téréva (11 familles)","https://www.tereva.fr/C-150441-plomberie"]];
 const NORMS="NF DTU 60.1 et 60.11 (plomberie sanitaire), NF EN 1717 (protection contre la pollution par retour), NF EN 1487 (groupes de sécurité), arrêté du 30 novembre 2005 (températures d'eau chaude), NF D 36-121 / 36-125 (flexibles gaz), NF EN 751 (produits d'étanchéité gaz).";
 
+/* Banque de l'examen final : questions de cas pratiques, en plus des quiz des modules (tirage au hasard) */
+const EXAM=[
+["Le client mesure environ 27 mm sur le filetage. Quelle appellation ?",["15×21","20×27","26×34"],1,"≈ 27 mm de diamètre extérieur → 20×27 (3/4\")."],
+["Le manomètre indique 5 bar au robinet. Que proposer ?",["Rien","Un réducteur de pression réglé vers 3 bar","Un clapet anti-retour"],1,"Au-delà de 3 à 4 bar, réducteur de pression."],
+["Le groupe de sécurité goutte pendant la chauffe. Que dire au client ?",["C'est normal : dilatation de l'eau","Changer le chauffe-eau","Fermer le groupe"],0,"S'il coule en permanence, c'est la pression ou le clapet."],
+["Remplir un circuit de chauffage avec additifs depuis l'eau potable : quelle protection ?",["Clapet EA","Disconnecteur BA","Rien"],1,"Catégorie 4 : disconnecteur BA à zone de pression réduite contrôlable."],
+["Quelle brasure pour un tube cuivre de gaz ?",["Brasure tendre","Brasure forte"],1,"Brasure tendre interdite en gaz (NF DTU 61.1)."],
+["Où placer une bouteille de propane ?",["Dans le sous-sol","À l'extérieur, jamais en sous-sol","Dans la cuisine"],1,"Propane : bouteille ou citerne à l'extérieur."],
+["Diamètre d'évacuation PVC d'une douche ?",["32","40","100"],1,"Douche, baignoire, évier, lave-linge : Ø 40."],
+["Pente d'une évacuation d'eaux usées ?",["0,5 cm par mètre","1 à 3 cm par mètre","10 cm par mètre"],1,"1 à 3 % : trop faible, ça stagne ; trop forte, les matières restent."],
+["Dans quelle plage de température la légionelle se développe-t-elle ?",["5 à 15 °C","25 à 45 °C","Au-dessus de 70 °C"],1,"D'où la règle : produire chaud, distribuer tempéré."],
+["À quelle dureté régler la sortie d'un adoucisseur ?",["0 °f","8 à 15 °f","40 °f"],1,"Une eau à 0 °f devient agressive pour les canalisations."],
+["Peut-on encastrer un raccord à compression dans un mur ?",["Oui","Non, il doit rester accessible"],1,"Raccord démontable : toujours accessible."],
+["Installation en acier galvanisé et cuivre : quel ordre dans le sens de l'eau ?",["Cuivre puis galvanisé","Galvanisé puis cuivre"],1,"Jamais de galvanisé après du cuivre (corrosion)."],
+["Raccord à écrou avec joint plat qui fuit : que vendre ?",["Filasse en plus du joint","Un joint neuf seul","De la résine"],1,"Jamais de filasse sur un raccord à joint plat."],
+["Odeur de gaz chez le client. Premier conseil ?",["Chercher la fuite avec un briquet","Ne rien allumer, fermer le robinet, aérer, sortir, appeler l'urgence","Allumer la lumière pour mieux voir"],1,"Recherche de fuite au produit moussant, jamais à la flamme."]
+];
+
 const EXTRA=[{id:"calc",t:"Calculateurs",sec:"Pratiquer"},{id:"exam",t:"Examen final",sec:"Valider"},{id:"glossaire",t:"Glossaire et sources",sec:"Valider"}];
 const ALL=[...M,...EXTRA];
 
@@ -407,4 +425,4 @@ function gloHTML(){return `<section class="card"><p class="kicker">Référence</
 const badge = pct => ({ titre: "Expert plomberie comptoir", texte: `Score de ${pct} % : tu maîtrises les tubes, raccords, la protection du réseau, l'eau chaude, le gaz et le conseil client.` });
 const entete = { titre: "Formation plomberie", sous: "Devenir l'expert plomberie du comptoir · catalogue Téréva · règles en vigueur en novembre 2026", logo: "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12z\"/></svg>" };
 
-export { M, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };
+export { M, EXAM, EXTRA, ALL, calcHTML, calcRun, gloHTML, badge, entete };

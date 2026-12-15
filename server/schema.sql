@@ -10,3 +10,16 @@ CREATE TABLE IF NOT EXISTS dossiers (
   maj INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS dossiers_maj ON dossiers (maj DESC);
+
+-- Progression des formations, par vendeur et par formation.
+-- vendeur_cle : prénom en minuscules (identifiant) ; vendeur : prénom tel qu'il a été saisi.
+-- data : progression complète (modules faits, réponses, examen) ; resume : chiffres pour le tableau de suivi.
+CREATE TABLE IF NOT EXISTS progression (
+  vendeur_cle TEXT NOT NULL,
+  formation TEXT NOT NULL,
+  vendeur TEXT NOT NULL,
+  data TEXT NOT NULL,
+  resume TEXT NOT NULL,
+  maj INTEGER NOT NULL,
+  PRIMARY KEY (vendeur_cle, formation)
+);
