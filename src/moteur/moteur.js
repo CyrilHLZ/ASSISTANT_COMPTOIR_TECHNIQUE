@@ -7216,7 +7216,8 @@ const FORMS=[
  ["plomberie","Plomberie","pipe","#43a047","14 modules · cuivre et brasure, relevage · raccords animés · 4 calculateurs","formations/plomberie.html"],
  ["photovoltaique","Photovoltaïque","sun","#f57c00","Modules, calculateurs, examen","formations/photovoltaique.html"],
  ["maison-connectee","Maison connectée","rss","#e64980","10 modules · 4 outils de choix · examen","formations/maison-connectee.html"],
- ["sanitaire","Sanitaire et salle de bain","shower","#0284c7","11 modules · évier et cuisine · 4 calculateurs","formations/sanitaire.html"]
+ ["sanitaire","Sanitaire et salle de bain","shower","#0284c7","11 modules · évier et cuisine · 4 calculateurs","formations/sanitaire.html"],
+ ["securite","Sécurité, vidéo et portails","camera","#475569","8 modules · vidéosurveillance, alarme, accès, portails · 3 calculateurs","formations/securite.html"]
 ];
 function formationsView(){
  const k=state.fm||FORMS[0][0],f=FORMS.find(x=>x[0]===k)||FORMS[0];

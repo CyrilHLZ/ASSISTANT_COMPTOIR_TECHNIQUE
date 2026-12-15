@@ -47,3 +47,8 @@ Ce fichier est généré à partir des champs `maj` et `verif` des modules.
 
 - **Électricité et accessibilité** (à jour en novembre 2026) : Volumes de la salle de bain pour une douche à l'italienne (NF C 15-100 version 2024).
 
+## Sécurité, vidéo et portails
+
+- **Règles : images et vie privée** (à jour en décembre 2026) : Recommandations de la CNIL sur la vidéoprotection (durée de conservation, information) ; Formalités pour filmer un lieu ouvert au public.
+- **Portails motorisés** (à jour en décembre 2026) : Exigences des normes NF EN 12453 et NF EN 13241 pour les portails motorisés.
+

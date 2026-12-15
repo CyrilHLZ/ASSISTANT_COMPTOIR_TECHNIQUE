@@ -13,7 +13,8 @@ const REGLAGES = {
   plomberie: { cle: 'plf1', c: ['#0277bd', '#26a69a', '#e1f5fe', '#01579b'] },
   photovoltaique: { cle: 'pvf1', c: ['#f57c00', '#ffb300', '#fff3e0', '#b45309'] },
   'maison-connectee': { cle: 'mcf1', c: ['#ef6c00', '#ffa000', '#fff3e0', '#b23c00'] },
-  sanitaire: { cle: 'saf1', c: ['#0284c7', '#06b6d4', '#e0f2fe', '#075985'] }
+  sanitaire: { cle: 'saf1', c: ['#0284c7', '#06b6d4', '#e0f2fe', '#075985'] },
+  securite: { cle: 'scf1', c: ['#475569', '#0ea5e9', '#e2e8f0', '#1e293b'] }
 };
 // Contenu chargé seulement quand on ouvre la formation
 const CHARGER = {
@@ -22,7 +23,8 @@ const CHARGER = {
   plomberie: () => import('../formations/plomberie.js'),
   photovoltaique: () => import('../formations/photovoltaique.js'),
   'maison-connectee': () => import('../formations/maison-connectee.js'),
-  sanitaire: () => import('../formations/sanitaire.js')
+  sanitaire: () => import('../formations/sanitaire.js'),
+  securite: () => import('../formations/securite.js')
 };
 
 const lire = cle => { try { return JSON.parse(localStorage.getItem(cle)) || {}; } catch { return {}; } };
@@ -287,7 +289,7 @@ function SuiviEquipe() {
   );
 }
 
-const COURT = { electricite: 'Électricité', chauffage: 'Chauffage', plomberie: 'Plomberie', photovoltaique: 'Photovoltaïque', 'maison-connectee': 'Maison connectée', sanitaire: 'Sanitaire' };
+const COURT = { electricite: 'Électricité', chauffage: 'Chauffage', plomberie: 'Plomberie', photovoltaique: 'Photovoltaïque', 'maison-connectee': 'Maison connectée', sanitaire: 'Sanitaire', securite: 'Sécurité' };
 const aBadge = fid => (lire(REGLAGES[fid].cle).meilleur ?? 0) >= SEUIL;
 
 /** Formations : choix de la formation, puis la formation elle-même (ou le suivi d'équipe) */

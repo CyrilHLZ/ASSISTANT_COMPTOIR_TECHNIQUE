@@ -9,6 +9,7 @@ const PAGES = [
   ['/pannes', 'Pannes', 'meter'],
   ['/substitutions', 'Ruptures', 'move'],
   ['/lexique', 'Lexique', 'book'],
+  ['/fonctionnement', 'Fonction\u00ADnement', 'gear'], // coupure possible sur téléphone : « Fonction-nement »
   ['/outils', 'Outils', 'wrench'],
   ['/tableau', 'Tableau', 'shield'],
   ['/schema', 'Schéma', 'box'],

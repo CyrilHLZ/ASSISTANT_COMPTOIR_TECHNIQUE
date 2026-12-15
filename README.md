@@ -114,3 +114,13 @@ puis `VITE_SERVEUR=http://localhost:8787 npm run dev`.
 - **Mise à jour annuelle** : les modules qui citent des tarifs, aides, prix ou versions de normes ont un champ `maj`
   et une liste `verif`, affichés en bandeau dans l'appli. La liste complète est dans
   [docs/mise-a-jour-formations.md](docs/mise-a-jour-formations.md).
+
+## Fonctionnement des produits
+
+Bouton **Fonctionnement** de la barre : 42 produits (électricité, chauffage et PAC, ventilation et clim, plomberie,
+photovoltaïque, sécurité / vidéo / portails, éclairage et domotique). Pour chacun : comment ça marche étape par étape,
+les éléments, comment choisir, ce qu'on vend avec (liens de recherche Téréva), les pannes fréquentes, les questions
+à poser au client et l'argument clé. Le contenu est dans `src/fonctionnement/produits.js` : ajouter un produit = ajouter un objet.
+
+Formation ajoutée : **Sécurité, vidéo et portails** (vidéosurveillance, règles CNIL, PoE et stockage, alarme,
+contrôle d'accès, portails et garages).

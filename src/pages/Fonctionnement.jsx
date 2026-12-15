@@ -1,0 +1,117 @@
+import { useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import Icone from '../components/Icone.jsx';
+import { lienTereva } from '../moteur/index.js';
+import { DOMAINES, PRODUITS } from '../fonctionnement/produits.js';
+
+// « Fonctionnement » : comment marchent les produits, pour les expliquer au client et bien les vendre.
+const DOM = Object.fromEntries(DOMAINES.map(([id, nom, ic, c]) => [id, { id, nom, ic, c }]));
+const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const texte = p => sansAccent([p.nom, p.resume, ...p.etapes, ...p.elements.flat(), ...p.avec, ...p.pannes.flat()].join(' '));
+
+export default function Fonctionnement() {
+  const { id } = useParams();
+  const p = PRODUITS.find(x => x.id === id);
+  return p ? <Produit p={p} /> : <Liste />;
+}
+
+function Liste() {
+  const [q, setQ] = useState('');
+  const [dom, setDom] = useState('');
+  const index = useMemo(() => PRODUITS.map(p => [p, texte(p)]), []);
+  const mots = sansAccent(q).split(/\s+/).filter(Boolean);
+  const liste = index.filter(([p, t]) => (!dom || p.dom === dom) && mots.every(m => t.includes(m))).map(([p]) => p);
+  return (
+    <>
+      <div className="cphead"><div><h1>Fonctionnement</h1>
+        <p className="qhint" style={{ margin: 0 }}>Comment marchent les produits, pour les expliquer simplement : les étapes, les éléments, comment choisir, ce qu'on vend avec, les pannes et les questions à poser.</p></div></div>
+      <section className="card fctfiltre">
+        <div className="chips" role="group" aria-label="Domaines">
+          <button type="button" className="chip" aria-pressed={!dom} onClick={() => setDom('')}><Icone nom="list" />Tous ({PRODUITS.length})</button>
+          {DOMAINES.map(([d, nom, ic, c]) => (
+            <button key={d} type="button" className="chip" aria-pressed={dom === d} style={{ '--c': c }} onClick={() => setDom(dom === d ? '' : d)}>
+              <Icone nom={ic} />{nom} ({PRODUITS.filter(x => x.dom === d).length})
+            </button>
+          ))}
+        </div>
+        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Chercher un produit, un élément, une panne (ex. vase, photocellule, givre)" aria-label="Chercher" />
+      </section>
+      {liste.length === 0 ? <p className="qhint">Aucun produit ne correspond.</p> : (
+        <div className="fctgrid">
+          {liste.map(x => {
+            const d = DOM[x.dom];
+            return (
+              <Link key={x.id} to={`/fonctionnement/${x.id}`} className="card fctcard" style={{ '--c': d.c }}>
+                <span className="fctic"><Icone nom={d.ic} /></span>
+                <span><b>{x.nom}</b><small>{x.resume}</small></span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </>
+  );
+}
+
+function Produit({ p }) {
+  const d = DOM[p.dom];
+  const aller = useNavigate();
+  const memes = PRODUITS.filter(x => x.dom === p.dom), i = memes.indexOf(p);
+  const prec = memes[i - 1], suiv = memes[i + 1];
+  return (
+    <div className="fct" style={{ '--c': d.c }}>
+      <div className="cphead">
+        <button type="button" className="ghost sm" onClick={() => aller('/fonctionnement')}><Icone nom="back" /><span>Tous les produits</span></button>
+        <div><p className="fctdom"><Icone nom={d.ic} />{d.nom}</p><h1>{p.nom}</h1><p className="qhint" style={{ margin: 0 }}>{p.resume}</p></div>
+      </div>
+
+      <section className="card">
+        <h2>Comment ça marche</h2>
+        <ol className="fctchaine">
+          {p.etapes.map((e, k) => <li key={k}><span className="n">{k + 1}</span><span>{e}</span></li>)}
+        </ol>
+      </section>
+
+      <div className="fctdeux">
+        <section className="card">
+          <h2>Les éléments</h2>
+          <dl className="fctel">{p.elements.map(([n, t]) => <div key={n}><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
+        </section>
+        <section className="card">
+          <h2>Bien choisir</h2>
+          <ul className="fctliste">{p.choisir.map(c => <li key={c}>{c}</li>)}</ul>
+        </section>
+      </div>
+
+      <section className="card">
+        <h2>À vendre avec</h2>
+        <div className="tvchips">{p.avec.map(a => <a key={a} className="tvchip" href={lienTereva(a)} target="_blank" rel="noopener" title="Chercher sur Téréva">{a}<span aria-hidden="true"> ↗</span></a>)}</div>
+      </section>
+
+      <section className="card">
+        <h2>Pannes fréquentes</h2>
+        <div className="fcttab">
+          <table className="rtable"><thead><tr><th>Symptôme</th><th>Cause probable</th><th>Ce qu'on propose</th></tr></thead>
+            <tbody>{p.pannes.map(([s, c, r]) => <tr key={s}><td>{s}</td><td>{c}</td><td>{r}</td></tr>)}</tbody></table>
+        </div>
+      </section>
+
+      <div className="fctdeux">
+        <section className="card">
+          <h2>Questions à poser au client</h2>
+          <ul className="fctliste">{p.questions.map(c => <li key={c}>{c}</li>)}</ul>
+        </section>
+        <section className="card fctarg">
+          <h2>L'argument en une phrase</h2>
+          <p>« {p.argument} »</p>
+        </section>
+      </div>
+
+      <p className="qhint">Repères de comptoir : la notice du fabricant et les normes font foi.</p>
+      <div className="fctnav">
+        {prec ? <Link className="btn sec" to={`/fonctionnement/${prec.id}`}>← {prec.nom}</Link> : <span />}
+        {suiv && <Link className="btn sec" to={`/fonctionnement/${suiv.id}`}>{suiv.nom} →</Link>}
+      </div>
+    </div>
+  );
+}

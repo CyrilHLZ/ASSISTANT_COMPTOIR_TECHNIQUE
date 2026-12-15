@@ -46,6 +46,30 @@ body{margin:0}
 body.part .specstrip,body.part .famhero .badge{display:none!important}
 button:disabled{opacity:.5;cursor:not-allowed}
 
+/* Fonctionnement des produits */
+.fctfiltre{display:grid;gap:12px}.fctfiltre .chip{--c:var(--accent)}
+.fctfiltre input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:inherit;width:100%}
+.fctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}
+.fctcard{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;border-left:4px solid var(--c);padding:14px}
+.fctcard:hover{box-shadow:0 0 0 1px var(--c)}
+.fctcard b{display:block;margin-bottom:3px}.fctcard small{color:var(--muted);font-size:13px;line-height:1.35}
+.fctic{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.fct .cphead{align-items:flex-start;gap:12px}.fctdom{display:flex;align-items:center;gap:6px;margin:0 0 4px;color:var(--c);font-weight:600;font-size:13px}
+.fct .card{margin-top:12px}.fct h2{font-size:17px;margin:0 0 10px}
+.fctchaine{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:e}
+.fctchaine li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 25%,var(--line));position:relative}
+.fctchaine li+li::before{content:"↓";position:absolute;top:-15px;left:20px;font-size:12px;color:var(--c)}
+.fctchaine .n{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700}
+.fctdeux{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fctdeux .card{margin-top:12px}
+.fctel{margin:0;display:grid;gap:8px}.fctel div{display:grid;grid-template-columns:minmax(110px,35%) 1fr;gap:8px}.fctel dt{font-weight:600}.fctel dd{margin:0;color:var(--muted)}
+.fctliste{margin:0;padding-left:18px;display:grid;gap:5px}
+.tvchips{display:flex;flex-wrap:wrap;gap:6px}.tvchips .tvchip{background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:500;text-decoration:none}.tvchips .tvchip:hover{box-shadow:0 0 0 1px var(--ok)}
+.fcttab{overflow-x:auto}.fcttab td{vertical-align:top;font-size:14px}
+.fctarg p{margin:0;font-size:17px;font-weight:500;line-height:1.45;color:var(--c)}
+.fctnav{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+body.dark .fctdom,body.dark .fctarg p,body.dark .fctic{color:color-mix(in srgb,var(--c) 55%,#fff)}
+@media (max-width:700px){.fctdeux{grid-template-columns:1fr}.fctel div{grid-template-columns:1fr;gap:1px}}
+
 /* Téléphone : barre d'onglets en bas, cibles tactiles de 44 px */
 @media (max-width:700px){
   .rx-top{flex-wrap:wrap;padding:8px 10px;gap:8px}
@@ -53,8 +77,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .rx-search{order:3;flex:1 1 100%;max-width:none}
   .rx-act{margin-left:auto}
   /* barre du bas sur deux niveaux : 4 onglets par ligne, libellés lisibles */
-  .rx-nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 14px rgba(17,24,39,.08);overflow:visible}
-  .rx-navbtn{flex-direction:column;gap:2px;padding:4px 0;font-size:12px;min-height:46px;justify-content:center}
+  .rx-nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 14px rgba(17,24,39,.08);overflow:visible}
+  .rx-navbtn{flex-direction:column;gap:2px;padding:4px 0;font-size:11px;min-height:46px;justify-content:center;min-width:0;letter-spacing:-.1px}
+  .rx-navbtn span{max-width:100%;white-space:normal;text-align:center;line-height:1.1;hyphens:manual}
   .rx-navbtn svg{width:20px;height:20px}
   .rx-main{padding:12px 10px calc(118px + env(safe-area-inset-bottom))}
   .rx-prevnext{display:none}

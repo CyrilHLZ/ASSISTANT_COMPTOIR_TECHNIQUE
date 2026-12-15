@@ -13,6 +13,7 @@ import Outils from './pages/Outils.jsx';
 const Tableau = lazy(() => import('./pages/Tableau.jsx'));
 const Schema3D = lazy(() => import('./pages/Schema3D.jsx'));
 const Formations = lazy(() => import('./pages/Formations.jsx'));
+const Fonctionnement = lazy(() => import('./pages/Fonctionnement.jsx'));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -33,6 +34,8 @@ export default function App() {
           <Route path="/outils" element={<Outils />} />
           <Route path="/tableau" element={<Tableau />} />
           <Route path="/schema" element={<Schema3D />} />
+          <Route path="/fonctionnement" element={<Fonctionnement />} />
+          <Route path="/fonctionnement/:id" element={<Fonctionnement />} />
           <Route path="/formations" element={<Formations />} />
           <Route path="/formations/:id" element={<Formations />} />
           {/* anciennes adresses */}
