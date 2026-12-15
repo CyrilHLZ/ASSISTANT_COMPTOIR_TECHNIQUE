@@ -52,10 +52,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
   .rx-brand b{display:none}
   .rx-search{order:3;flex:1 1 100%;max-width:none}
   .rx-act{margin-left:auto}
-  .rx-nav{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;padding:3px 2px calc(3px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 14px rgba(17,24,39,.08);overflow:visible}
-  .rx-navbtn{flex:1 1 0;flex-direction:column;gap:1px;padding:5px 0;font-size:10.5px;min-height:48px;justify-content:center}
+  /* barre du bas sur deux niveaux : 4 onglets par ligne, libellés lisibles */
+  .rx-nav{position:fixed;top:auto;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -4px 14px rgba(17,24,39,.08);overflow:visible}
+  .rx-navbtn{flex-direction:column;gap:2px;padding:4px 0;font-size:12px;min-height:46px;justify-content:center}
   .rx-navbtn svg{width:20px;height:20px}
-  .rx-main{padding:12px 10px calc(80px + env(safe-area-inset-bottom))}
+  .rx-main{padding:12px 10px calc(118px + env(safe-area-inset-bottom))}
   .rx-prevnext{display:none}
   #q,input,select{font-size:16px}
   .chip,.seg button,.btn,.ghost.sm,.iconbtn,.qchip,.tag{min-height:44px}
