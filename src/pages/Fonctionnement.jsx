@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
 import { lienTereva } from '../moteur/index.js';
 import { DOMAINES, PRODUITS } from '../fonctionnement/produits.js';
+import Vue3D from '../fonctionnement/Vue3D.jsx';
+import Cablage from '../fonctionnement/Cablage.jsx';
 
 // « Fonctionnement » : comment marchent les produits, pour les expliquer au client et bien les vendre.
 const DOM = Object.fromEntries(DOMAINES.map(([id, nom, ic, c]) => [id, { id, nom, ic, c }]));
@@ -24,7 +26,7 @@ function Liste() {
   return (
     <>
       <div className="cphead"><div><h1>Fonctionnement</h1>
-        <p className="qhint" style={{ margin: 0 }}>Comment marchent les produits, pour les expliquer simplement : les étapes, les éléments, comment choisir, ce qu'on vend avec, les pannes et les questions à poser.</p></div></div>
+        <p className="qhint" style={{ margin: 0 }}>Comment marchent les produits, pour les expliquer simplement : les étapes, une vue 3D, le schéma de câblage ou de raccordement, comment choisir, ce qu'on vend avec, les pannes et les questions à poser.</p></div></div>
       <section className="card fctfiltre">
         <div className="chips" role="group" aria-label="Domaines">
           <button type="button" className="chip" aria-pressed={!dom} onClick={() => setDom('')}><Icone nom="list" />Tous ({PRODUITS.length})</button>
@@ -58,6 +60,10 @@ function Produit({ p }) {
   const aller = useNavigate();
   const memes = PRODUITS.filter(x => x.dom === p.dom), i = memes.indexOf(p);
   const prec = memes[i - 1], suiv = memes[i + 1];
+  // Schémas chargés à part : la liste reste légère
+  const [schemas, setSchemas] = useState(null);
+  useEffect(() => { import('../fonctionnement/schemas/index.js').then(m => setSchemas(m.default)); }, []);
+  const sc = schemas?.[p.id];
   return (
     <div className="fct" style={{ '--c': d.c }}>
       <div className="cphead">
@@ -71,6 +77,13 @@ function Produit({ p }) {
           {p.etapes.map((e, k) => <li key={k}><span className="n">{k + 1}</span><span>{e}</span></li>)}
         </ol>
       </section>
+
+      {sc && (
+        <div className="fctschemas">
+          {sc.v3d && <section className="card"><h2>Vue en 3D</h2><Vue3D key={p.id} scene={sc.v3d} titre={p.nom} /></section>}
+          {sc.cab && <section className="card"><h2>{sc.cab.titre || 'Schéma de raccordement'}</h2><Cablage key={p.id} schema={sc.cab} /></section>}
+        </div>
+      )}
 
       <div className="fctdeux">
         <section className="card">

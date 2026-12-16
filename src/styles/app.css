@@ -68,6 +68,31 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .fctarg p{margin:0;font-size:17px;font-weight:500;line-height:1.45;color:var(--c)}
 .fctnav{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
 body.dark .fctdom,body.dark .fctarg p,body.dark .fctic{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.fctschemas{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fctschemas .card{margin-top:12px;min-width:0}
+.fctonglets{display:flex;gap:6px;margin-bottom:8px}
+.v3d,.cab{margin:0}
+.v3d svg{display:block;width:100%;height:auto;border-radius:12px;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--c) 7%,var(--surface)),var(--bg));cursor:grab;touch-action:pan-y;user-select:none}
+.v3d svg:active{cursor:grabbing}.v3d svg:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.v3dsol{fill:#000;opacity:.06}
+.v3detq circle{fill:var(--ink)}.v3detq line{stroke:var(--ink);stroke-width:.8;opacity:.6}.v3detq text{font-size:14px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.v3dflux{stroke:#fff;stroke-opacity:.85;stroke-dasharray:3 11;stroke-linecap:round;animation:flux 0.9s linear infinite}
+.v3d figcaption,.cab figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.v3dbtn{display:flex;gap:4px;flex-wrap:wrap}
+.cabscroll{overflow-x:auto;border-radius:12px;padding:6px;--ink:#212529;--surface:#fff;--muted:#5c636a;--bg:#f8f9fa;background:#f8f9fa;border:1px solid var(--line)}
+.cabscroll svg{display:block;width:100%;height:auto;max-height:520px}
+.cabbox{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}
+.cabzone{fill:color-mix(in srgb,var(--c) 5%,transparent);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.cabzl{font-size:12px;font-weight:700;fill:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cabl{font-size:12.5px;font-weight:600;fill:var(--ink)}.cabm{font-size:15px;font-weight:700;fill:var(--ink)}
+.cabb{font-size:10.5px;font-weight:600;fill:var(--muted)}.cabfl{font-size:11px;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.cabborne{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+.cabsym line{stroke:var(--ink);stroke-width:1.6}.cabres{fill:none;stroke:var(--ink);stroke-width:1.4}
+.cabflux{fill:none;stroke:#fff;stroke-opacity:.9;stroke-dasharray:2 12;stroke-linecap:round;animation:flux 1.1s linear infinite}
+@keyframes flux{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.cabflux,.v3dflux{animation:none}}
+.cableg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}.cableg li{display:flex;align-items:center;gap:5px}.cableg i{display:inline-block;width:18px;height:5px;border-radius:3px}
+.cabnote{margin:8px 0 0}
+@media (max-width:1000px){.fctschemas{grid-template-columns:1fr}}
 @media (max-width:700px){.fctdeux{grid-template-columns:1fr}.fctel div{grid-template-columns:1fr;gap:1px}}
 
 /* Téléphone : barre d'onglets en bas, cibles tactiles de 44 px */

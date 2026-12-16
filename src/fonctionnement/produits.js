@@ -1,3 +1,4 @@
+import PLUS from './produits-plus.js';
 // « Fonctionnement » : comment marchent les produits du comptoir, pour les expliquer et bien les vendre.
 // Chaque produit : à quoi il sert, comment il marche (étapes), ses éléments, comment le choisir,
 // ce qu'on vend avec, les pannes fréquentes, les questions à poser au client et l'argument clé.
@@ -13,7 +14,7 @@ export const DOMAINES = [
   ['domo', 'Éclairage et domotique', 'bulb', '#e64980']
 ];
 
-export const PRODUITS = [
+const BASE = [
 /* ======================= ÉLECTRICITÉ ======================= */
 { id: 'disjoncteur', dom: 'elec', nom: 'Disjoncteur divisionnaire', resume: 'Protège un circuit (et donc son câble) contre les surcharges et les courts-circuits.',
   etapes: ['Le courant du circuit traverse le disjoncteur', 'Surcharge lente : un bilame chauffe, se courbe et déclenche (partie thermique)', 'Court-circuit : une bobine attire instantanément le mécanisme (partie magnétique)', 'Les contacts s\'ouvrent, l\'arc est soufflé dans la chambre de coupure', 'On réarme après avoir trouvé la cause'],
@@ -399,3 +400,7 @@ export const PRODUITS = [
   questions: ['Box ou appli existante ?', 'Neutre à l\'interrupteur ?', 'Quels usages en priorité ?'],
   argument: 'On rend la maison pilotable sans refaire l\'électricité.' }
 ];
+
+// Fiches de base et fiches ajoutées, rangées par domaine
+const ORDRE = DOMAINES.map(d => d[0]);
+export const PRODUITS = [...BASE, ...PLUS].sort((a, b) => ORDRE.indexOf(a.dom) - ORDRE.indexOf(b.dom));

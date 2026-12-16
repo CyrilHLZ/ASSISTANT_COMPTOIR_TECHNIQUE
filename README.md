@@ -117,10 +117,17 @@ puis `VITE_SERVEUR=http://localhost:8787 npm run dev`.
 
 ## Fonctionnement des produits
 
-Bouton **Fonctionnement** de la barre : 42 produits (électricité, chauffage et PAC, ventilation et clim, plomberie,
+Bouton **Fonctionnement** de la barre : 65 produits (électricité, chauffage et PAC, ventilation et clim, plomberie,
 photovoltaïque, sécurité / vidéo / portails, éclairage et domotique). Pour chacun : comment ça marche étape par étape,
-les éléments, comment choisir, ce qu'on vend avec (liens de recherche Téréva), les pannes fréquentes, les questions
-à poser au client et l'argument clé. Le contenu est dans `src/fonctionnement/produits.js` : ajouter un produit = ajouter un objet.
+une **vue 3D** qu'on fait tourner au doigt ou à la souris (flux animés), un **schéma de câblage ou de raccordement**
+(couleurs normalisées des fils et des tuyaux, légende, animation), les éléments, comment choisir, ce qu'on vend avec
+(liens de recherche Téréva), les pannes fréquentes, les questions à poser au client et l'argument clé.
+
+- Fiches : `src/fonctionnement/produits.js` et `produits-plus.js` (ajouter un produit = ajouter un objet).
+- Schémas : `src/fonctionnement/schemas/<domaine>.js`, une entrée par identifiant de produit :
+  - `v3d.pieces` : pavés `B`, cylindres `C`, tuyaux ou câbles `T` (avec `f: true` pour un flux animé), plaques de fond `P` ;
+  - `cab` : éléments `E` avec leurs bornes, fils `F` d'une borne à l'autre (types : `ph`, `n`, `pe`, `ec`, `ef`, `dep`, `ret`, `bus`… voir `Cablage.jsx`).
+- Les deux moteurs de dessin sont `Vue3D.jsx` et `Cablage.jsx` (SVG, sans bibliothèque).
 
 Formation ajoutée : **Sécurité, vidéo et portails** (vidéosurveillance, règles CNIL, PoE et stockage, alarme,
 contrôle d'accès, portails et garages).
