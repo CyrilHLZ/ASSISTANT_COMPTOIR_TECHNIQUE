@@ -13,7 +13,8 @@ const PAGES = [
   ['/outils', 'Outils', 'wrench'],
   ['/tableau', 'Tableau', 'shield'],
   ['/schema', 'Schéma', 'box'],
-  ['/formations', 'Former', 'cap']
+  ['/formations', 'Former', 'cap'],
+  ['/assistant', 'IA', 'chat']
 ];
 
 export default function Entete() {

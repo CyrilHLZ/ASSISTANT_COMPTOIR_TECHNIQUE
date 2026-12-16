@@ -133,5 +133,14 @@ Pour les fiches « notions », les intitulés s'adaptent (L'essentiel, Erreurs f
   - `cab` : éléments `E` avec leurs bornes, fils `F` d'une borne à l'autre (types : `ph`, `n`, `pe`, `ec`, `ef`, `dep`, `ret`, `bus`… voir `Cablage.jsx`).
 - Les deux moteurs de dessin sont `Vue3D.jsx` et `Cablage.jsx` (SVG, sans bibliothèque).
 
+## Assistant IA (local, gratuit)
+
+Bouton **IA** de la barre : discussion avec un modèle d'IA qui tourne sur le PC grâce à [Ollama](https://ollama.com)
+(aucun hébergeur, rien ne sort de la machine). La page (`src/pages/Assistant.jsx`) appelle directement
+`http://localhost:11434/api/chat` en JavaScript et joint à chaque question les 3 fiches Fonctionnement les plus proches.
+
+Mise en route : installer Ollama, `ollama pull mistral` (ou un autre modèle 7–8 B), puis autoriser le site :
+`setx OLLAMA_ORIGINS "https://cyrilhlz.github.io"` et relancer Ollama. Fonctionne uniquement sur le PC où Ollama tourne.
+
 Formation ajoutée : **Sécurité, vidéo et portails** (vidéosurveillance, règles CNIL, PoE et stockage, alarme,
 contrôle d'accès, portails et garages).

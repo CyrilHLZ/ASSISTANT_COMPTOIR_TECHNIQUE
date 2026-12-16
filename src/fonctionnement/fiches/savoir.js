@@ -72,7 +72,7 @@ n('nfc15100', 'NF C 15-100 : l\'essentiel du logement', 'La norme d\'installatio
 
 n('sections', 'Sections de câbles, calibres et chute de tension', 'Choisir la section selon le courant, la longueur et la protection, et vérifier que la tension ne chute pas trop au bout de la ligne.', {
   etapes: ['On calcule le courant : I = P ÷ U (mono 230 V)', 'On choisit le calibre de la protection supérieur au courant', 'La section doit supporter ce calibre', 'Pour les grandes longueurs, on vérifie la chute de tension et on augmente la section si besoin'],
-  modeles: [['1,5 mm²', '16 A (éclairage, prises limitées)'], ['2,5 mm²', '20 A'], ['4 mm²', '25 A'], ['6 mm²', '32 A'], ['10 mm²', '40 A (selon pose)'], ['16 mm² et plus', 'Liaisons, tableaux divisionnaires selon calcul']],
+  modeles: [['1,5 mm²', '16 A (éclairage, prises limitées)'], ['2,5 mm²', '20 A'], ['4 mm²', '25 A'], ['6 mm²', '32 A : plaque de cuisson en monophasé'], ['10 mm²', '40 A (selon pose)'], ['16 mm² et plus', 'Liaisons, tableaux divisionnaires selon calcul']],
   carac: [['Formule courant', 'I = P / U (mono) ; I = P / (U × √3) en tri, U = 400 V'], ['Chute de tension', '≤ 3 % éclairage, ≤ 5 % autres usages (repère courant)'], ['Facteurs', 'Longueur, mode de pose, température, cuivre ou alu']],
   elements: [['Section', 'mm² de cuivre'], ['Calibre', 'Ampères de la protection'], ['Chute de tension', 'Perte le long du câble']],
   choisir: ['Exemple : 3 500 W en 230 V ≈ 15 A → 2,5 mm² protégé 20 A', 'Ligne longue (borne, garage, abri) : calculer et augmenter la section', 'Utiliser un logiciel ou un abaque pour les liaisons importantes'],
