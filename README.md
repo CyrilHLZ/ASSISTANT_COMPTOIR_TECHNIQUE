@@ -117,14 +117,18 @@ puis `VITE_SERVEUR=http://localhost:8787 npm run dev`.
 
 ## Fonctionnement des produits
 
-Bouton **Fonctionnement** de la barre : 65 produits (électricité, chauffage et PAC, ventilation et clim, plomberie,
-photovoltaïque, sécurité / vidéo / portails, éclairage et domotique). Pour chacun : comment ça marche étape par étape,
-une **vue 3D** qu'on fait tourner au doigt ou à la souris (flux animés), un **schéma de câblage ou de raccordement**
-(couleurs normalisées des fils et des tuyaux, légende, animation), les éléments, comment choisir, ce qu'on vend avec
-(liens de recherche Téréva), les pannes fréquentes, les questions à poser au client et l'argument clé.
+Bouton **Fonctionnement** de la barre : 185 fiches en 9 domaines (électricité, chauffage et PAC, ventilation et clim,
+plomberie, photovoltaïque, sécurité / vidéo / portails, éclairage et domotique, outillage et consommables, notions /
+normes / calculs). Chaque fiche répond à trois questions (à quoi ça sert, comment le choisir, avec quoi c'est
+compatible) puis suit la même structure : fonctionnement étape par étape, différents modèles, caractéristiques
+techniques, installation, pannes fréquentes, questions au client, produits complémentaires (liens Téréva).
+77 fiches ont une **vue 3D** qu'on fait tourner et un **schéma de câblage ou de raccordement** (légende, animation).
+Pour les fiches « notions », les intitulés s'adaptent (L'essentiel, Erreurs fréquentes, Au comptoir…).
 
-- Fiches : `src/fonctionnement/produits.js` et `produits-plus.js` (ajouter un produit = ajouter un objet).
-- Schémas : `src/fonctionnement/schemas/<domaine>.js`, une entrée par identifiant de produit :
+- Fiches : `src/fonctionnement/produits.js`, `produits-plus.js` et `fiches/<domaine>.js` (ajouter un produit = ajouter
+  un objet). Champs : `id, dom, nom, resume, etapes, elements, choisir, avec, pannes, questions, argument`, et en
+  option `modeles, carac, installation, compatible`.
+- Schémas (facultatifs) : `src/fonctionnement/schemas/<domaine>.js` et `plus.js`, une entrée par identifiant de produit :
   - `v3d.pieces` : pavés `B`, cylindres `C`, tuyaux ou câbles `T` (avec `f: true` pour un flux animé), plaques de fond `P` ;
   - `cab` : éléments `E` avec leurs bornes, fils `F` d'une borne à l'autre (types : `ph`, `n`, `pe`, `ec`, `ef`, `dep`, `ret`, `bus`… voir `Cablage.jsx`).
 - Les deux moteurs de dessin sont `Vue3D.jsx` et `Cablage.jsx` (SVG, sans bibliothèque).

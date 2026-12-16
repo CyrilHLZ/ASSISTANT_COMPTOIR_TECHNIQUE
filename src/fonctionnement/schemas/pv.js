@@ -101,25 +101,5 @@ export default {
       F('PV._a', 'ON._a', 'dcp', { v: [[75, 120]] }), F('BA._a', 'ON._b', 'dcp', { h: true }),
       F('ON._c', 'TB._a', 'ph', { h: true }), F('ON._d', 'SE._a', 'ph', { l: 'secours' })
     ], note: 'Le mode secours alimente seulement les circuits branchés sur la sortie dédiée. Batterie dans un local tempéré et ventilé.' }
-  },
-
-  microond: {
-    v3d: { pieces: [
-      ...toit,
-      ...panneau(0, 5.5, { l: 'Panneau', la: [2.7, 4, 9] }), ...panneau(6, 5.5), ...panneau(12, 5.5),
-      ...[2.7, 8.7, 14.7].map((x, i) => B(x - 1, 3, 7.3, 2, 1.6, 0.6, K.noir, i ? {} : { l: 'Micro-onduleur', la: [x, 3.8, 6.9] })),
-      T([[1.7, 3.8, 7.2], [19, 3.8, 7.2]], K.ph, 3, { f: true, l: 'Câble AC 230 V', la: [17, 3.8, 7.2] }),
-      T([[19, 3.8, 7.2], [20, 3.8, 6], [20, -3, 1], [20, -3, -2]], K.ph, 3, { f: true, l: 'Vers le coffret AC', la: [20, -3, -1] })
-    ] },
-    cab: { titre: 'Micro-onduleurs en chaîne AC', el: [
-      ...[0, 1, 2].map(i => E('P' + i, 20 + i * 150, 20, 100, 40, 'Panneau ' + (i + 1), { _a: [50, 40] })),
-      ...[0, 1, 2].map(i => E('M' + i, 20 + i * 150, 100, 100, 40, 'Micro-\nonduleur', { _a: [50, 0], _b: [50, 40] })),
-      E('CA', 160, 220, 120, 50, 'Coffret AC', { _a: [60, 0], _b: [120, 25] }),
-      E('PA', 360, 220, 120, 50, 'Passerelle', { _a: [0, 25] })
-    ], f: [
-      ...[0, 1, 2].map(i => F('P' + i + '._a', 'M' + i + '._a', 'dcp')),
-      ...[0, 1, 2].map(i => F('M' + i + '._b', 'CA._a', 'ph', { m: 180 })),
-      F('CA._b', 'PA._a', 'bus', 'suivi')
-    ], note: 'Chaque panneau a son micro-onduleur : seul du 230 V circule sur le toit. Respecter le nombre maximum de micro-onduleurs par ligne.' }
   }
 };

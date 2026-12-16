@@ -68,6 +68,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .fctarg p{margin:0;font-size:17px;font-weight:500;line-height:1.45;color:var(--c)}
 .fctnav{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
 body.dark .fctdom,body.dark .fctarg p,body.dark .fctic{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.fctbref3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fctbref3>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 25%,var(--line))}.fctbref3 b{display:block;color:var(--c);font-size:13px;margin-bottom:4px}.fctbref3 p{margin:0;font-size:14px;line-height:1.4}
+body.dark .fctbref3 b{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.fcth3{font-size:14px;margin:14px 0 6px;color:var(--muted)}
+@media (max-width:700px){.fctbref3{grid-template-columns:1fr}}
 .fctschemas{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fctschemas .card{margin-top:12px;min-width:0}
 .fctonglets{display:flex;gap:6px;margin-bottom:8px}
 .v3d,.cab{margin:0}

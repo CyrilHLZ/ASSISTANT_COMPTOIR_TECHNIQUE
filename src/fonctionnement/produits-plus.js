@@ -56,15 +56,6 @@ export default [
   argument: 'Le câble RJ45 dans chaque pièce, c\'est un internet stable partout, là où le Wi-Fi s\'essouffle.' },
 
 /* ======================= CHAUFFAGE ======================= */
-{ id: 'filpilote', dom: 'chauffage', nom: 'Radiateur électrique et fil pilote', resume: 'Chauffe par une résistance ; le fil pilote lui envoie confort, éco ou hors-gel depuis un programmateur.',
-  etapes: ['La résistance chauffe un corps (fonte, céramique, fluide) ou l\'air', 'Le thermostat électronique coupe et relance pour tenir la consigne', 'Le fil pilote envoie un signal depuis le programmateur ou le gestionnaire', 'Selon le signal, le radiateur passe en confort, éco (−3,5 °C), hors-gel ou arrêt', 'Le corps de chauffe restitue la chaleur plus ou moins longtemps (inertie)'],
-  elements: [['Résistance', 'Produit la chaleur'], ['Corps de chauffe', 'Inertie sèche (fonte, céramique) ou fluide'], ['Thermostat électronique', 'Précision de 0,1 à 0,5 °C'], ['Fil pilote', 'Fil noir ou gris : ordres de 4 à 6 modes']],
-  choisir: ['Puissance : environ 100 W/m² en logement ancien, 60 à 80 W/m² en récent bien isolé', 'Inertie pour les pièces de vie, panneau rayonnant pour les pièces peu occupées', 'Détection de fenêtre ouverte et de présence', 'Fil pilote ou connecté pour programmer', 'Sèche-serviettes avec soufflerie en salle de bain'],
-  avec: ['Programmateur fil pilote', 'Délesteur', 'Gestionnaire d\'énergie', 'Boîte de sortie de câble'],
-  pannes: [['Le radiateur chauffe tout le temps', 'Fil pilote débranché ou mode confort forcé', 'Vérifier le programmateur et le fil pilote'], ['Ne chauffe pas', 'Mode hors-gel ou délestage', 'Vérifier le programmateur, le délesteur'], ['Chauffe mal', 'Puissance trop faible pour la pièce', 'Refaire le bilan de puissance']],
-  questions: ['Surface et isolation de la pièce ?', 'Pièce de vie ou chambre ?', 'Programmation existante (fil pilote) ?'],
-  argument: 'Un radiateur à inertie bien programmé chauffe juste quand il faut : c\'est le confort et la facture qui baisse.' },
-
 { id: 'poele', dom: 'chauffage', nom: 'Poêle à granulés', resume: 'Brûle des granulés de bois amenés automatiquement depuis un réservoir, avec une régulation comme un chauffage central.',
   etapes: ['Une vis sans fin amène les granulés du réservoir au creuset', 'Une résistance allume les granulés au démarrage', 'Un ventilateur aspire l\'air de combustion et pousse les fumées vers le conduit', 'Un second ventilateur souffle l\'air chaud dans la pièce (ou c\'est un poêle étanche à convection)', 'La carte électronique dose granulés et air selon la température voulue'],
   elements: [['Réservoir', '15 à 25 kg, 1 à 3 jours d\'autonomie'], ['Vis sans fin', 'Dosage des granulés'], ['Creuset', 'Lieu de la combustion'], ['Extracteur de fumées', 'Le poêle a besoin d\'électricité pour marcher']],
@@ -74,7 +65,7 @@ export default [
   questions: ['Surface et volume à chauffer ?', 'Conduit existant ou ventouse à créer ?', 'Maison très isolée ou ancienne ?'],
   argument: 'Le confort d\'un chauffage programmable avec le prix d\'un combustible bois : à condition de mettre de bons granulés.' },
 
-{ id: 'vasexp', dom: 'chauffage', nom: 'Vase d\'expansion', resume: 'Absorbe la dilatation de l\'eau du chauffage quand elle chauffe, pour garder une pression stable.',
+{ id: 'vasexp', dom: 'chauffage', nom: 'Vase d\'expansion chauffage', resume: 'Absorbe la dilatation de l\'eau du chauffage quand elle chauffe, pour garder une pression stable.',
   etapes: ['L\'eau du chauffage se dilate d\'environ 3 à 4 % en chauffant', 'Elle entre dans le vase et comprime le coussin d\'air (ou d\'azote) derrière la membrane', 'La pression reste dans la plage normale (1 à 2 bar)', 'Quand l\'eau refroidit, l\'air la repousse dans le circuit', 'Sans vase, la soupape de sécurité s\'ouvrirait à chaque chauffe'],
   elements: [['Membrane', 'Sépare l\'eau et l\'air'], ['Précharge', 'Pression de l\'air, souvent 1 bar à 1,5 bar'], ['Valve', 'Pour regonfler (comme un pneu)'], ['Soupape 3 bar', 'Sécurité à côté']],
   choisir: ['Volume : environ 10 % du volume d\'eau de l\'installation (calcul fabricant)', 'Précharge adaptée à la hauteur du bâtiment', 'Vase sanitaire (blanc, alimentaire) ≠ vase chauffage (rouge)', 'Purgeur et soupape vérifiés en même temps'],
@@ -167,15 +158,6 @@ export default [
   argument: 'Le filtre à l\'arrivée, c\'est le premier rempart qui protège tous les robinets et appareils de la maison.' },
 
 /* ======================= PHOTOVOLTAÏQUE ======================= */
-{ id: 'microond', dom: 'pv', nom: 'Micro-onduleur', resume: 'Petit onduleur placé derrière chaque panneau : il transforme le courant continu en alternatif panneau par panneau.',
-  etapes: ['Chaque panneau produit du courant continu', 'Le micro-onduleur placé derrière le convertit en 230 V alternatif', 'Les micro-onduleurs sont reliés en chaîne par un câble AC', 'Le câble AC rejoint le tableau photovoltaïque', 'Une passerelle de communication remonte la production de chaque panneau'],
-  elements: [['Micro-onduleur', 'Un par panneau ou pour deux panneaux'], ['Câble AC', 'Bus en chaîne'], ['Passerelle', 'Suivi de la production'], ['Coffret AC', 'Protection côté réseau']],
-  choisir: ['Puissance compatible avec le panneau', 'Nombre maximum de micro-onduleurs par branche', 'Idéal pour les toitures avec ombrage ou plusieurs orientations', 'Pas de câble continu haute tension en toiture', 'Garantie longue (souvent 20 à 25 ans)'],
-  avec: ['Câble AC et bouchons', 'Passerelle de suivi', 'Coffret AC', 'Parafoudre'],
-  pannes: [['Un panneau ne produit pas', 'Micro-onduleur HS ou connecteur', 'Repérer avec la passerelle, remplacer'], ['Pas de données', 'Passerelle hors réseau', 'Relancer la passerelle, Wi-Fi'], ['Coupures par la chaleur', 'Ventilation insuffisante', 'Respecter les distances de pose']],
-  questions: ['Ombrage sur une partie du toit ?', 'Une ou plusieurs orientations ?', 'Combien de panneaux ?'],
-  argument: 'Avec les micro-onduleurs, un panneau à l\'ombre ne pénalise plus les autres.' },
-
 /* ======================= SÉCURITÉ ======================= */
 { id: 'serrure', dom: 'secu', nom: 'Serrure connectée', resume: 'Ouvre la porte avec le téléphone, un code, une empreinte ou un badge, en plus de la clé.',
   etapes: ['Un moteur sur le cylindre ou dans la serrure tourne le pêne', 'L\'ordre vient du téléphone (Bluetooth, Wi-Fi via un pont), d\'un clavier ou d\'une empreinte', 'Elle se verrouille seule quand la porte se ferme (selon le réglage)', 'L\'historique des entrées est enregistré', 'La clé mécanique reste en secours'],
@@ -196,15 +178,6 @@ export default [
   argument: 'Le CO ne se voit pas et ne se sent pas : seul un détecteur peut prévenir.' },
 
 /* ======================= DOMOTIQUE ======================= */
-{ id: 'variateur', dom: 'domo', nom: 'Variateur de lumière', resume: 'Règle l\'intensité de l\'éclairage pour l\'ambiance et les économies.',
-  etapes: ['Le variateur se câble à la place de l\'interrupteur', 'Il coupe une partie de chaque alternance du courant (coupure de phase)', 'La lampe reçoit moins d\'énergie : elle éclaire moins', 'Les LED doivent être « dimmables »', 'Certains modèles mémorisent le dernier niveau'],
-  elements: [['Électronique', 'Coupure en début ou en fin de phase'], ['Bouton', 'Rotatif ou poussoir'], ['Puissance mini et maxi', 'À respecter, surtout avec les LED'], ['Réglage du niveau mini', 'Évite le scintillement']],
-  choisir: ['Compatible LED avec une puissance mini basse', 'Lampes notées « dimmable »', 'Avec ou sans neutre selon le câblage existant', 'Version connectée pour piloter à la voix'],
-  avec: ['Lampes LED dimmables', 'Plaque de finition', 'Boîte d\'encastrement profonde'],
-  pannes: [['Les LED scintillent', 'Lampes non dimmables ou mini non réglé', 'Lampes dimmables, régler le niveau mini'], ['Bourdonnement', 'Mode de coupure inadapté', 'Changer le mode (début ou fin de phase)'], ['Ne s\'éteint pas complètement', 'Variateur sans neutre avec trop peu de LED', 'Ajouter un compensateur']],
-  questions: ['Quelles lampes et combien ?', 'Un neutre dans la boîte ?', 'Une ou plusieurs commandes ?'],
-  argument: 'La bonne ambiance d\'un geste : et avec des LED dimmables, ça ne scintille pas.' },
-
 { id: 'voletroulant', dom: 'domo', nom: 'Volet roulant motorisé', resume: 'Un moteur tubulaire caché dans l\'axe enroule et déroule le tablier du volet.',
   etapes: ['Le moteur tubulaire est glissé dans l\'axe d\'enroulement', 'L\'inverseur ou la télécommande commande la montée ou la descente', 'Le moteur entraîne l\'axe qui enroule les lames', 'Les fins de course arrêtent le moteur en haut et en bas', 'La détection d\'obstacle protège le volet sur les modèles électroniques'],
   elements: [['Moteur tubulaire', 'Couple en Nm selon le poids du tablier'], ['Fins de course', 'Mécaniques ou électroniques'], ['Tablier', 'Lames PVC ou alu'], ['Commande', 'Inverseur filaire ou radio']],

@@ -1,0 +1,216 @@
+// Notions, normes et calculs : fiches transversales
+// Mêmes champs que les produits ; la page adapte les intitulés (dom 'savoir').
+// pannes = [erreur, conséquence, bonne pratique]
+// Produits liés (recherche Téréva)
+const LIES = {
+  ip: ['Appareillage étanche', 'Boîte de dérivation étanche', 'Presse-étoupe'],
+  classes: ['Transformateur de sécurité', 'Câble de terre', 'Spot TBTS'],
+  volumes: ['Spot encastré IP65', 'Prise rasoir', 'Liaison équipotentielle'],
+  nfc15100: ['Tableau électrique', 'Interrupteur différentiel', 'Disjoncteur divisionnaire', 'Gaine technique logement'],
+  sections: ['Câble R2V', 'Fil H07V-U', 'Disjoncteur'],
+  monotri: ['Disjoncteur tétrapolaire', 'Délesteur', 'Contacteur'],
+  dtu60: ['Réducteur de pression', 'Tube multicouche', 'Tube PVC'],
+  dtu6514: ['Collecteur plancher chauffant', 'Isolant plancher chauffant', 'Bande périphérique'],
+  fgaz: ['Liaisons frigorifiques', 'Détecteur de fuite'],
+  re2020: ['Pompe à chaleur', 'Chauffe-eau thermodynamique', 'VMC hygroréglable'],
+  garanties: ['Contrat d\'entretien'],
+  filetages: ['Mamelon laiton', 'Réduction laiton', 'Joint fibre', 'Ruban PTFE'],
+  unites: ['Manomètre', 'Compteur d\'énergie'],
+  dimchauffage: ['Radiateur', 'Thermostat d\'ambiance'],
+  debitpression: ['Manomètre', 'Réducteur de pression', 'Surpresseur'],
+  schemaselec: ['Contacteur', 'Relais', 'Télérupteur']
+};
+const n = (id, nom, resume, x) => ({ id, dom: 'savoir', avec: LIES[id] || [], ...x, nom, resume });
+export default [
+n('ip', 'Indice IP (protection contre l\'eau et la poussière)', 'Deux chiffres qui disent si un appareil résiste à la poussière et à l\'eau : indispensable pour choisir en salle de bain ou en extérieur.', {
+  etapes: ['Premier chiffre (0 à 6) : protection contre les corps solides et la poussière', 'Deuxième chiffre (0 à 8 ou 9K) : protection contre l\'eau', 'Un X remplace un chiffre non testé (IPX4)', 'Plus le chiffre est élevé, meilleure est la protection'],
+  modeles: [['IP20', 'Intérieur sec'], ['IPX4 / IP44', 'Projections d\'eau : salle de bain volume 2, extérieur abrité'], ['IP55', 'Jets d\'eau : extérieur exposé'], ['IP65', 'Étanche à la poussière, jets d\'eau'], ['IP67 / IP68', 'Immersion temporaire / prolongée']],
+  carac: [['Chiffre 4 (eau)', 'Projections de toutes directions'], ['Chiffre 5 (eau)', 'Jets à la lance'], ['Chiffre 6 (poussière)', 'Totalement étanche'], ['Chiffre 7 (eau)', 'Immersion jusqu\'à 1 m']],
+  elements: [['IP', 'Ingress Protection'], ['IK (à ne pas confondre)', 'Résistance aux chocs, de IK00 à IK10']],
+  choisir: ['Salle de bain : IPX4 minimum en volume 2, IPX5 si jets', 'Extérieur exposé : IP55 à IP65', 'Enterré ou immergé : IP67 / IP68'],
+  compatible: ['Luminaires, prises, boîtes, appareillage, chauffage'],
+  installation: ['L\'IP n\'est garanti que si l\'appareil est bien monté (joints, presse-étoupes)'],
+  pannes: [['Prise IP20 sous un auvent', 'Humidité, court-circuit', 'Appareillage IP44 avec clapet'], ['Presse-étoupe non serré', 'Indice perdu', 'Serrer sur un câble du bon diamètre']],
+  questions: ['Intérieur ou extérieur ?', 'Exposé à la pluie ou aux jets ?'],
+  argument: 'Premier chiffre la poussière, deuxième l\'eau : plus c\'est haut, plus ça résiste.' }),
+
+n('classes', 'Classes électriques I, II, III', 'Comment un appareil protège contre les chocs électriques : par la terre (classe I), par une double isolation (II) ou par une très basse tension (III).', {
+  etapes: ['Classe I : masse métallique reliée à la terre, le différentiel coupe en cas de défaut', 'Classe II : double isolation, pas de terre (symbole double carré)', 'Classe III : alimenté en très basse tension de sécurité (≤ 50 V)', 'Le choix dépend aussi de l\'emplacement (salle de bain)'],
+  modeles: [['Classe I', 'Fil vert-jaune obligatoire'], ['Classe II', 'Symbole ▣, pas de terre'], ['Classe III', 'TBTS 12 V, transformateur de sécurité']],
+  carac: [['TBTS', 'Très basse tension de sécurité, ≤ 50 V alternatif'], ['Classe 0', 'Interdite en France']],
+  elements: [['Terre', 'Protège la classe I'], ['Double isolation', 'Protège la classe II'], ['Transformateur de sécurité', 'Classe III']],
+  choisir: ['Salle de bain volume 1 : appareils classe III (TBTS 12 V) le plus souvent', 'Volume 2 : classe II ou classe I selon l\'appareil et la norme', 'Raccorder la terre même si l\'appareil est classe II sur une boîte qui la prévoit (ne pas la couper)'],
+  compatible: ['Luminaires, radiateurs, appareils ménagers'],
+  installation: ['Classe I : toujours raccorder le vert-jaune', 'Classe II : ne pas raccorder la terre sur l\'appareil, isoler le fil'],
+  pannes: [['Appareil classe I sans terre', 'Risque d\'électrocution', 'Raccorder la terre'], ['Transformateur non sécurité en TBTS', 'Protection non garantie', 'Transformateur de sécurité']],
+  questions: ['Dans quelle pièce ?', 'Terre disponible ?'],
+  argument: 'Classe I = la terre, classe II = la double isolation, classe III = la très basse tension.' }),
+
+n('volumes', 'Volumes de la salle de bain', 'La NF C 15-100 découpe la salle de bain en volumes autour de la baignoire ou de la douche : chacun limite les appareils autorisés.', {
+  etapes: ['Volume 0 : l\'intérieur de la baignoire ou du receveur', 'Volume 1 : au-dessus, jusqu\'à 2,25 m de haut', 'Volume 2 : 60 cm autour du volume 1', 'Hors volume : le reste de la pièce', 'La liaison équipotentielle relie les masses métalliques'],
+  modeles: [['Volume 0', 'Appareils TBTS 12 V IPX7 uniquement'], ['Volume 1', 'TBTS 12 V, chauffe-eau horizontal si nécessaire, IPX4'], ['Volume 2', 'Luminaires et chauffage classe II, prise rasoir à transformateur, IPX4'], ['Hors volume', 'Prises et appareils normaux avec différentiel 30 mA']],
+  carac: [['Hauteur des volumes', '2,25 m au-dessus du fond'], ['Largeur volume 2', '0,60 m'], ['Différentiel', '30 mA pour tous les circuits de la pièce']],
+  elements: [['Liaison équipotentielle locale', 'Relie les canalisations et masses'], ['IP', 'IPX4 minimum en volumes 1 et 2']],
+  choisir: ['Vérifier le volume avant de choisir un luminaire ou une prise', 'Douche à l\'italienne : les volumes se mesurent depuis le pommeau / la paroi', 'En cas de doute, la notice du produit indique le volume autorisé'],
+  compatible: ['Luminaires, sèche-serviettes, prises, extracteurs'],
+  installation: ['Prises hors volumes', 'Liaison équipotentielle', 'Interrupteurs hors volumes 1 et 2 (sauf TBTS)'],
+  pannes: [['Prise dans le volume 2', 'Non conforme, danger', 'Déplacer hors volume'], ['Spot 230 V au-dessus de la douche', 'Interdit en volume 1', 'Spot TBTS 12 V IPX4 ou plus']],
+  questions: ['Douche ou baignoire ?', 'Distance de l\'appareil au bord ?'],
+  argument: 'On regarde le volume avant de choisir l\'appareil : c\'est la sécurité dans la pièce la plus à risque.' }),
+
+n('nfc15100', 'NF C 15-100 : l\'essentiel du logement', 'La norme d\'installation électrique des logements : nombre de points par circuit, sections, protections, équipements minimum.', {
+  etapes: ['Chaque circuit a un nombre maximum de points', 'La section du câble fixe le calibre maximum du disjoncteur', 'Tous les circuits sont protégés par des différentiels 30 mA', 'Les circuits spécialisés alimentent les gros appareils', 'Le tableau garde une réserve d\'au moins 20 %'],
+  modeles: [['Éclairage', '1,5 mm², 16 A (10 A conseillé), 8 points max'], ['Prises 16 A', '1,5 mm² → 16 A, 8 prises max ; 2,5 mm² → 20 A, 12 prises max'], ['Circuits spécialisés', 'Lave-linge, lave-vaisselle, four : 2,5 mm² 20 A'], ['Plaque de cuisson', '6 mm² 32 A en mono'], ['Chauffe-eau', '2,5 mm² 20 A']],
+  carac: [['Différentiels', '30 mA, type A pour cuisson et lave-linge, nombre selon la surface'], ['Réserve', '20 % au tableau'], ['Hauteur des prises', 'Axe ≥ 5 cm du sol (≥ 12 cm pour les 32 A)'], ['Gaine technique (GTL)', 'Obligatoire en neuf']],
+  elements: [['Circuit', 'Ensemble protégé par un disjoncteur'], ['Point', 'Prise ou point d\'éclairage'], ['GTL', 'Gaine technique logement']],
+  choisir: ['Toujours associer section et calibre', 'Différentiel type A pour les circuits qui le demandent (cuisson, lave-linge, borne)', 'Vérifier la dernière version de la norme et ses amendements'],
+  compatible: ['Tableaux, disjoncteurs, différentiels, câbles'],
+  installation: ['Repérer les circuits', 'Respecter les nombres de points', 'Contrôler le serrage'],
+  pannes: [['Disjoncteur 20 A sur du 1,5 mm²', 'Câble qui chauffe, risque d\'incendie', '16 A maximum sur 1,5 mm²'], ['Tous les circuits sur un seul différentiel', 'Tout coupe au moindre défaut', 'Répartir sur plusieurs différentiels'], ['Pas de réserve au tableau', 'Impossible d\'ajouter un circuit', 'Prévoir 20 %']],
+  questions: ['Neuf ou rénovation ?', 'Surface du logement ?', 'Quels gros appareils ?'],
+  argument: 'Section, calibre, nombre de points : trois chiffres qui font une installation sûre.' }),
+
+n('sections', 'Sections de câbles, calibres et chute de tension', 'Choisir la section selon le courant, la longueur et la protection, et vérifier que la tension ne chute pas trop au bout de la ligne.', {
+  etapes: ['On calcule le courant : I = P ÷ U (mono 230 V)', 'On choisit le calibre de la protection supérieur au courant', 'La section doit supporter ce calibre', 'Pour les grandes longueurs, on vérifie la chute de tension et on augmente la section si besoin'],
+  modeles: [['1,5 mm²', '16 A (éclairage, prises limitées)'], ['2,5 mm²', '20 A'], ['4 mm²', '25 A'], ['6 mm²', '32 A'], ['10 mm²', '40 A (selon pose)'], ['16 mm² et plus', 'Liaisons, tableaux divisionnaires selon calcul']],
+  carac: [['Formule courant', 'I = P / U (mono) ; I = P / (U × √3) en tri, U = 400 V'], ['Chute de tension', '≤ 3 % éclairage, ≤ 5 % autres usages (repère courant)'], ['Facteurs', 'Longueur, mode de pose, température, cuivre ou alu']],
+  elements: [['Section', 'mm² de cuivre'], ['Calibre', 'Ampères de la protection'], ['Chute de tension', 'Perte le long du câble']],
+  choisir: ['Exemple : 3 500 W en 230 V ≈ 15 A → 2,5 mm² protégé 20 A', 'Ligne longue (borne, garage, abri) : calculer et augmenter la section', 'Utiliser un logiciel ou un abaque pour les liaisons importantes'],
+  compatible: ['Câbles, disjoncteurs, borniers'],
+  installation: ['Bornes adaptées à la section', 'Serrage au couple'],
+  pannes: [['Section trop faible sur une longue ligne', 'Chute de tension, appareil qui fonctionne mal', 'Augmenter la section'], ['Calibre supérieur à ce que supporte le câble', 'Échauffement', 'Adapter le calibre']],
+  questions: ['Puissance de l\'appareil ?', 'Longueur de la ligne ?', 'Mono ou tri ?'],
+  argument: 'Le disjoncteur protège le câble : la section dicte le calibre, jamais l\'inverse.' }),
+
+n('monotri', 'Monophasé, triphasé et puissance', 'Comprendre les deux types de raccordement et les formules de base : puissance, courant, abonnement.', {
+  etapes: ['Monophasé : une phase + un neutre, 230 V', 'Triphasé : trois phases + un neutre, 400 V entre phases', 'Le triphasé répartit la puissance sur trois phases', 'Les appareils triphasés (moteurs, grosses PAC) l\'exigent'],
+  modeles: [['Mono 230 V', 'Logement classique'], ['Tri 400 V', 'Gros moteurs, ateliers, grosses PAC'], ['Abonnement en kVA', '6, 9, 12… kVA']],
+  carac: [['P = U × I', 'En mono (× cos φ pour les moteurs)'], ['P = U × I × √3', 'En tri'], ['1 kVA en mono', '≈ 4,35 A'], ['kW / kWh', 'Puissance / énergie (puissance × temps)']],
+  elements: [['Phase', 'Conducteur sous tension'], ['Neutre', 'Retour'], ['Terre', 'Protection']],
+  choisir: ['Équilibrer les charges sur les trois phases en tri', 'Vérifier la puissance de l\'abonnement avant une PAC ou une borne', 'Délesteur pour éviter de monter l\'abonnement'],
+  compatible: ['Disjoncteurs tétrapolaires, contacteurs, PAC, bornes'],
+  installation: ['Repérage des phases', 'Équilibrage des circuits'],
+  pannes: [['Phases déséquilibrées', 'Le disjoncteur de branchement saute', 'Rééquilibrer'], ['Abonnement trop faible', 'Coupures', 'Délestage ou augmentation']],
+  questions: ['Mono ou tri ?', 'Puissance souscrite ?'],
+  argument: 'Watts = volts × ampères : la formule qui répond à la moitié des questions du comptoir.' }),
+
+n('dtu60', 'DTU 60.1 et 60.11 : plomberie sanitaire', 'Les règles de l\'art pour les réseaux d\'eau et d\'évacuation : matériaux, pose, diamètres et débits.', {
+  etapes: ['Le DTU 60.1 décrit l\'exécution des installations sanitaires', 'Le DTU 60.11 donne les règles de calcul des diamètres', 'Chaque appareil a un débit de base', 'Un coefficient de simultanéité évite de surdimensionner'],
+  modeles: [['Alimentation', 'Diamètres selon les débits'], ['Évacuation', 'Pentes et diamètres'], ['Ventilation', 'Ventilation primaire des chutes']],
+  carac: [['Pression de service', '≤ 3 bar conseillé au robinet (réducteur au-delà)'], ['Pente évacuation', '1 à 3 cm/m'], ['Repères de diamètres', 'WC 100 mm, douche 40 mm, lavabo 32 mm']],
+  elements: [['Débit de base', 'Par appareil'], ['Simultanéité', 'Tous les robinets ne coulent pas en même temps']],
+  choisir: ['Suivre la notice du fabricant de tubes et raccords', 'Réducteur de pression au-delà de 3 bar', 'Vérifier la version en vigueur des DTU'],
+  compatible: ['Tubes, raccords, appareils sanitaires'],
+  installation: ['Accessibilité des raccords mécaniques', 'Protection contre le gel', 'Dilatation'],
+  pannes: [['Diamètre trop petit', 'Débit faible au point le plus loin', 'Redimensionner'], ['Pente insuffisante', 'Engorgement', 'Reprendre la pente']],
+  questions: ['Combien d\'appareils ?', 'Pression du réseau ?'],
+  argument: 'Le DTU, c\'est ce que l\'assureur regardera en cas de sinistre.' }),
+
+n('dtu6514', 'DTU 65.14 : plancher chauffant hydraulique', 'Les règles de pose d\'un plancher chauffant à eau : isolant, tube, espacement, chape et mise en chauffe.', {
+  etapes: ['Isolant sous le plancher et bande périphérique', 'Tubes posés selon un pas régulier', 'Essai en pression avant de couler la chape', 'Chape coulée et séchée', 'Première mise en chauffe progressive'],
+  modeles: [['Plancher chauffant', 'Chauffage seul'], ['Plancher chauffant-rafraîchissant', 'Avec PAC réversible'], ['Plancher mince', 'Rénovation']],
+  carac: [['Température de surface', '≤ 28 °C environ dans les pièces de vie'], ['Longueur de boucle', '≈ 100 à 120 m maximum'], ['Pas de pose', '10 à 20 cm selon les besoins'], ['Sécurité', 'Aquastat ≈ 50 °C sur le départ (repère)']],
+  elements: [['Isolant', 'Limite les pertes vers le bas'], ['Bande périphérique', 'Dilatation de la chape'], ['Tubes', 'PER BAO ou multicouche'], ['Collecteur', 'Distribution']],
+  choisir: ['Étude thermique pour le pas et les boucles', 'Revêtement de sol compatible (résistance thermique)', 'Régulation adaptée'],
+  compatible: ['PAC, chaudière à condensation', 'Collecteurs, vannes mélangeuses'],
+  installation: ['Essai en pression', 'Mise en chauffe progressive', 'Pas de raccord dans la chape'],
+  pannes: [['Mise en chauffe trop rapide', 'Chape fissurée', 'Montée progressive'], ['Revêtement trop isolant', 'Pièce froide', 'Revêtement compatible']],
+  questions: ['Neuf ou rénovation ?', 'Revêtement prévu ?', 'Générateur ?'],
+  argument: 'Une chaleur douce et invisible, à condition de respecter les règles de pose.' }),
+
+n('fgaz', 'Réglementation F-Gaz et attestation de capacité', 'Encadre les fluides frigorigènes : seuls les professionnels certifiés peuvent les manipuler, et les gros équipements sont contrôlés.', {
+  etapes: ['Les fluides fluorés ont un fort impact sur le climat', 'Leur manipulation exige une attestation de capacité', 'Les équipements au-delà d\'une certaine charge sont contrôlés périodiquement', 'Les fluides les plus impactants sont progressivement interdits'],
+  modeles: [['Attestation de capacité', 'Pour l\'entreprise'], ['Certificat d\'aptitude', 'Pour le technicien'], ['Contrôle d\'étanchéité', 'Selon la charge en tonnes équivalent CO2']],
+  carac: [['Mesure', 'Tonnes équivalent CO2 = charge × PRG'], ['Évolution', 'Calendrier de réduction des fluides à fort PRG']],
+  elements: [['PRG', 'Potentiel de réchauffement global'], ['Fiche d\'intervention', 'Traçabilité']],
+  choisir: ['Vendre un appareil split : vérifier que le client a un installateur certifié', 'Préférer les fluides à faible PRG (R32, R290)'],
+  compatible: ['Clim, PAC, chauffe-eau thermodynamiques split'],
+  installation: ['Mise en service par un professionnel certifié'],
+  pannes: [['Pose par un non-certifié', 'Garantie perdue, illégal', 'Installateur certifié'], ['Pas de fiche d\'intervention', 'Pas de traçabilité', 'L\'exiger']],
+  questions: ['Le client a-t-il un installateur certifié ?'],
+  argument: 'Un split posé par un pro certifié, c\'est la garantie du fabricant conservée.' }),
+
+n('re2020', 'RE2020 et rénovation énergétique', 'La réglementation des bâtiments neufs : faibles besoins, peu de carbone, confort d\'été ; elle oriente vers les PAC et énergies renouvelables.', {
+  etapes: ['Elle limite les besoins de chauffage par la conception', 'Elle limite les émissions de carbone du chauffage', 'Elle tient compte du confort d\'été', 'En pratique, le gaz seul n\'est plus possible en maison neuve'],
+  modeles: [['Bbio', 'Besoin bioclimatique'], ['Cep', 'Consommation d\'énergie primaire'], ['Ic énergie', 'Carbone des consommations'], ['DH', 'Degrés-heures d\'inconfort l\'été']],
+  carac: [['Neuf', 'Maisons depuis 2022'], ['Rénovation', 'DPE, audit, aides selon les règles du moment']],
+  elements: [['Isolation', 'Premier levier'], ['Ventilation', 'Hygro B, double flux'], ['Générateur', 'PAC, bois, réseau de chaleur']],
+  choisir: ['Neuf : PAC, chauffe-eau thermodynamique, VMC performante', 'Rénovation : isoler avant de changer le générateur', 'Vérifier les aides en vigueur et l\'exigence RGE'],
+  compatible: ['PAC, CET, VMC hygro B ou double flux, poêles'],
+  installation: ['Étude thermique', 'Test d\'étanchéité à l\'air en neuf'],
+  pannes: [['Générateur avant isolation', 'Surdimensionnement', 'Isoler d\'abord'], ['Installateur non RGE', 'Pas d\'aides', 'Vérifier la qualification']],
+  questions: ['Neuf ou rénovation ?', 'Aides envisagées ?'],
+  argument: 'Isoler, ventiler, puis chauffer avec du renouvelable : dans cet ordre.' }),
+
+n('garanties', 'Garanties, SAV et retours', 'Les garanties légales et du fabricant, et ce qu\'il faut pour qu\'un SAV se passe bien.', {
+  etapes: ['La garantie légale de conformité couvre le produit vendu', 'Le fabricant ajoute sa garantie commerciale (pièces, main d\'œuvre)', 'Côté installateur : garantie de parfait achèvement, biennale, décennale', 'Le SAV demande la facture, la référence, le numéro de série et souvent l\'attestation de mise en service'],
+  modeles: [['Garantie de parfait achèvement', '1 an'], ['Biennale (bon fonctionnement)', '2 ans, équipements dissociables'], ['Décennale', '10 ans, solidité de l\'ouvrage'], ['Garantie fabricant', 'Variable, souvent conditionnée à la pose et à l\'entretien']],
+  carac: [['Pièces à fournir', 'Facture, n° de série, photos, description'], ['Conditions', 'Pose conforme, mise en service, entretien']],
+  elements: [['Facture', 'Preuve d\'achat'], ['N° de série', 'Identification'], ['Mise en service', 'Souvent obligatoire pour PAC et chaudières']],
+  choisir: ['Expliquer les conditions de garantie au moment de la vente', 'Rappeler l\'entretien obligatoire', 'Noter la référence exacte'],
+  compatible: ['Tous produits'],
+  installation: ['Conserver les notices et les attestations', 'Enregistrer le produit chez le fabricant si demandé'],
+  pannes: [['Pas de mise en service', 'Garantie refusée', 'Faire la mise en service'], ['Produit posé hors règles', 'Refus de prise en charge', 'Pose conforme à la notice']],
+  questions: ['Date d\'achat ?', 'Mise en service faite ?', 'Entretien à jour ?'],
+  argument: 'Un dossier SAV complet, c\'est un remplacement plus rapide.' }),
+
+n('filetages', 'Filetages et compatibilité des raccords', 'Pouces gaz, filetages G et R, mâle et femelle, joint plat ou conique : pour que deux pièces se raccordent vraiment.', {
+  etapes: ['La désignation en pouces (1/2", 3/4") ne correspond pas au diamètre réel mesuré', 'G = filetage cylindrique : l\'étanchéité se fait par un joint', 'R / Rp = filetage conique : l\'étanchéité se fait sur le filet (téflon, filasse)', 'Mâle = filet à l\'extérieur, femelle = filet à l\'intérieur'],
+  modeles: [['3/8" (12/17)', 'Ø extérieur mâle ≈ 17 mm'], ['1/2" (15/21)', 'Ø ≈ 21 mm'], ['3/4" (20/27)', 'Ø ≈ 26,5 mm'], ['1" (26/34)', 'Ø ≈ 33 mm'], ['Filetages métriques M', 'Flexibles de robinet M10, M12']],
+  carac: [['G', 'Cylindrique, joint plat ou torique'], ['R', 'Conique mâle'], ['Rp', 'Cylindrique femelle pour R'], ['Mesure', 'Mesurer le Ø extérieur du mâle']],
+  elements: [['Mâle', 'Filet extérieur'], ['Femelle', 'Filet intérieur'], ['Écrou libre', 'Raccord démontable']],
+  choisir: ['Mesurer le diamètre extérieur du filet mâle et comparer au tableau', 'Ne pas mélanger G et R sans raccord prévu', 'Réductions et mamelons pour adapter'],
+  compatible: ['Robinetterie, vannes, raccords laiton, flexibles'],
+  installation: ['Joint plat sur G', 'Téflon ou filasse sur R', 'Ne pas forcer'],
+  pannes: [['Confusion 15/21 = 15 mm', 'Mauvaise pièce', 'Mesurer le Ø extérieur (≈ 21 mm)'], ['Téflon sur un raccord à joint plat', 'Fuite', 'Juste le joint']],
+  questions: ['Mâle ou femelle ?', 'Diamètre mesuré ?', 'Joint plat ou conique ?'],
+  argument: 'Le 15/21, c\'est du 1/2" : on mesure toujours le diamètre extérieur.' }),
+
+n('unites', 'Unités et conversions utiles', 'Les unités du comptoir : puissance, énergie, pression, débit, dureté de l\'eau, températures.', {
+  etapes: ['kW = puissance, kWh = énergie (puissance × temps)', '1 bar ≈ 10 m de colonne d\'eau', 'Débit : 1 m³/h = 16,7 L/min', 'Dureté : 1 °f = 10 mg de calcaire par litre'],
+  modeles: [['Puissance', 'W, kW ; 1 ch ≈ 736 W'], ['Énergie', 'kWh ; 1 m³ de gaz ≈ 10 à 11 kWh ; 1 L de fioul ≈ 10 kWh'], ['Pression', 'bar, Pa ; 1 bar = 100 000 Pa'], ['Dureté', '°f : douce < 15, dure > 30']],
+  carac: [['Bois', '1 stère sec ≈ 1 500 à 2 000 kWh'], ['Granulés', '1 kg ≈ 4,8 kWh'], ['Eau', '1 L à chauffer de 1 °C = 1,16 Wh']],
+  elements: [['kVA', 'Puissance apparente (abonnement)'], ['m³/h', 'Débit d\'air ou d\'eau'], ['Pa', 'Pression de ventilation']],
+  choisir: ['Comparer les énergies en kWh', 'Calcul d\'eau chaude : volume × écart de température × 1,16'],
+  compatible: ['Toutes les familles de produits'],
+  installation: ['Exemple : 200 L de 15 à 60 °C ≈ 200 × 45 × 1,16 ≈ 10,4 kWh'],
+  pannes: [['Confondre kW et kWh', 'Mauvais conseil', 'Puissance ≠ énergie'], ['Oublier les pertes', 'Estimation trop optimiste', 'Prendre une marge']],
+  questions: ['Quelle énergie comparer ?'],
+  argument: 'Tout ramener en kWh, c\'est comparer toutes les énergies sur la même base.' }),
+
+n('dimchauffage', 'Dimensionner un chauffage', 'Estimer la puissance nécessaire d\'un émetteur ou d\'un générateur, sans remplacer une étude thermique.', {
+  etapes: ['On calcule le volume ou la surface de la pièce', 'On applique un coefficient selon l\'isolation', 'On tient compte de la région (température de base)', 'Pour une PAC ou une maison entière : bilan thermique'],
+  modeles: [['Maison très isolée (RT2012, RE2020)', '≈ 20 à 30 W/m³'], ['Isolation correcte', '≈ 35 à 45 W/m³'], ['Mal isolée', '≈ 50 à 70 W/m³'], ['Bilan thermique', 'Indispensable pour une PAC']],
+  carac: [['Méthode rapide', 'Volume × coefficient'], ['Température de base', 'De ≈ −2 °C à −15 °C selon la région'], ['Radiateur à eau', 'Puissance à recalculer selon la température d\'eau']],
+  elements: [['Déperditions', 'Murs, toit, fenêtres, ventilation'], ['Apports', 'Soleil, occupants']],
+  choisir: ['Méthode rapide pour un radiateur', 'Bilan thermique pour un générateur', 'Ne pas surdimensionner une PAC'],
+  compatible: ['Radiateurs, PAC, chaudières, poêles'],
+  installation: ['Exemple : 20 m² × 2,5 m = 50 m³ × 40 W ≈ 2 000 W'],
+  pannes: [['PAC surdimensionnée', 'Cycles courts, usure', 'Bilan thermique'], ['Radiateur sous-dimensionné en basse température', 'Pièce froide', 'Recalculer à la température d\'eau réelle']],
+  questions: ['Surface et hauteur ?', 'Isolation ?', 'Région ?'],
+  argument: 'Volume × coefficient pour un radiateur ; bilan thermique pour une PAC.' }),
+
+n('debitpression', 'Débit et pression d\'eau', 'La pression pousse l\'eau, le débit dit combien il en sort : deux notions à ne pas confondre.', {
+  etapes: ['La pression (en bar) se mesure au manomètre', 'Le débit (en L/min) se mesure avec un seau et un chrono', 'Un tube trop petit ou entartré réduit le débit', 'Au-delà de 3 bar, un réducteur protège l\'installation'],
+  modeles: [['Pression faible (< 1,5 bar)', 'Surpresseur'], ['Pression normale', '2 à 3 bar'], ['Pression forte (> 3 bar)', 'Réducteur de pression']],
+  carac: [['Débit lavabo', '≈ 6 à 8 L/min'], ['Débit douche', '≈ 9 à 12 L/min'], ['Mesure débit', 'Litres remplis en 10 s × 6']],
+  elements: [['Manomètre', 'Pression'], ['Seau gradué', 'Débit']],
+  choisir: ['Mesurer avant de vendre un surpresseur ou un mitigeur', 'Vérifier les mousseurs et filtres avant tout'],
+  compatible: ['Réducteur, surpresseur, mitigeurs, chauffe-eau'],
+  installation: ['Mesurer la pression robinets fermés (statique) et ouverts (dynamique)'],
+  pannes: [['Faible débit pris pour un manque de pression', 'Mauvais achat', 'Mesurer les deux'], ['Pression trop forte', 'Coups de bélier, groupe de sécurité qui coule', 'Réducteur']],
+  questions: ['Pression mesurée ?', 'Débit au robinet ?', 'Problème partout ou à un seul endroit ?'],
+  argument: 'Mesurer avant de vendre : un mousseur entartré ne se règle pas avec un surpresseur.' }),
+
+n('schemaselec', 'Lire un schéma électrique', 'Les symboles et conventions pour lire un schéma unifilaire, développé ou de câblage.', {
+  etapes: ['Le schéma unifilaire montre un circuit avec un seul trait', 'Le schéma développé sépare puissance et commande', 'Le schéma de câblage montre les bornes réelles', 'Les couleurs : bleu = neutre, vert-jaune = terre, autres = phase'],
+  modeles: [['Unifilaire', 'Vue d\'ensemble du tableau'], ['Développé', 'Commande de contacteurs, automatismes'], ['Câblage', 'Raccordement borne à borne']],
+  carac: [['Repères', 'L / N / PE, A1-A2 (bobines), 13-14 (contact NO), 21-22 (contact NF)'], ['Contacts', 'NO = normalement ouvert, NF = normalement fermé']],
+  elements: [['Bobine', 'Rectangle A1-A2'], ['Contact', 'Trait incliné'], ['Lampe', 'Cercle avec une croix'], ['Terre', 'Trois traits décroissants']],
+  choisir: ['Commencer par l\'alimentation', 'Suivre un circuit à la fois', 'Lire la commande puis la puissance'],
+  compatible: ['Contacteurs, relais, télérupteurs, automatismes'],
+  installation: ['Repérer les fils', 'Vérifier les bornes sur l\'appareil réel'],
+  pannes: [['Confondre NO et NF', 'Fonctionnement inversé', 'Vérifier les repères 13-14 / 21-22'], ['Neutre coupé au lieu de la phase', 'Danger', 'Toujours couper la phase']],
+  questions: ['Quel schéma a-t-il ?', 'Quels appareils ?'],
+  argument: 'Un schéma se lit comme un chemin : de l\'alimentation jusqu\'à l\'appareil.' })
+];

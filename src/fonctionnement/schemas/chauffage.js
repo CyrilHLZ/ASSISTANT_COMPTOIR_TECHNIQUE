@@ -90,7 +90,7 @@ export default {
     ], note: 'Le groupe de sécurité est obligatoire (soupape 7 bar). En gainé, l\'air peut être pris dehors et rejeté dehors pour ne pas refroidir le local.' }
   },
 
-  radiateur: {
+  radiateureau: {
     v3d: { pieces: [
       P([[-2, 2, -3], [14, 2, -3], [14, 2, 9], [-2, 2, 9]], K.mur),
       ...radiateur3d(0, 0.5, 0, 12, 6, 'Radiateur à eau'),
@@ -196,7 +196,7 @@ export default {
     ], note: 'La flèche sur le corps indique le sens de l\'eau. Axe du moteur toujours horizontal. Les vannes permettent de changer la pompe sans vidanger.' }
   },
 
-  filpilote: {
+  radiateur: {
     v3d: { pieces: [
       P([[-2, 2, -6], [16, 2, -6], [16, 2, 10], [-2, 2, 10]], K.mur),
       B(0, 0.3, 0, 12, 1.6, 6, K.blanc, 'Radiateur à inertie'),

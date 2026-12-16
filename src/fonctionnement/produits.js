@@ -1,4 +1,5 @@
 import PLUS from './produits-plus.js';
+import FICHES from './fiches/index.js';
 // « Fonctionnement » : comment marchent les produits du comptoir, pour les expliquer et bien les vendre.
 // Chaque produit : à quoi il sert, comment il marche (étapes), ses éléments, comment le choisir,
 // ce qu'on vend avec, les pannes fréquentes, les questions à poser au client et l'argument clé.
@@ -11,7 +12,9 @@ export const DOMAINES = [
   ['plomb', 'Plomberie et eau chaude', 'pipe', '#43a047'],
   ['pv', 'Photovoltaïque', 'sun', '#f57c00'],
   ['secu', 'Sécurité, vidéo, portails', 'camera', '#475569'],
-  ['domo', 'Éclairage et domotique', 'bulb', '#e64980']
+  ['domo', 'Éclairage et domotique', 'bulb', '#e64980'],
+  ['outil', 'Outillage et consommables', 'wrench', '#8d6e63'],
+  ['savoir', 'Notions, normes et calculs', 'cap', '#5f3dc4']
 ];
 
 const BASE = [
@@ -107,15 +110,18 @@ const BASE = [
   questions: ['Où sera-t-il installé, quel volume de local ?', 'Combien de personnes ?', 'Panneaux solaires ?'],
   argument: 'Même service que le cumulus, pour 2 à 3 fois moins d\'électricité.' },
 
-{ id: 'radiateur', dom: 'chauffage', nom: 'Radiateur électrique à inertie et fil pilote', resume: 'Chauffe par rayonnement et accumulation ; le fil pilote lui donne les ordres de programmation.',
-  etapes: ['La résistance chauffe un corps de chauffe (fonte, céramique, fluide)', 'Le corps accumule puis restitue une chaleur douce', 'Le thermostat électronique régule au dixième de degré', 'Le fil pilote reçoit les ordres Confort, Éco, Hors-gel, Arrêt de la programmation'],
-  elements: [['Corps de chauffe', 'Inertie sèche ou fluide'], ['Thermostat électronique', 'Précision de régulation'], ['Fil pilote', '6 ordres'], ['Détection', 'Fenêtre ouverte, présence selon modèle']],
-  choisir: ['Puissance par pièce : volume × 20 à 40 W/m³ selon isolation', 'Inertie pour pièces de vie, panneau rayonnant pour chambres', 'Sèche-serviettes classe II en salle de bain', 'Connecté ou programmable'],
-  avec: ['Boîtier de sortie de câble', 'Centrale de programmation ou module connecté', 'Disjoncteur adapté'],
-  pannes: [['Ignore la programmation', 'Fil pilote non raccordé ou programmateur HS', 'Contrôler le raccordement'], ['Ne chauffe plus', 'Thermostat ou résistance HS, délestage', 'Vérifier la tension et le délestage']],
-  questions: ['Surface et hauteur de la pièce ?', 'Isolation ?', 'Programmation existante ?'],
-  argument: 'Tous les radiateurs électriques ont 100 % de rendement : on paie le confort et la régulation, qui font la différence de consommation.' },
-
+{ id: 'radiateur', dom: 'chauffage', nom: 'Radiateur électrique à inertie et fil pilote', resume: 'Chauffe par une résistance qui accumule la chaleur dans un corps de chauffe ; le fil pilote lui envoie les ordres de programmation.',
+  etapes: ['La résistance chauffe un corps de chauffe (fonte, céramique, pierre ou fluide)', 'Le corps accumule la chaleur puis la restitue doucement par rayonnement et convection', 'Le thermostat électronique coupe et relance pour tenir la consigne au dixième de degré', 'Le fil pilote reçoit les ordres Confort, Éco (−3,5 °C), Hors-gel ou Arrêt', 'Le délesteur peut le couper un instant si l\'abonnement est dépassé'],
+  modeles: [['Convecteur', 'Chauffe l\'air, pas d\'inertie : premier prix, garages et pièces peu occupées'], ['Panneau rayonnant', 'Chaleur rayonnante plus confortable, faible inertie : chambres'], ['Inertie sèche', 'Fonte, céramique ou pierre : chaleur douce et durable, pièces de vie'], ['Inertie fluide', 'Bain d\'huile : montée en température plus rapide'], ['Sèche-serviettes', 'Classe II, avec ou sans soufflerie, salle de bain']],
+  carac: [['Puissance', '500 à 2 000 W ; environ 100 W/m² en ancien, 60 à 80 W/m² en récent'], ['Tension', '230 V monophasé'], ['Classe électrique', 'Classe II (pas de terre)'], ['Ordres fil pilote', '4 ou 6 ordres selon le programmateur'], ['Protection', 'IP24 minimum en salle de bain (volume 2)']],
+  elements: [['Résistance', 'Produit la chaleur'], ['Corps de chauffe', 'Stocke la chaleur'], ['Thermostat électronique', 'Précision de 0,1 à 0,5 °C'], ['Fil pilote', 'Fil noir ou gris : reçoit les ordres']],
+  choisir: ['Puissance selon la surface et l\'isolation de la pièce', 'Inertie pour les pièces de vie, rayonnant pour les chambres', 'Détection de fenêtre ouverte et de présence', 'Programmation : fil pilote, connecté ou intégrée', 'Sèche-serviettes avec soufflerie pour une montée rapide'],
+  compatible: ['Programmateur ou gestionnaire fil pilote', 'Délesteur', 'Box domotique (module fil pilote)', 'Boîte de sortie de câble (pas de prise)'],
+  installation: ['Raccordement sur boîte de sortie de câble, jamais sur une prise', 'Circuit dédié : 2,5 mm² sur 20 A, jusqu\'à 4 500 W', 'Respecter les distances au sol et aux meubles de la notice', 'Ne pas poser sous une prise de courant', 'Fil pilote raccordé au programmateur, jamais au neutre'],
+  avec: ['Programmateur fil pilote', 'Délesteur', 'Boîte de sortie de câble', 'Câble 3G2,5 + fil pilote', 'Gestionnaire d\'énergie'],
+  pannes: [['Chauffe tout le temps', 'Fil pilote débranché : le radiateur reste en confort', 'Vérifier le raccordement et le programmateur'], ['Ne chauffe plus', 'Mode hors-gel, délestage, thermostat ou résistance HS', 'Vérifier le programmateur, le délesteur, puis la tension'], ['Ignore la programmation', 'Fil pilote non raccordé ou programmateur HS', 'Mesurer le signal au fil pilote']],
+  questions: ['Surface, hauteur et isolation de la pièce ?', 'Pièce de vie ou chambre ?', 'Programmation existante (fil pilote) ?', 'Budget et usage (résidence principale ou secondaire) ?'],
+  argument: 'Tous les radiateurs électriques ont 100 % de rendement : on paie le confort et la régulation, qui font la différence sur la facture.' },
 { id: 'plancher', dom: 'chauffage', nom: 'Plancher chauffant hydraulique', resume: 'Des tubes dans la chape font circuler une eau tiède : chaleur douce et homogène.',
   etapes: ['La PAC ou la chaudière produit une eau à 30–35 °C', 'Le collecteur distribue l\'eau dans chaque boucle', 'L\'eau chauffe la chape qui rayonne vers la pièce', 'Les têtes motorisées ouvrent les boucles selon les thermostats'],
   elements: [['Tubes PER ou multicouche', 'En boucles sous la chape'], ['Collecteur', 'Avec débitmètres de réglage'], ['Isolant et bande périphérique', 'Sous la chape'], ['Têtes électrothermiques', 'Pilotage par pièce']],
@@ -143,15 +149,18 @@ const BASE = [
   questions: ['Marque du corps de robinet ?', 'Radiateur droit ou équerre ?'],
   argument: 'Chaque pièce à la bonne température, sans travaux.' },
 
-{ id: 'circulateur', dom: 'chauffage', nom: 'Circulateur et vase d\'expansion', resume: 'Le circulateur fait tourner l\'eau du chauffage ; le vase absorbe sa dilatation.',
-  etapes: ['Le circulateur crée une différence de pression qui fait circuler l\'eau', 'En chauffant, l\'eau se dilate', 'La membrane du vase s\'enfonce et absorbe ce volume', 'En refroidissant, le gaz du vase repousse l\'eau dans le circuit'],
-  elements: [['Circulateur électronique', 'Adapte sa vitesse (classe énergétique A)'], ['Vase d\'expansion', 'Membrane + coussin d\'azote'], ['Soupape 3 bar', 'Sécurité du circuit'], ['Manomètre', 'Pression 1 à 2 bar à froid en maison']],
-  choisir: ['Circulateur : entraxe (130 ou 180 mm) et filetage identiques', 'Vase : environ 8 à 10 % du volume d\'eau', 'Pression de gonflage du vase ≈ hauteur statique + 0,3 bar'],
-  avec: ['Joints neufs', 'Vannes d\'isolement', 'Filtre magnétique'],
-  pannes: [['Pression qui monte puis soupape qui crache', 'Vase dégonflé', 'Regonfler ou remplacer le vase'], ['Radiateurs froids, circulateur chaud', 'Circulateur bloqué', 'Débloquer ou remplacer']],
-  questions: ['Entraxe et marque du circulateur ?', 'Pression à froid et à chaud ?'],
-  argument: 'Un circulateur électronique consomme beaucoup moins qu\'un ancien à 3 vitesses.' },
-
+{ id: 'circulateur', dom: 'chauffage', nom: 'Circulateur de chauffage', resume: 'Petite pompe qui fait tourner l\'eau du chauffage entre le générateur et les émetteurs.',
+  etapes: ['Le moteur fait tourner une roue (rotor noyé dans l\'eau)', 'La roue pousse l\'eau : elle crée une différence de pression', 'L\'eau circule du générateur vers les radiateurs ou le plancher, puis revient', 'Un circulateur électronique adapte sa vitesse aux robinets qui se ferment', 'Il s\'arrête quand le chauffage ne demande plus rien'],
+  modeles: [['Circulateur 3 vitesses', 'Ancien modèle, vitesse fixe : interdit à la vente en neuf'], ['Circulateur électronique', 'Pression constante ou proportionnelle : classe énergétique A (EEI ≤ 0,23)'], ['Circulateur sanitaire', 'Corps bronze ou inox pour la boucle d\'eau chaude'], ['Circulateur double', 'Deux pompes en secours, en collectif']],
+  carac: [['Entraxe', '130 ou 180 mm'], ['Raccords', '1" (26/34) ou 1"1/2'], ['Hauteur manométrique', '4, 6 ou 8 m de colonne d\'eau'], ['Débit', 'En m³/h selon la puissance'], ['Puissance électrique', '3 à 45 W en électronique']],
+  elements: [['Moteur', 'Rotor noyé, axe horizontal'], ['Corps de pompe', 'Fonte (chauffage), bronze ou inox (sanitaire)'], ['Électronique', 'Réglage du mode et de la consigne'], ['Vis de purge', 'Sur les anciens modèles']],
+  choisir: ['Même entraxe et même filetage que l\'ancien', 'Hauteur manométrique selon l\'installation (6 m en maison)', 'Électronique classe A obligatoire', 'Corps bronze ou inox si eau sanitaire'],
+  compatible: ['Raccords union 1" ou 1"1/2', 'Commande par la chaudière ou un thermostat', 'Vannes d\'isolement'],
+  installation: ['Axe du moteur toujours horizontal', 'Flèche du corps dans le sens de l\'eau', 'Entre deux vannes d\'isolement', 'Joints neufs à chaque remplacement', 'Purger l\'installation après la pose'],
+  avec: ['Joints fibre', 'Vannes d\'isolement', 'Filtre magnétique', 'Câble d\'alimentation'],
+  pannes: [['Radiateurs froids, circulateur chaud', 'Circulateur bloqué (boues)', 'Débloquer ou remplacer, désembouer'], ['Bruit de cascade', 'Air dans le circuit', 'Purger'], ['Ne démarre pas', 'Pas d\'alimentation ou condensateur', 'Vérifier la commande puis remplacer']],
+  questions: ['Marque, entraxe et filetage de l\'ancien ?', 'Chauffage ou eau chaude sanitaire ?', 'Maison ou collectif, combien d\'émetteurs ?'],
+  argument: 'Un circulateur électronique consomme jusqu\'à 80 % de moins qu\'un ancien 3 vitesses.' },
 /* ======================= VENTILATION ET CLIM ======================= */
 { id: 'vmchygro', dom: 'ventil', nom: 'VMC simple flux hygroréglable', resume: 'Extrait l\'air humide des pièces d\'eau en adaptant le débit à l\'humidité.',
   etapes: ['L\'air neuf entre par les entrées d\'air des pièces sèches', 'Il passe sous les portes vers les pièces humides', 'Le caisson aspire l\'air par les bouches de cuisine, salle de bain, WC', 'Les bouches hygro s\'ouvrent plus quand l\'humidité monte', 'L\'air vicié est rejeté dehors'],
@@ -263,15 +272,18 @@ const BASE = [
   questions: ['Orientation et inclinaison du toit ?', 'Ombrages ?', 'Consommation en journée ?'],
   argument: 'Chaque kWh consommé sur place est un kWh qu\'on n\'achète plus.' },
 
-{ id: 'onduleur', dom: 'pv', nom: 'Onduleur et micro-onduleur', resume: 'Convertit le courant continu des panneaux en alternatif 230 V synchronisé sur le réseau.',
-  etapes: ['Le MPPT cherche en permanence le point de puissance maximale des panneaux', 'L\'électronique hache le courant continu', 'Elle reconstitue une sinusoïde 230 V calée sur le réseau', 'Elle se découple si le réseau disparaît (sécurité des agents)'],
-  elements: [['MPPT', 'Un par orientation'], ['Découplage', 'Coupure automatique sans réseau'], ['Supervision', 'Wi-Fi, Ethernet'], ['Micro-onduleur', 'Un par panneau ou deux']],
-  choisir: ['String : toit dégagé, prix', 'Micro-onduleurs : ombres, plusieurs pans, pas de haute tension DC', 'Hybride : batterie maintenant ou plus tard', 'Mono ou tri selon le compteur'],
-  avec: ['Coffret AC (disjoncteur, différentiel du type exigé, parafoudre)', 'Coffret DC pour un string', 'Passerelle de supervision'],
-  pannes: [['Coupures à midi', 'Tension réseau haute, câble AC trop fin', 'Section supérieure'], ['Plus de suivi', 'Box changée', 'Reconfigurer le Wi-Fi']],
-  questions: ['Ombrages, nombre de pans ?', 'Batterie envisagée ?', 'Mono ou triphasé ?'],
-  argument: 'Le bon onduleur, c\'est la production maximale et la sécurité.' },
-
+{ id: 'onduleur', dom: 'pv', nom: 'Onduleur central ou micro-onduleurs : comparatif', resume: 'Convertit le courant continu des panneaux en alternatif 230 V synchronisé sur le réseau ; un seul gros boîtier ou un petit par panneau.',
+  etapes: ['Le MPPT cherche en permanence le point de puissance maximale des panneaux', 'L\'électronique hache le courant continu', 'Elle reconstitue une sinusoïde 230 V calée sur le réseau', 'Elle se découple si le réseau disparaît (sécurité des agents)', 'La supervision remonte la production (globale ou panneau par panneau)'],
+  modeles: [['Onduleur central (string)', 'Un boîtier pour une chaîne de panneaux : moins cher, mais un panneau à l\'ombre freine toute la chaîne ; haute tension continue en toiture'], ['Micro-onduleurs', 'Un par panneau : pas de haute tension DC, suivi par panneau, idéal avec ombres ou plusieurs pans ; plus cher'], ['Optimiseurs + onduleur', 'Compromis : chaque panneau optimisé, un seul onduleur'], ['Onduleur hybride', 'Gère aussi une batterie, maintenant ou plus tard']],
+  carac: [['Puissance AC', '1,5 à 10 kW en maison'], ['Nombre de MPPT', 'Un par orientation de toit'], ['Plage de tension DC', 'À vérifier avec le nombre de panneaux en série'], ['Rendement', '96 à 98 %'], ['Réseau', 'Monophasé ou triphasé selon le compteur']],
+  elements: [['MPPT', 'Suiveur du point de puissance maximale'], ['Découplage', 'Coupure automatique sans réseau'], ['Supervision', 'Wi-Fi, Ethernet, passerelle'], ['Ventilation', 'Ailettes ou ventilateur']],
+  choisir: ['Toit dégagé d\'une seule orientation : onduleur central, le moins cher', 'Ombres, plusieurs pans, petite installation évolutive : micro-onduleurs', 'Batterie envisagée : onduleur hybride', 'Même phase que le compteur (mono ou tri)'],
+  compatible: ['Panneaux dans la plage de tension et de courant de l\'onduleur', 'Connecteurs MC4 de même marque', 'Batterie de la liste du fabricant (hybride)', 'Routeur solaire et gestionnaire d\'énergie'],
+  installation: ['Onduleur central : local ventilé, à l\'abri du soleil, près du tableau', 'Micro-onduleurs : fixés sous chaque panneau, câble AC en chaîne', 'Coffret DC (central) et coffret AC dans tous les cas', 'Consuel puis raccordement au réseau'],
+  avec: ['Coffret AC (disjoncteur, différentiel, parafoudre)', 'Coffret DC pour un string', 'Passerelle de supervision', 'Câble solaire et connecteurs MC4'],
+  pannes: [['Coupures à midi', 'Tension réseau haute, câble AC trop fin', 'Section supérieure, signaler au gestionnaire du réseau'], ['Plus de suivi', 'Box changée', 'Reconfigurer le Wi-Fi'], ['Un panneau ne produit pas (micro)', 'Micro-onduleur ou connecteur HS', 'Repérer avec la passerelle, remplacer']],
+  questions: ['Ombrages, nombre de pans et orientations ?', 'Batterie envisagée ?', 'Mono ou triphasé ?', 'Budget et évolution prévue ?'],
+  argument: 'Toit simple : l\'onduleur central ; toit compliqué : les micro-onduleurs, pour qu\'une ombre ne pénalise pas tout.' },
 { id: 'routeur', dom: 'pv', nom: 'Routeur solaire', resume: 'Envoie le surplus de production dans la résistance du chauffe-eau au lieu de le revendre presque gratuitement.',
   etapes: ['La pince mesure le courant à l\'arrivée du logement', 'S\'il part vers le réseau, il y a du surplus', 'Le routeur alimente progressivement la résistance du chauffe-eau avec ce surplus', 'Le chauffe-eau stocke l\'énergie sous forme d\'eau chaude'],
   elements: [['Pince de mesure', 'Sur la phase générale, flèche vers le réseau'], ['Gradateur', 'Dose la puissance envoyée'], ['Marche forcée', 'Si pas assez de soleil']],
@@ -373,15 +385,18 @@ const BASE = [
   argument: 'Obligatoire, pas cher, et il sauve des vies la nuit.' },
 
 /* ======================= ÉCLAIRAGE ET DOMOTIQUE ======================= */
-{ id: 'led', dom: 'domo', nom: 'Éclairage LED et variateur', resume: 'Des diodes qui produisent beaucoup de lumière pour peu d\'énergie, pilotées par un driver.',
-  etapes: ['Le driver transforme le 230 V en courant continu adapté aux LED', 'Les LED émettent de la lumière quand le courant les traverse', 'Le variateur réduit la puissance en coupant une partie de l\'onde', 'Le driver doit être compatible avec ce type de variation'],
-  elements: [['LED', '≈ 100 lm/W'], ['Driver', 'Alimentation intégrée ou séparée'], ['Température de couleur', '2 700 K chaud, 4 000 K neutre'], ['IRC', 'Rendu des couleurs, 80 minimum']],
-  choisir: ['Lumens selon la pièce', 'Dimmable si variateur', 'Variateur compatible LED (coupure en fin de phase), puissance minimale', 'IP selon l\'emplacement'],
-  avec: ['Variateur compatible', 'Compensateur si commande sans neutre', 'Boîtes d\'encastrement adaptées'],
-  pannes: [['Scintille', 'Variateur incompatible ou sans neutre', 'Variateur LED, compensateur'], ['Luit éteinte', 'Courant de fuite d\'un interrupteur sans neutre', 'Compensateur']],
-  questions: ['Variation voulue ?', 'Neutre à l\'interrupteur ?', 'Ambiance chaude ou neutre ?'],
-  argument: 'Jusqu\'à 80 % d\'économie et 25 000 heures de durée de vie.' },
-
+{ id: 'led', dom: 'domo', nom: 'Éclairage LED et variateur', resume: 'Des diodes qui éclairent beaucoup pour peu d\'énergie, pilotées par un driver ; le variateur règle leur intensité.',
+  etapes: ['Le driver transforme le 230 V en courant continu adapté aux LED', 'Les LED émettent de la lumière quand le courant les traverse', 'Le variateur coupe une partie de chaque alternance (début ou fin de phase)', 'Le driver doit accepter ce type de variation : LED « dimmable »', 'Moins d\'énergie reçue : moins de lumière'],
+  modeles: [['Ampoule LED', 'Culot E27, E14, GU10 : remplace l\'ancienne ampoule'], ['Spot encastré', 'Avec ou sans driver séparé, orientable ou fixe'], ['Ruban LED', '12 ou 24 V continu avec alimentation'], ['Variateur rotatif ou poussoir', 'Coupure en début de phase (charges inductives) ou en fin de phase (LED)'], ['Variateur connecté', 'Pilotage par appli ou à la voix']],
+  carac: [['Flux lumineux', 'En lumens : ≈ 100 lm/W'], ['Température de couleur', '2 700 K chaud, 3 000 K, 4 000 K neutre'], ['IRC', 'Rendu des couleurs, 80 minimum, 90 pour une cuisine ou un magasin'], ['Variateur', 'Puissance minimale et maximale LED'], ['IP', 'IP44 en salle de bain, IP65 en extérieur']],
+  elements: [['LED', 'Puces sur un dissipateur'], ['Driver', 'Alimentation intégrée ou séparée'], ['Variateur', 'Électronique de coupure de phase'], ['Compensateur', 'Évite que les LED luisent éteintes sans neutre']],
+  choisir: ['Lumens selon la pièce (≈ 300 lm/m² en cuisine, 150 lm/m² en séjour)', 'LED « dimmable » si variateur', 'Variateur compatible LED avec une puissance minimale basse', 'Variateur avec neutre si possible', 'IP selon l\'emplacement'],
+  compatible: ['Variateur et LED de la liste de compatibilité du fabricant', 'Driver adapté au variateur', 'Box domotique (variateur connecté)', 'Détecteur de présence'],
+  installation: ['Variateur à la place de l\'interrupteur, dans une boîte profonde', 'Respecter la puissance minimale (sinon scintillement)', 'Spots : distance aux isolants ou capot de protection', 'Régler le niveau minimum du variateur'],
+  avec: ['Variateur compatible LED', 'Compensateur', 'Boîtes d\'encastrement profondes', 'Capots de protection pour spots'],
+  pannes: [['Scintille', 'LED non dimmable ou puissance mini non atteinte', 'LED dimmable, régler le minimum, compensateur'], ['Luit éteinte', 'Courant de fuite d\'un variateur sans neutre', 'Compensateur ou variateur avec neutre'], ['Bourdonnement', 'Mauvais mode de coupure', 'Passer en fin de phase']],
+  questions: ['Variation voulue ?', 'Neutre à l\'interrupteur ?', 'Ambiance chaude ou neutre ?', 'Combien de points lumineux ?'],
+  argument: 'Jusqu\'à 80 % d\'économie et 25 000 heures de durée de vie ; avec un variateur compatible, aucun scintillement.' },
 { id: 'detecteur', dom: 'domo', nom: 'Détecteur de présence et de mouvement', resume: 'Allume l\'éclairage quand quelqu\'un passe, et l\'éteint quand il n\'y a plus personne.',
   etapes: ['Le capteur infrarouge passif repère les variations de chaleur d\'un corps en mouvement', 'La cellule mesure la lumière ambiante', 'S\'il fait sombre et qu\'il y a du mouvement, le relais allume', 'La temporisation éteint après le dernier mouvement'],
   elements: [['Capteur IR', 'Champ de détection en degrés'], ['Cellule crépusculaire', 'Seuil en lux'], ['Temporisation', 'Réglable']],
@@ -403,4 +418,4 @@ const BASE = [
 
 // Fiches de base et fiches ajoutées, rangées par domaine
 const ORDRE = DOMAINES.map(d => d[0]);
-export const PRODUITS = [...BASE, ...PLUS].sort((a, b) => ORDRE.indexOf(a.dom) - ORDRE.indexOf(b.dom));
+export const PRODUITS = [...BASE, ...PLUS, ...FICHES].sort((a, b) => ORDRE.indexOf(a.dom) - ORDRE.indexOf(b.dom));

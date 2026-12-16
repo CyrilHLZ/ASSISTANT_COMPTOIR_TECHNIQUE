@@ -72,26 +72,6 @@ export default {
     ], note: 'Un seul protocole pour tout, si possible (ou une box multi-protocole). Le micromodule se loge derrière l\'interrupteur existant : on garde l\'appareillage du client.' }
   },
 
-  variateur: {
-    v3d: { pieces: [
-      P([[-2, 3, -3], [12, 3, -3], [12, 3, 10], [-2, 3, 10]], K.mur),
-      B(0, 1.6, 2, 5, 1.4, 5, K.blanc, 'Variateur'),
-      C(2.5, 1.5, 4.5, 1.2, 0.6, K.alu, { ax: 'y', l: 'Bouton rotatif', la: [2.5, 0.9, 5.8] }),
-      T([[1, 2.4, 2], [1, 2.4, -2]], K.ph, 2.5, { f: true, l: 'Phase', la: [1, 2.4, -2] }),
-      T([[4, 2.4, 7], [4, 2.4, 9], [9, 2.4, 9]], '#9c36b5', 2.5, { f: true, l: 'Vers les lampes', la: [7, 2.4, 9] }),
-      C(10, 1, 8.4, 1.4, 1, '#ffe066', { o: 0.75, l: 'LED dimmable', la: [10, 1, 9.6] })
-    ] },
-    cab: { titre: 'Variateur en remplacement d\'un interrupteur', el: [
-      E('DJ', 20, 20, 80, 60, 'Disjoncteur\n10 A', din()),
-      E('VA', 150, 120, 120, 60, 'Variateur', { L: [30, 0], N: [70, 0], S: [100, 60] }),
-      E('LA', 230, 230, 50, 50, 'LED', { _l: [25, 0], _n: [0, 25] }, 'lampe')
-    ], f: [
-      F([40, 0], 'DJ.N', 'n'), F([70, 0], 'DJ.L', 'ph'),
-      F('DJ.L~', 'VA.L', 'ph', { m: 100 }), F('DJ.N~', 'VA.N', 'n', { m: 108, l: 'si modèle avec neutre' }),
-      F('VA.S', 'LA._l', 'rl'), F('DJ.N~', 'LA._n', 'n', { v: [[40, 255]] })
-    ], note: 'Sans neutre, le variateur passe un petit courant à travers les lampes : avec peu de LED, elles peuvent luire éteintes. Solution : modèle avec neutre ou compensateur.' }
-  },
-
   voletroulant: {
     v3d: { pieces: [
       P([[-2, 2, -1], [16, 2, -1], [16, 2, 14], [-2, 2, 14]], K.mur),
