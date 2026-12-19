@@ -323,6 +323,9 @@ export default function Formations() {
         <Link to="/formations/equipe" className={'fmcard' + (suivi ? ' on' : '')} aria-current={suivi ? 'page' : undefined} style={{ '--c': '#4f46e5' }}>
           <span className="fmic"><Icone nom="list" /></span><span><b>Suivi de l'équipe</b><small>Qui a suivi quoi, scores et badges</small></span>
         </Link>
+        <Link to="/quiz" className="fmcard" style={{ '--c': '#0d9488' }}>
+          <span className="fmic"><Icone nom="quiz" /></span><span><b>Quiz produits</b><small>QCM et assemblages sur toutes les fiches Fonctionnement</small></span>
+        </Link>
         <a className="fmcard fmdoc" href="https://claude.ai/artifact/VCzm9AFeGzPYhvcH7qBxPN" target="_blank" rel="noopener" style={{ '--c': '#e6a800' }}>
           <span className="fmic"><Icone nom="zap" /></span><span><b>Électricité : fiche de révision ↗</b><small>Résumé à part, en complément de la formation</small></span>
         </a>

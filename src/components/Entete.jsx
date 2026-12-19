@@ -6,14 +6,15 @@ import { useStore } from '../store.jsx';
 // Pages de la barre de navigation (en haut sur PC, en bas sur téléphone)
 const PAGES = [
   ['/', 'Catalogue', 'grid'],
+  ['/fonctionnement', 'Fonction\u00ADnement', 'gear'], // coupure possible sur téléphone : « Fonction-nement »
+  ['/lexique', 'Lexique', 'book'],
+  ['/outils', 'Outils', 'wrench'],
   ['/pannes', 'Pannes', 'meter'],
   ['/substitutions', 'Ruptures', 'move'],
-  ['/lexique', 'Lexique', 'book'],
-  ['/fonctionnement', 'Fonction\u00ADnement', 'gear'], // coupure possible sur téléphone : « Fonction-nement »
-  ['/outils', 'Outils', 'wrench'],
   ['/tableau', 'Tableau', 'shield'],
   ['/schema', 'Schéma', 'box'],
   ['/formations', 'Former', 'cap'],
+  ['/quiz', 'Quiz', 'quiz'],
   ['/assistant', 'IA', 'chat']
 ];
 

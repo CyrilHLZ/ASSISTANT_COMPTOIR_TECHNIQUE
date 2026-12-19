@@ -151,7 +151,8 @@ function Produit({ p }) {
       <p className="qhint">Repères de comptoir : la notice du fabricant et les normes font foi.</p>
       <div className="fctnav">
         {prec ? <Link className="btn sec" to={`/fonctionnement/${prec.id}`}>← {prec.nom}</Link> : <span />}
-        {suiv && <Link className="btn sec" to={`/fonctionnement/${suiv.id}`}>{suiv.nom} →</Link>}
+        <Link className="btn" to={`/quiz/${p.id}`}><Icone nom="quiz" />Quiz sur cette fiche</Link>
+        {suiv ? <Link className="btn sec" to={`/fonctionnement/${suiv.id}`}>{suiv.nom} →</Link> : <span />}
       </div>
     </div>
   );

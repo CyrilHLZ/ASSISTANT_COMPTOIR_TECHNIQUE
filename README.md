@@ -20,6 +20,7 @@ Autres commandes :
 | `npm run build` | Fabrique la version à mettre en ligne dans `dist/` |
 | `npm run preview` | Teste la version `dist/` en local |
 | `npm run test:moteur` | Vérifie que les 67 fiches calculent sans erreur |
+| `npm run test:quiz` | Vérifie la banque du quiz et fabrique toutes les questions |
 
 ## Comment c'est rangé
 
@@ -47,8 +48,12 @@ src/
     Tableau.jsx         créateur de tableau électrique (pièces, coffret, 3D, unifilaire, nomenclature)
     Schema3D.jsx        schéma 3D du logement (maquette, plan 2D, circuits, vidéo)
     Formations.jsx      les 6 formations (modules, quiz, calculateurs, examen, progression)
+    Quiz.jsx            quiz produits : QCM et assemblages, erreurs à revoir, records
   schema3d/scene.js     scène three.js du schéma 3D (maquette, plan, bulles, vidéo)
   formations/           contenu des formations (un fichier par formation)
+  quiz/
+    banque.js           questions écrites à la main (QCM) et assemblages (KITS)
+    generer.js          questions fabriquées à partir des fiches Fonctionnement, tirage au sort, correction
   styles/
     base.css            styles communs (cartes, puces, tableaux…)
     app.css             mise en page React, téléphone, impression
@@ -57,6 +62,7 @@ public/
   manifest.webmanifest  sw.js  icon-*.png   → appli installable et utilisable hors ligne
 tools/
   test-moteur.mjs       teste toutes les fiches
+  test-quiz.mjs         vérifie la banque du quiz
 ```
 
 ### Le principe
@@ -132,6 +138,37 @@ Pour les fiches « notions », les intitulés s'adaptent (L'essentiel, Erreurs f
   - `v3d.pieces` : pavés `B`, cylindres `C`, tuyaux ou câbles `T` (avec `f: true` pour un flux animé), plaques de fond `P` ;
   - `cab` : éléments `E` avec leurs bornes, fils `F` d'une borne à l'autre (types : `ph`, `n`, `pe`, `ec`, `ef`, `dep`, `ret`, `bus`… voir `Cablage.jsx`).
 - Les deux moteurs de dessin sont `Vue3D.jsx` et `Cablage.jsx` (SVG, sans bibliothèque).
+
+## Quiz produits
+
+Bouton **Quiz** de la barre (aussi dans **Former** et en bas de chaque fiche Fonctionnement : « Quiz sur cette fiche »).
+On choisit un domaine, un thème (fonctionnement, utilité, choix et repères, pannes, assemblages) et 10, 20 ou 30 questions.
+Correction immédiate avec l'explication et un lien vers la fiche. Les questions ratées vont dans **Mes erreurs à revoir**
+(une bonne réponse les en sort) ; les records et la série en cours sont gardés dans le navigateur.
+
+Deux sortes de questions :
+
+- **QCM à 4 choix** : écrits à la main dans `src/quiz/banque.js` (`QCM`), plus des questions fabriquées automatiquement
+  à partir des fiches (`src/quiz/generer.js` : à quoi ça sert, quel produit correspond à la description, rôle d'un élément,
+  que faire devant une panne). Les mauvaises réponses sont prises dans le même domaine, en écartant les produits trop proches.
+- **Assemblages** (`KITS` dans `banque.js`) : « Il faut quoi pour une installation complète ? », on coche tous les
+  éléments nécessaires parmi une liste qui contient des intrus.
+
+Ajouter une question :
+
+```js
+// QCM : [fiche, thème ('fonc' | 'util' | 'choix' | 'panne'), question, [bonne réponse, faux, faux, faux], explication]
+['pacae', 'fonc', 'Dans le circuit frigorifique, le rôle du détendeur est de...',
+  ['Faire chuter la pression et la température du fluide', 'Évacuer les condensats', 'Comprimer le gaz', 'Filtrer l\'air'],
+  'Après le détendeur, le fluide très froid peut capter la chaleur de l\'air, même à 0 °C.'],
+
+// Assemblage : bons éléments et intrus, chacun avec son explication
+{ fiche: 'clim', q: 'Clim mono-split : il faut quoi pour une installation complète ?',
+  bons: [['Groupe extérieur', 'pourquoi'], ...], intrus: [['Vase d\'expansion', 'pourquoi pas'], ...] },
+```
+
+La bonne réponse est toujours écrite en premier : les choix sont mélangés à l'affichage.
+`npm run test:quiz` vérifie toute la banque (fiche existante, 4 choix différents, explications) et fabrique chaque question.
 
 ## Assistant IA (local, gratuit)
 

@@ -15,6 +15,7 @@ const Schema3D = lazy(() => import('./pages/Schema3D.jsx'));
 const Formations = lazy(() => import('./pages/Formations.jsx'));
 const Fonctionnement = lazy(() => import('./pages/Fonctionnement.jsx'));
 const Assistant = lazy(() => import('./pages/Assistant.jsx'));
+const Quiz = lazy(() => import('./pages/Quiz.jsx'));
 
 export default function App() {
   const { pathname } = useLocation();
@@ -40,6 +41,8 @@ export default function App() {
           <Route path="/assistant" element={<Assistant />} />
           <Route path="/formations" element={<Formations />} />
           <Route path="/formations/:id" element={<Formations />} />
+          <Route path="/quiz" element={<Quiz />} />
+          <Route path="/quiz/:fiche" element={<Quiz />} />
           {/* anciennes adresses */}
           <Route path="/atelier/plan3d" element={<Navigate to="/schema" replace />} />
           <Route path="/atelier/:page" element={<AncienneAdresse />} />
