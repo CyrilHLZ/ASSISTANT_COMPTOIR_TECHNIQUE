@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import Entete from './components/Entete.jsx';
+import Secours from './components/Secours.jsx';
+import MiseAJour from './components/MiseAJour.jsx';
 import Catalogue from './pages/Catalogue.jsx';
 import Famille from './pages/Famille.jsx';
 import Fiche from './pages/Fiche.jsx';
@@ -21,9 +23,12 @@ export default function App() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]); // nouvelle page → en haut
   return (
-    <>
+    // Secours : si une page plante, message « Recharger » au lieu d'un écran blanc (l'en-tête reste utilisable)
+    <Secours plein cle={pathname}>
       <Entete />
+      <MiseAJour />
       <main className="rx-main main">
+        <Secours cle={pathname}>
         <Suspense fallback={<p className="qhint">Chargement…</p>}>
         <Routes>
           <Route path="/" element={<Catalogue />} />
@@ -49,8 +54,9 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>
+        </Secours>
       </main>
-    </>
+    </Secours>
   );
 }
 

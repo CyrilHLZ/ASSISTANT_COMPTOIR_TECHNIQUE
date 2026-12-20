@@ -1,22 +1,24 @@
-import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useStore } from '../store.jsx';
 import Icone from '../components/Icone.jsx';
 import Html from '../components/Html.jsx';
 import { CalculBase, CalculXK } from '../components/Calcul.jsx';
-import { M } from '../moteur/index.js';
+import { M, reperesOutils } from '../moteur/index.js';
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const CATEGORIES = [['tout', 'Toutes', 'list'], ...M.XK_CATS.map(c => [c[0], c[1], c[2]])];
 const visible = (id, f) => f === 'tout' || !M.OT_CAT[id] || M.OT_CAT[id].split(' ').includes(f);
 
 /* Tableaux de repères : cartes HTML du moteur, regroupées par métier */
-const GROUPES = (() => {
-  const bal = M.rpTable('rpbal', 'Chauffe-eau électrique : capacité', 'drop', ['Personnes', 'Capacité', 'Résistance (env.)'], M.RP_BAL,
-    'Repère d\'environ 50 L par personne, à ajuster selon les habitudes (bain, douches longues). Raccordement : 2,5 mm² / 20 A, contacteur heures creuses, groupe de sécurité 7 bar en 20/27.')
-    .replace(/<\/section>$/, () => M.OT_CE + '</section>');
-  return M.OT_GROUPS(bal);
-})();
+const GROUPES = reperesOutils();
+
+/** Lien depuis la recherche (?calc=pui ou ?rep=rpfil) : la catégorie qui montre ce calcul ou ce tableau */
+function categorieDe(calc, rep) {
+  if (calc) return (M.XK_CATS.find(c => c[3].includes(calc) || c[4].includes(calc)) || ['tout'])[0];
+  if (rep) return M.OT_CAT[rep] ? M.OT_CAT[rep].split(' ')[0] : 'tout';
+  return null;
+}
 
 /** Garde les lignes de tableau qui contiennent tous les mots ; null si la carte n'a plus aucune ligne */
 function filtrer(html, mots) {
@@ -40,7 +42,16 @@ function aller(id) {
 
 /** Outils et repères : calculs rapides par métier et tableaux de correspondances */
 export default function Outils() {
-  const [f, setF] = useState('elec');
+  const [params] = useSearchParams();
+  const [f, setF] = useState(() => categorieDe(params.get('calc'), params.get('rep')) || 'elec');
+  // arrivée depuis la recherche : bonne catégorie, puis on descend jusqu'au calcul ou au tableau
+  useEffect(() => {
+    const calc = params.get('calc'), rep = params.get('rep'), c = categorieDe(calc, rep);
+    if (!c) return undefined;
+    setF(c);
+    const t = setTimeout(() => aller(calc ? 'calc-' + calc : rep), 150); // après le rendu et le retour en haut de page
+    return () => clearTimeout(t);
+  }, [params]);
   const { rafraichir } = useStore();
   const naviguer = useNavigate();
   // bouton « Utiliser dans Créer un tableau » du calcul d'équipement minimal

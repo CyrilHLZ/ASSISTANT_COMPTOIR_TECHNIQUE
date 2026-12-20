@@ -6,7 +6,7 @@ body{margin:0}
 .rx-brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
 .rx-brand .logo svg{stroke:#fff}
 .rx-search{position:relative;flex:1 1 auto;max-width:720px;margin:0 auto}
-.rx-search .results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40}
+.rx-search .results{position:absolute;left:0;right:0;top:calc(100% + 6px);bottom:auto;z-index:40} /* bottom:auto : sinon la liste hérite du bottom de base.css et ne fait plus que 14 px de haut */
 .rx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .rx-act{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .rx-act .navcta{position:relative;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
@@ -238,3 +238,21 @@ body.dark .qzmeta span{color:color-mix(in srgb,var(--c) 55%,#fff)}
   .qzgo .btn{flex:1 1 100%;justify-content:center}
 }
 @media (max-width:700px){.fctnav>.btn:not(.sec){order:-1;flex:1 1 100%;justify-content:center}}
+
+/* Recherche → Outils : le calcul visé s'éclaire un instant */
+.calc{transition:box-shadow .3s}.calc.rpflash{box-shadow:0 0 0 3px var(--accent)}
+.calc,.rpcard{scroll-margin-top:120px} /* sous l'en-tête et la barre d'onglets */
+@media (max-width:700px){.calc,.rpcard{scroll-margin-top:140px}}
+
+/* Secours : une page a planté (message au lieu d'un écran blanc) */
+.secours{border-color:var(--warn)}
+.secours h2,.secours p{margin:0}
+.secbtns{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Bandeau « Nouvelle version disponible » */
+.majbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;max-width:calc(100% - 20px);background:var(--ink);color:var(--surface);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px;font-weight:600}
+.majbar .btn{min-height:38px;white-space:nowrap}
+.majx{border:0;background:none;color:inherit;font-size:22px;line-height:1;width:36px;height:36px;border-radius:10px;cursor:pointer;opacity:.75}
+.majx:hover{opacity:1}
+@media (max-width:700px){.majbar{bottom:calc(122px + env(safe-area-inset-bottom));width:calc(100% - 20px);justify-content:space-between}.majbar span{flex:1}}
+@media print{.majbar{display:none}}

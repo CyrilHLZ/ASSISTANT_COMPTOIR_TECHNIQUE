@@ -33,11 +33,14 @@ src/
   moteur/
     moteur.js           LE MOTEUR : fiches, recommandations, kits, codes erreur, pannes, calculs, tableau, schéma 3D…
     index.js            les fonctions qu'utilisent les composants (ne jamais importer moteur.js ailleurs)
-    recherche.js        recherche tolérante (synonymes, codes erreur toutes marques)
+    recherche.js        recherche du haut, tolérante (synonymes, codes erreur toutes marques) : fiches, pannes, ruptures,
+                        fiches Fonctionnement, lexique, calculs et tableaux de repères des Outils
     trois.js            three.js (npm) pour les vues 3D
   components/
     Entete.jsx          en-tête, recherche, navigation (en bas sur téléphone)
     Questions.jsx  Recommandation.jsx  Equipement.jsx  Pannes.jsx  CodesErreur.jsx  Securite.jsx
+    Secours.jsx         si une page plante : message « Recharger » au lieu d'un écran blanc
+    MiseAJour.jsx       bandeau « Nouvelle version disponible » après une mise en ligne
     Calcul.jsx          calculateurs (champs + résultat)
     Saisie.jsx          champ de saisie validé à la frappe, montage des vues 3D
     Html.jsx            affiche un morceau de HTML écrit par le moteur (tableaux de repères, schémas SVG)
@@ -88,7 +91,11 @@ npm run build
 Envoie **le contenu du dossier `dist/`** sur ton hébergement (OVH par FTP, GitHub Pages, Netlify…).
 Le site doit être en **https**. Sur le téléphone : ouvrir le site → menu du navigateur →
 « Ajouter à l'écran d'accueil ». Le service worker (`public/sw.js`) garde l'appli en mémoire
-pour l'ouvrir sans réseau. À chaque mise en ligne, change `VERSION` dans `sw.js`.
+pour l'ouvrir sans réseau. Le build met à jour `VERSION` dans `sw.js` tout seul ; un téléphone qui a l'appli
+ouverte affiche « Nouvelle version disponible » dès qu'il la voit (au retour sur l'appli, et toutes les heures).
+
+Sur GitHub, chaque push sur `main` lance `test:moteur` et `test:quiz`, puis met le site en ligne
+(`.github/workflows/pages.yml`) : si un test échoue, rien n'est publié.
 
 ## Partage des dossiers clients (serveur)
 

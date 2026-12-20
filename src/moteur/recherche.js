@@ -1,8 +1,71 @@
 // Recherche tolérante : mots vides ignorés, synonymes de comptoir, classement par score.
 // Réutilise les outils du moteur (srWords, srScore, srCode, SR_KW).
-import { M } from './index.js';
+// Cherche dans : fiches du catalogue, pannes, ruptures, codes erreur, fiches Fonctionnement,
+// lexique, calculs et tableaux de repères de la page Outils.
+import { M, reperesOutils } from './index.js';
 
 const norm = s => M.norm(String(s || ''));
+/** Texte d'un morceau de HTML du moteur (titre de calcul, tableau de repères) */
+const sansHtml = html => String(html || '').replace(/<[^>]*>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+  .replace(/\s+/g, ' ').trim();
+/** Définition raccourcie pour la liste des résultats */
+const court = (s, n = 90) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[\s,;:.(]+$/, '') + '…' : s);
+/** Entrée d'index : titre et texte normalisés une fois pour toutes */
+const entree = (titre, corps, item) => ({ t: norm(titre), b: norm(titre + ' ' + corps), item });
+/** Au plus tant de résultats de ces sortes, pour que les fiches et les pannes restent visibles */
+const MAXI = { fonc: 6, lex: 4, outil: 4 };
+
+/* Fiches Fonctionnement : gros fichier, chargé seulement la première fois qu'on utilise la recherche */
+let FONC = null, chargement = null;
+export function chargerFonctionnement() {
+  if (FONC) return Promise.resolve(true);
+  if (!chargement) {
+    chargement = import('../fonctionnement/produits.js').then(({ DOMAINES, PRODUITS }) => {
+      const doms = new Map(DOMAINES.map(([id, nom, icone]) => [id, { nom, icone }]));
+      FONC = PRODUITS.map(p => {
+        const d = doms.get(p.dom) || { nom: '', icone: 'gear' };
+        return entree(p.nom, [p.resume, (p.elements || []).map(e => e[0]).join(' '), d.nom].join(' '),
+          { type: 'fonc', id: p.id, titre: p.nom, sous: 'Fonctionnement · ' + d.nom, icone: d.icone });
+      });
+      return true;
+    }).catch(() => { chargement = null; return false; });
+  }
+  return chargement;
+}
+
+/* Lexique, calculs et tableaux de repères : déjà dans le moteur, indexés à la première recherche */
+let AUTRES = null;
+function autres() {
+  if (AUTRES) return AUTRES;
+  const lex = M.GLX.flatMap(g => g.it.map(([mot, def]) => entree(mot, def + ' ' + g.n,
+    { type: 'lex', titre: mot, sous: 'Lexique · ' + court(def), icone: 'book', q: mot })));
+  const calculs = [], vus = new Set();
+  for (const [, nom, , base, xk] of M.XK_CATS) {
+    for (const id of base) { // calculs de l'assistant : [id, titre, icône, champs [type, clé, libellé…]]
+      const c = M.CALC_UI.find(x => x[0] === id);
+      if (!c || vus.has(id)) continue;
+      vus.add(id);
+      calculs.push(entree(sansHtml(c[1]), nom + ' ' + c[3].map(ch => ch[2]).join(' '),
+        { type: 'outil', calc: id, titre: sansHtml(c[1]), sous: 'Calcul · ' + nom, icone: c[2] }));
+    }
+    for (const id of xk) { // calculs des formations : [id, titre, icône, champs [clé, libellé…], calcul, note]
+      const x = M.XK.find(z => z[0] === id);
+      if (!x || vus.has(id)) continue;
+      vus.add(id);
+      calculs.push(entree(x[1], [nom, x[3].map(ch => ch[1]).join(' '), x[5] || ''].join(' '),
+        { type: 'outil', calc: id, titre: x[1], sous: 'Calcul · ' + nom, icone: x[2] }));
+    }
+  }
+  const icones = Object.fromEntries(M.OT_SECTIONS.map(([id, , ic]) => [id, ic]));
+  const reperes = reperesOutils().flatMap(([groupe, cartes]) => cartes.map(([id, html]) => {
+    const titre = sansHtml((html.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1]) || id;
+    return entree(titre, groupe + ' ' + sansHtml(html),
+      { type: 'outil', rep: id, titre, sous: 'Tableau de repères · ' + groupe, icone: icones[id] || 'list' });
+  }));
+  AUTRES = [...lex, ...calculs, ...reperes];
+  return AUTRES;
+}
 
 export function rechercher(texte) {
   const brut = String(texte || '').trim();
@@ -41,7 +104,14 @@ function chercher(brut, souple) {
   }
   M.SUBST.forEach(r => ajoute(r.k, r.alt.map(a => a[0]).join(' '),
     { type: 'subst', titre: 'Substitut : ' + r.k, sous: r.alt.length + ' solution(s) en cas de rupture', icone: 'move', q: r.k }));
-  return hits.sort((a, b) => b.score - a.score);
+  // fiches Fonctionnement (une fois chargées), lexique, calculs et repères : à égalité, la fiche passe devant le lexique
+  for (const e of [...(FONC || []), ...autres()]) {
+    const r = M.srScore(ws, e.t, e.b);
+    if (r.n >= besoin) hits.push({ ...e.item, score: r.sc + r.n * 2 - (e.item.type === 'lex' ? 1 : 0) });
+  }
+  const nb = {};
+  return hits.sort((a, b) => b.score - a.score)
+    .filter(h => !MAXI[h.type] || (nb[h.type] = (nb[h.type] || 0) + 1) <= MAXI[h.type]);
 }
 
 /** Codes erreur : toutes marques, sans tenir compte des tirets, points ni espaces */

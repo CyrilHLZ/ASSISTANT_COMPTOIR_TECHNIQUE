@@ -57,6 +57,18 @@ export const QUI = M.CQ; // C geste client, I installateur, T technicien
 export const TAGS = M.ALLTAGS;
 export const substitutions = () => M.SUBST;
 export const lexique = () => M.GLX;
+
+/** Tableaux de repères de la page Outils, regroupés par métier : [[groupe, [[id, html]…]]…] (fabriqués une fois) */
+let REPERES = null;
+export function reperesOutils() {
+  if (!REPERES) {
+    const bal = M.rpTable('rpbal', 'Chauffe-eau électrique : capacité', 'drop', ['Personnes', 'Capacité', 'Résistance (env.)'], M.RP_BAL,
+      'Repère d\'environ 50 L par personne, à ajuster selon les habitudes (bain, douches longues). Raccordement : 2,5 mm² / 20 A, contacteur heures creuses, groupe de sécurité 7 bar en 20/27.')
+      .replace(/<\/section>$/, () => M.OT_CE + '</section>');
+    REPERES = M.OT_GROUPS(bal);
+  }
+  return REPERES;
+}
 /** Lien de recherche Téréva pour une désignation */
 export const lienTereva = nom => M.TV_SEARCH(M.tvq(nom));
 /** Rayons du catalogue Téréva pour une fiche : [[libellé, url], …] */

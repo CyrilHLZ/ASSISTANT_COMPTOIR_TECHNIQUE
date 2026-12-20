@@ -37,7 +37,7 @@ export function ChampsCalcul({ prefixe, champs, v, changer }) {
 export function CalculXK({ x: [id, titre, icone, champs, run, note] }) {
   const { v, changer, res } = useCalcul(champs, run);
   return (
-    <section className="card calc xk-calc">
+    <section className="card calc xk-calc" id={'calc-' + id}>
       <div className="cardhead"><h2 className="cardtitle rx-calctitle"><Icone nom={icone} />{titre}</h2></div>
       <ChampsCalcul prefixe={'x-' + id} champs={champs} v={v} changer={changer} />
       <Html html={res} />
@@ -53,7 +53,7 @@ export function CalculBase({ c }) {
   let res;
   try { res = M.CALC[c](v); } catch { res = '<p class="qhint">Valeur à vérifier.</p>'; }
   return (
-    <section className="card calc">
+    <section className="card calc" id={'calc-' + c}>
       <div className="cardhead"><h2 className="cardtitle rx-calctitle"><Icone nom={icone} /><span dangerouslySetInnerHTML={{ __html: titre }} /></h2></div>
       <div className="qfields">
         {champs.map(([t, k, label, def, pas]) => (
