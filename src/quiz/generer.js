@@ -34,13 +34,14 @@ const communs = (a, b) => { let n = 0; for (const m of a) if (b.has(m)) n++; ret
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const point = s => (/[.!?…»]$/.test(s.trim()) ? s.trim() : s.trim() + '.');
 
-/** Pioche n textes au hasard, tous différents entre eux et de la bonne réponse : d'abord dans prio, puis dans liste */
-function piocher(liste, n, bonne, prio = []) {
+/** Pioche n textes au hasard, tous différents entre eux et de la bonne réponse : d'abord dans prio, puis dans liste.
+ *  proche(a, b) : deux pièges trop proches l'un de l'autre ne sortent pas ensemble. */
+function piocher(liste, n, bonne, prio = [], proche = null) {
   const vus = new Set([cleTexte(bonne)]), res = [];
   for (const t of [...melanger(prio), ...melanger(liste)]) {
     if (res.length === n) break;
     const k = cleTexte(t);
-    if (vus.has(k)) continue;
+    if (vus.has(k) || (proche && res.some(x => proche(x, t)))) continue;
     vus.add(k); res.push(t);
   }
   return res.length === n ? res : null;
@@ -50,16 +51,134 @@ const qcm = (base, bonne, faux) => {
   const o = melanger([bonne, ...faux]);
   return { ...base, t: 'qcm', o, b: o.indexOf(bonne) };
 };
+// Minuscule en tête, sauf sigle (« PAC », « LED »…)
+const minus = s => (/^[A-ZÀ-Ý][a-zà-ÿ]*$/.test(s.split(/[\s,;:.'’]/)[0]) ? s[0].toLowerCase() + s.slice(1) : s);
+
+/* ---------- Concepts : deux solutions qui en partagent un disent souvent la même chose ---------- */
+// « Changer la pile » et « Remplacer la batterie », « Resserrer » et « Refaire la connexion »…
+// Un piège qui partage un concept avec la bonne réponse, la cause ou le symptôme pourrait être juste : il est écarté.
+const CONCEPTS = [
+  /serr|connexion|connecteur|\bbornes?\b|cosse|sertis|sertir|sertissage|raccord\b|raccords\b/,
+  /un par un|une par une|circuit par circuit|debranch/,
+  /isolement/,
+  /pince|intensite/,
+  /seuil|regl|consigne|molette|courbe|loi d.eau|regul|bascule|programm|horloge/,
+  /\btypes?\b|immunite/,
+  /section|calibre|diametre|dimension|marge|reserve|plus gros|plus puissant|volume|capacite|bilan|etude|agrandir|augmenter|budget/,
+  /etanch|presse.?etoupe|\bjoints?\b|silicone|teflon|filasse/,
+  /cartouche/,
+  /\bpiles?\b|batterie|accu|recharg|alimentation|aliment|tension|secteur|\ba1\b|\bcables?\b/,
+  /align/,
+  /qualif|certifi|\brge\b|agree|attestation|\bpro\b|professionnel|frigoriste|installateur|technicien|specialiste|service des eaux/,
+  /repeteur|portee|signal|antenne|wi.?fi|relais radio|\bbox\b/,
+  /filtr|crepine|tamis|debit/,
+  /nettoy|depoussier|\blav|encrass|salissure|\bsales?\b/,
+  /enregistr|appair|associer|reinitialis|reconfigur|reprogramm|\bcode\b|mot de passe/,
+  /notice|fabricant/,
+  /desemb|\bboues?\b|inhibit|magnetite|corrosion|rouille|debit/,
+  /\bvase\b|precharge|gonfl/,
+  /purg|degaz|\bair dans/,
+  /fuite|fuit/,
+  /mesur|ohmmetre|multimetre|testeur|\btest/,
+  /appoint/,
+  /granul/,
+  /ramon|conduit|tirage/,
+  /\btetes?\b|pointeau|\btiges?\b|debitmetre|robinet/,
+  /manchon|troncon|repar/,
+  /debouch|degag|bouch|obstru|\bculot|curer/,
+  /belier/,
+  /flotteur|chasse|clapet|soupape/,
+  /caisson|\bbouches?\b/,
+  /suivi|passerelle|supervis/,
+  /compensateur|neutre|variateur|dimmable/,
+  /\bplace|repositionn|deplac|reorient|emplacement|animaux/,
+  /tartr|calcaire|adouci/,
+  /sensibilit|portee/,
+  /switch|\bpoe\b/,
+  /givr/,
+  /condensat|ecoulement|evacuation|relevage/,
+  /resistance/,
+  /transfo|tbts/,
+  /mise en service/,
+  /humid|etanche|sec\b/
+];
+const concepts = s => { const t = sansAccent(s), r = new Set(); CONCEPTS.forEach((re, i) => { if (re.test(t)) r.add(i); }); return r; };
+
+// Verbes et mots passe-partout : une solution qui n'a rien d'autre (« Nettoyer ou remplacer », « Vérifier la notice »)
+// convient à presque toute panne, elle ne sert pas de piège.
+const PASSE_PARTOUT = new Set(('remplacer changer nettoyer verifier controler controle regler reglage mesurer tester chercher recherche resserrer serrer '
+  + 'refaire ajouter poser adapter adapte adaptee prendre reprendre deplacer repositionner redimensionner augmenter baisser purger detartrer debloquer '
+  + 'deboucher appeler contacter installer remettre reparer revoir corriger fixer isoler proteger attendre laisser utiliser choisir mettre prevoir '
+  + 'respecter cause toujours jamais souvent neuf neuve correct correctement bonne plus moins forte fort tout nouveau nouvelle modele piece produit '
+  + 'appareil installation notice professionnel faire verification couper rien').split(' '));
+const objets = s => [...mots(s)].filter(m => !PASSE_PARTOUT.has(m)).length;
+const VAGUE = /chercher la cause|faire verifier|appeler un pro|par un pro|notice|un professionnel/;
+const piegeValable = r => r.length >= 12 && objets(r) >= 1 && !VAGUE.test(sansAccent(r));
+
+// Pièges écartés question par question, après relecture : défendables pour cette cause précise
+export const JAMAIS = {
+  'ap:sectionneur:2': /puissance demandee|retirer des appareils|isolement|pince/,
+  'ap:transfo:0': /un par un|retirer des appareils|surcharge/,
+  'ap:transfo:1': /repartir/,
+  'ap:parafoudre:0': /remplacer apres/,
+  'ap:relaisth:0': /relais plus fort/,
+  'ap:contacteurp:0': /transformateur/,
+  'ap:contacteurp:2': /transformateur|section/,
+  'ap:bobine:2': /section|puissance demandee|transformateur/,
+  'ap:irve:0': /retirer des appareils/,
+  'ap:radiateur:0': /cable|bornes/,
+  'ap:chaudbois:0': /ramon/,
+  'ap:pacae:1': /un tour/,
+  'ap:mitigeur:1': /mecanisme/,
+  'ap:mitigeurthermo:1': /contacteur|resistance/,
+  'ap:flotteur:2': /belier/,
+  'ap:garage:0': /align|cellule/,
+  'ap:serrure:1': /reconfigur|\bbox\b/,
+  'ap:visiophone:0': /100 m|\bpoe\b|switch/
+};
+
+/* ---------- Fiches à part ---------- */
+// Fiches comparatives : elles reprennent les pannes et descriptions d'autres fiches, on n'en tire pas de question.
+const HORS_QUIZ = new Set(['protections']);
+// Notions et services rangés dans un domaine de produits : on ne demande pas « quel produit ».
+const NOTIONS = new Set(['cop', 'fluide', 'desembouage', 'autoconso']);
+// Nom dans les questions, sans « : comparatif »
+const nomQ = p => p.nom.replace(/\s*:\s*comparatif$/i, '');
 
 /* ---------- Produits « frères » : trop proches pour servir de piège l'un à l'autre ---------- */
+// Familles relevées à la relecture : leurs descriptions ou leurs pannes se recouvrent.
+export const FAMILLES = [
+  // Électricité
+  ['disjoncteur', 'tetra', 'disjdiff', 'disjmoteur'], ['differentiel', 'disjdiff', 'divisionnaire'], ['vaetvient', 'telerupteur'],
+  ['contacteur', 'contacteurp', 'relais', 'bobine', 'programmateur'], ['tableau', 'divisionnaire'], ['prise', 'prisespec'],
+  ['relaisth', 'disjmoteur'], ['transfo', 'cables', 'divisionnaire'], ['differentiel', 'irve', 'prisespec'], ['delesteur', 'crepusculaire'],
+  // Chauffage
+  ['sondeext', 'sondes', 'aquastat'], ['pacae', 'pachybride'], ['cet', 'cetsplit'], ['poele', 'chaudgranules'], ['plancher', 'collecteur'],
+  ['vasexp', 'soupape'], ['thermostat', 'robinetthermo'], ['robinetthermo', 'radiateureau'], ['chaudbois', 'ballontampon'],
+  ['filtremag', 'desembouage', 'circulateur'], ['chaudiere', 'chaudclassique'],
+  // Ventilation, clim, photovoltaïque
+  ['mc4', 'panneau'], ['vmcdf', 'vmi', 'extracteur'], ['vmchygro', 'vmcauto', 'bouches', 'vmcgaz'], ['onduleur', 'ondhybride', 'batterie', 'optimiseur'],
+  ['deshumidificateur', 'clim', 'cassette', 'multisplit'], ['batterie', 'routeur'],
+  // Plomberie
+  ['mitigeurthermo', 'colonnedouche', 'mitigeur'], ['clapet', 'disconnecteur', 'groupesecu'], ['chasse', 'bati', 'flotteur', 'broyeur'],
+  ['vasesan', 'groupesecu', 'reducteur'], ['per', 'multicouche', 'cuivre', 'sertir', 'compression'], ['siphon', 'bonde'],
+  // Sécurité, domotique, outillage
+  ['daaf', 'detco'], ['controleacces', 'gache', 'serrure', 'visiophone'], ['detecteur', 'eclairageext'], ['domotique', 'priseconnect', 'protocoles'],
+  ['sonnette', 'visiophone'], ['alarme', 'sirene', 'detouverture'], ['switchpoe', 'cameraip', 'camerawifi'], ['led', 'priseconnect'],
+  ['etancheite', 'silicone'], ['detecteurmat', 'controleur'],
+  // Notions
+  ['sections', 'nfc15100', 'dtu60', 'dimchauffage', 'unites', 'monotri'], ['re2020', 'fgaz', 'garanties', 'dimchauffage'], ['volumes', 'classes', 'ip']
+];
+const FAMILLE = new Map();
+for (const f of FAMILLES) for (const a of f) for (const b of f) if (a !== b) (FAMILLE.get(a) || FAMILLE.set(a, new Set()).get(a)).add(b);
 const INFO = new Map(PRODUITS.map(p => [p.id, { nom: mots(p.nom), res: mots(p.resume) }]));
 const freres = (a, b) => {
-  if (a.id === b.id) return true;
+  if (a.id === b.id || FAMILLE.get(a.id)?.has(b.id)) return true;
   const A = INFO.get(a.id), B = INFO.get(b.id);
   const r = communs(A.res, B.res);
   return communs(A.nom, B.nom) >= 2 || r / (A.res.size + B.res.size - r || 1) >= 0.25;
 };
-const PAR_DOM = Object.fromEntries(DOMAINES.map(([d]) => [d, PRODUITS.filter(p => p.dom === d)]));
+const PAR_DOM = Object.fromEntries(DOMAINES.map(([d]) => [d, PRODUITS.filter(p => p.dom === d && !HORS_QUIZ.has(p.id))]));
 
 /* ---------- Toutes les questions possibles ---------- */
 const CANDIDATS = [];
@@ -80,7 +199,8 @@ for (const k of KITS) {
 
 // 2. Questions fabriquées à partir des fiches
 for (const p of PRODUITS) {
-  const nt = p.dom === 'savoir';
+  if (HORS_QUIZ.has(p.id)) continue;
+  const nt = p.dom === 'savoir', notion = nt || NOTIONS.has(p.id), nom = nomQ(p);
   const voisins = PAR_DOM[p.dom].filter(x => !freres(p, x));
   const retenir = `${nt ? 'À retenir' : "L'argument"} : « ${p.argument} »`;
 
@@ -89,50 +209,58 @@ for (const p of PRODUITS) {
   if (resumes.length >= 3) {
     const cle = 'au:' + p.id;
     ajouter({ cle, fiche: p.id, theme: 'util', src: 'auto' }, () =>
-      qcm({ cle, fiche: p.id, theme: 'util', q: `${p.nom} : ${nt ? "de quoi s'agit-il" : 'à quoi ça sert'} ?`, ex: retenir }, p.resume, piocher(resumes, 3, p.resume)));
+      qcm({ cle, fiche: p.id, theme: 'util', q: `${nom} : ${notion ? "de quoi s'agit-il" : 'à quoi ça sert'} ?`, ex: retenir }, p.resume, piocher(resumes, 3, p.resume)));
   }
 
   // Quel produit correspond à la description (seulement si le résumé ne trahit pas le nom)
   const nomMots = [...mots(p.nom, 5)], resMots = [...mots(p.resume, 5)];
   const trahit = nomMots.some(n => resMots.some(r => n.includes(r) || r.includes(n)));
-  const noms = voisins.map(x => x.nom);
+  const noms = voisins.map(nomQ);
   if (!trahit && noms.length >= 3) {
     const cle = 'ai:' + p.id;
     ajouter({ cle, fiche: p.id, theme: 'util', src: 'auto' }, () =>
-      qcm({ cle, fiche: p.id, theme: 'util', q: `Quel${nt ? 'le notion' : ' produit'} correspond à cette description ?`, cit: p.resume, ex: retenir }, p.nom, piocher(noms, 3, p.nom)));
+      qcm({ cle, fiche: p.id, theme: 'util', q: notion ? 'À quoi correspond cette description ?' : 'Quel produit correspond à cette description ?', cit: p.resume, ex: retenir }, nom, piocher(noms, 3, nom)));
   }
 
   // Les éléments : pièges pris d'abord parmi les autres éléments du même produit, puis chez les produits voisins.
   // Les définitions trop courtes (« Réglable », « Internet »…) ne font pas de bonnes questions : écartées.
+  // Les simples étiquettes (« Signalisation », « Avec batterie ») ne servent pas non plus de piège.
+  const etiquette = x => x.length < 16 || mots(x).size < 2;
   p.elements.forEach(([n, d], k) => {
     const md = mots(d), mn = mots(n);
     if (d.length < 20 || partage(mn, md)) return; // trop court, ou la réponse répète le nom de l'élément
-    const memes = p.elements.filter((_, j) => j !== k).map(([, x]) => x).filter(x => x.length >= 12 && !partage(mn, mots(x)));
+    const memes = p.elements.filter((_, j) => j !== k).map(([, x]) => x).filter(x => !etiquette(x) && !partage(mn, mots(x)));
     const autres = voisins.flatMap(x => x.elements)
-      .filter(([n2, d2]) => cleTexte(n2) !== cleTexte(n) && d2.length >= 12 && !partage(md, mots(d2)) && !partage(mn, mots(d2)))
+      .filter(([n2, d2]) => cleTexte(n2) !== cleTexte(n) && !etiquette(d2) && !partage(md, mots(d2)) && !partage(mn, mots(d2)))
       .map(([, d2]) => d2);
     if (memes.length + autres.length < 3) return;
     const cle = `ae:${p.id}:${k}`;
-    const q = nt ? `${p.nom} : que veut dire « ${n} » ?` : `${p.nom} : quelle description correspond à « ${n} » ?`;
+    const q = nt ? `${nom} : « ${n} », c'est… ?` : `${nom} : quelle description correspond à « ${n} » ?`;
     ajouter({ cle, fiche: p.id, theme: 'fonc', src: 'auto' }, () =>
-      qcm({ cle, fiche: p.id, theme: 'fonc', q, ex: `${p.nom} : ${point(p.resume)}` }, d, piocher(autres, 3, d, memes)));
+      qcm({ cle, fiche: p.id, theme: 'fonc', q, ex: point(`« ${n} » : ${minus(d)}`) }, d, piocher(autres, 3, d, memes)));
   });
 
   // Les pannes : symptôme et cause sont donnés, on demande quoi faire (notions : erreur et conséquence → bonne pratique).
   // Donner la cause évite les questions à deux bonnes réponses (plusieurs causes possibles pour un même symptôme).
-  // Les pièges sont des solutions d'autres produits du domaine, sans mot commun avec la bonne solution ni avec la cause.
+  // Les pièges sont des solutions d'autres produits du domaine (hors fiches sœurs) : précises, sans mot commun avec la bonne
+  // solution, la cause ou les autres solutions du produit, et sans concept commun avec la bonne solution, la cause ou le symptôme.
   const solutionsProduit = p.pannes.map(([, , r]) => mots(r));
+  const solutionsAutres = voisins.flatMap(x => x.pannes.map(([, , r2]) => r2)).filter(piegeValable);
   p.pannes.forEach(([s, c, r], k) => {
     if (r.length < 12) return;
-    const mc = mots(c);
-    const autres = voisins.flatMap(x => x.pannes.map(([, , r2]) => r2))
-      .filter(r2 => { const m = mots(r2); return r2.length >= 12 && !partage(m, mc) && !solutionsProduit.some(ms => partage(ms, m)); });
+    const cle = `ap:${p.id}:${k}`, jamais = JAMAIS[cle];
+    const mc = mots(c), cs = new Set([...concepts(s), ...concepts(c), ...concepts(r)]);
+    const autres = solutionsAutres.filter(r2 => {
+      const m = mots(r2);
+      return !partage(m, mc) && !solutionsProduit.some(ms => partage(ms, m)) && !partage(concepts(r2), cs) && !jamais?.test(sansAccent(r2));
+    });
     if (autres.length < 3) return;
-    const cle = `ap:${p.id}:${k}`;
-    const q = nt ? `${p.nom} — erreur fréquente : « ${s} » (conséquence : ${c}). Quelle est la bonne pratique ?`
-      : `${p.nom} — symptôme : « ${s} » ; cause : « ${c} ». Que faire ?`;
+    const q = nt ? `${nom} — erreur fréquente : « ${s} » (conséquence : ${c}). Quelle est la bonne pratique ?`
+      : `${nom} — symptôme : « ${s} » ; cause : « ${c} ». Que faire ?`;
+    const ex = nt ? point(`« ${s} » → ${minus(r)}`) : point(`${s} — ${minus(c)} → ${minus(r)}`);
+    const proche = (a, b) => partage(concepts(a), concepts(b)) || communs(mots(a), mots(b)) >= 1;
     ajouter({ cle, fiche: p.id, theme: 'panne', src: 'auto' }, () =>
-      qcm({ cle, fiche: p.id, theme: 'panne', q, ex: retenir }, r, piocher(autres, 3, r)));
+      qcm({ cle, fiche: p.id, theme: 'panne', q, ex }, r, piocher(autres, 3, r, [], proche)));
   });
 }
 

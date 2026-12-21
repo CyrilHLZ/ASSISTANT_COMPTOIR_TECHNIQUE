@@ -4,12 +4,12 @@ export default [
   etapes: ['Le tube part du collecteur jusqu\'au point d\'eau, sans raccord intermédiaire', 'La gaine (PER gainé) protège le tube et permet de le remplacer', 'Il se raccorde par sertissage, glissement ou compression', 'Il supporte l\'eau froide et l\'eau chaude', 'Sa souplesse évite beaucoup de coudes'],
   modeles: [['PER nu', 'Apparent ou en doublage'], ['PER gainé (bleu / rouge)', 'Encastré en dalle ou en cloison'], ['PER pré-isolé', 'Eau chaude, extérieur'], ['PER à barrière oxygène (BAO)', 'Chauffage']],
   carac: [['Diamètres', '12, 16, 20, 25 mm'], ['Pression', '≈ 6 bar à 95 °C (classe 5)'], ['Rayon de cintrage', '≈ 8 fois le diamètre'], ['Durée de vie', '50 ans selon conditions']],
-  elements: [['Tube', 'Polyéthylène réticulé'], ['Gaine', 'Protection'], ['Raccords', 'À sertir, à glissement, à compression']],
+  elements: [['Tube', 'Souple, se pose en continu sous gaine'], ['Gaine', 'Protection'], ['Raccords', 'À sertir, à glissement, à compression']],
   choisir: ['16 mm pour un point d\'eau courant, 20 mm pour l\'alimentation générale ou un débit important', 'Gainé pour l\'encastré', 'BAO pour le chauffage'],
   compatible: ['Collecteurs et nourrices', 'Raccords PER du même système (sertissage : mâchoires du bon profil)', 'Boîtes d\'encastrement'],
   installation: ['Pas de raccord dans une dalle', 'Ne pas exposer aux UV', 'Ébavurer et calibrer avant raccordement'],
   avec: ['Raccords à sertir', 'Collecteur', 'Gaine', 'Boîtes d\'encastrement', 'Coupe-tube'],
-  pannes: [['Fuite au raccord', 'Tube mal calibré ou mal serti', 'Refaire le raccord'], ['Tube qui blanchit', 'Exposition aux UV', 'Protéger ou remplacer'], ['Coup de bélier', 'Tube mal fixé', 'Fixer, antibélier']],
+  pannes: [['Fuite au raccord', 'Tube mal calibré ou mal serti', 'Recouper d\'équerre, calibrer et resertir'], ['Tube qui blanchit', 'Exposition aux UV', 'Remplacer le tronçon exposé et le protéger des UV (gaine, fourreau)'], ['Le tube cogne quand on ferme un robinet', 'Tube mal fixé, coup de bélier', 'Fixer, antibélier']],
   questions: ['Encastré ou apparent ?', 'Quel système de raccord ?', 'Eau sanitaire ou chauffage ?'],
   argument: 'Un tube par point d\'eau, sans raccord caché : la solution la plus sûre en encastré.' },
 
@@ -22,7 +22,7 @@ export default [
   compatible: ['Raccords multicouche (profil TH, U, B… selon la marque)', 'Collecteurs', 'Raccords de transition vers cuivre'],
   installation: ['Couper d\'équerre, calibrer et ébavurer', 'Respecter les rayons de cintrage', 'Supports réguliers'],
   avec: ['Pince à sertir et mâchoires', 'Calibreur', 'Ressort à cintrer', 'Colliers'],
-  pannes: [['Fuite au raccord', 'Joint coupé, tube non calibré', 'Refaire le raccord'], ['Tube écrasé', 'Cintrage trop serré', 'Remplacer le tronçon']],
+  pannes: [['Fuite au raccord', 'Joint coupé, tube non calibré', 'Recouper, calibrer, refaire le raccord'], ['Tube écrasé', 'Cintrage trop serré', 'Remplacer le tronçon']],
   questions: ['Quel profil de sertissage pour la pince du client ?', 'Diamètre ?', 'Apparent ou encastré ?'],
   argument: 'Aussi propre que le cuivre, sans soudure, et ça garde la forme.' },
 
@@ -35,7 +35,7 @@ export default [
   compatible: ['Raccords laiton', 'Multicouche et PER par raccords de transition', 'Gaz (avec les règles du gaz)'],
   installation: ['Décaper avant brasure', 'Permis feu et protection en rénovation', 'Pas de contact direct avec l\'acier galvanisé (corrosion)'],
   avec: ['Coupe-tube', 'Cintreuse', 'Chalumeau et brasure', 'Raccords', 'Colliers'],
-  pannes: [['Fuite à la brasure', 'Décapage insuffisant', 'Refaire'], ['Corrosion verte', 'Eau agressive, contact avec un autre métal', 'Raccord isolant'], ['Gel', 'Tube éclaté', 'Remplacer, isoler']],
+  pannes: [['Fuite à la brasure', 'Décapage insuffisant', 'Refaire'], ['Raccord acier qui rouille au contact du cuivre', 'Couple galvanique cuivre-acier', 'Raccord isolant (diélectrique)'], ['Tube éclaté', 'Gel', 'Remplacer le tronçon éclaté, puis isoler le tube']],
   questions: ['Diamètre existant ?', 'Brasure ou sertissage ?', 'Sanitaire, chauffage ou gaz ?'],
   argument: 'Le cuivre dure des décennies et reste le plus propre en apparent.' },
 
@@ -61,7 +61,7 @@ export default [
   compatible: ['Pompes de piscine, filtres', 'Vannes PVC', 'Raccords de transition filetés'],
   installation: ['Décaper et coller avec la bonne colle', 'Temps de séchage avant mise en pression', 'Protéger du gel et des UV'],
   avec: ['Colle pression', 'Décapant', 'Vannes PVC', 'Unions'],
-  pannes: [['Fuite au collage', 'Pas décapé, pas assez sec', 'Refaire'], ['Éclatement', 'Gel ou pression trop forte', 'Remplacer, purger l\'hiver']],
+  pannes: [['Fuite au collage', 'Pas décapé, pas assez sec', 'Refaire'], ['Éclatement', 'Gel ou pression trop forte', 'Remplacer le tronçon, purger l\'hiver, vérifier la pression nominale']],
   questions: ['Usage : piscine, arrosage ?', 'Pression ?', 'Diamètre de la pompe ?'],
   argument: 'Le bon PN et la bonne colle : un réseau sous pression qui tient.' },
 
@@ -87,7 +87,7 @@ export default [
   compatible: ['Tubes de la même gamme', 'Pince manuelle ou électrique avec la bonne mâchoire'],
   installation: ['Calibrer le tube', 'Contrôler l\'enfoncement par le témoin', 'Mâchoire bien perpendiculaire'],
   avec: ['Pince et mâchoires', 'Calibreur', 'Coupe-tube'],
-  pannes: [['Fuite après sertissage', 'Mauvais profil ou tube non enfoncé', 'Couper et refaire'], ['Raccord déformé', 'Mâchoire usée', 'Remplacer la mâchoire']],
+  pannes: [['Fuite après sertissage', 'Mauvais profil ou tube non enfoncé', 'Couper et refaire'], ['Raccord déformé', 'Mâchoire usée', 'Remplacer la mâchoire, refaire le raccord']],
   questions: ['Quel profil a sa pince ?', 'Quel tube ?', 'Diamètre ?'],
   argument: 'Une seconde par raccord, sans flamme, et durable.' },
 
@@ -100,7 +100,7 @@ export default [
   compatible: ['Cuivre, PER, multicouche (avec insert)', 'Robinets d\'arrêt, flexibles'],
   installation: ['Tube coupé droit', 'Serrer sans excès', 'Accessible : jamais encastré'],
   avec: ['Olives de rechange', 'Inserts', 'Clés plates'],
-  pannes: [['Suintement', 'Pas assez serré ou tube rayé', 'Resserrer d\'un quart de tour, changer l\'olive'], ['Tube qui ressort', 'Pas d\'insert', 'Ajouter un insert']],
+  pannes: [['Suintement', 'Pas assez serré ou tube rayé', 'Resserrer d\'un quart de tour ; si le tube est rayé, recouper et poser une olive neuve'], ['Tube qui ressort', 'Pas d\'insert', 'Ajouter un insert']],
   questions: ['Diamètre et matière du tube ?', 'Apparent ?'],
   argument: 'Démontable et sans outil spécial : parfait pour un dépannage accessible.' },
 
@@ -126,7 +126,7 @@ export default [
   compatible: ['Tous tubes avec les bons raccords', 'Compteur, réducteur, groupe de sécurité'],
   installation: ['Une vanne générale après le compteur', 'Une vanne par appareil ou par collecteur', 'La manœuvrer deux fois par an pour éviter qu\'elle grippe'],
   avec: ['Raccords', 'Téflon ou filasse', 'Joints'],
-  pannes: [['Ne ferme plus complètement', 'Sphère entartrée', 'Remplacer'], ['Fuite au carré de manœuvre', 'Presse-étoupe', 'Resserrer l\'écrou']],
+  pannes: [['Ne ferme plus complètement', 'Sphère entartrée', 'Remplacer'], ['Fuite au carré de manœuvre', 'Presse-étoupe', 'Resserrer l\'écrou de presse-étoupe, sinon changer le joint']],
   questions: ['Diamètre ?', 'Usage : générale ou appareil ?', 'Avec purge ?'],
   argument: 'Une vanne qui ferme vraiment, c\'est l\'assurance de pouvoir couper vite en cas de fuite.' },
 
@@ -139,7 +139,7 @@ export default [
   compatible: ['Pompes, surpresseurs', 'Groupes de sécurité', 'Réseaux d\'arrosage'],
   installation: ['Respecter la flèche', 'Accessible pour contrôle', 'Filtre en amont si eau chargée'],
   avec: ['Filtre', 'Vannes', 'Raccords'],
-  pannes: [['Pompe qui se désamorce', 'Clapet qui ne ferme plus', 'Nettoyer, remplacer'], ['Bruit de claquement', 'Coup de bélier', 'Clapet à fermeture douce']],
+  pannes: [['Pompe qui se désamorce', 'Clapet qui ne ferme plus', 'Nettoyer le clapet, changer son joint ou le clapet'], ['Bruit de claquement', 'Coup de bélier à l\'arrêt de la pompe', 'Clapet à ressort à fermeture silencieuse, ou antibélier']],
   questions: ['Usage ?', 'Diamètre ?', 'Eau chargée ?'],
   argument: 'Pas de retour d\'eau : la pompe reste amorcée et le réseau reste propre.' },
 
@@ -152,7 +152,7 @@ export default [
   compatible: ['Réseaux sanitaires et chauffage', 'Électrovannes'],
   installation: ['Antibélier vertical, au plus près du robinet', 'Points fixes de part et d\'autre d\'un compensateur'],
   avec: ['Colliers', 'Points fixes', 'Réducteur de pression'],
-  pannes: [['Coups dans les tuyaux', 'Coup de bélier', 'Antibélier, baisser la pression'], ['Tuyau qui craque en chauffe', 'Dilatation bloquée', 'Colliers glissants']],
+  pannes: [['Claquement quand le lave-linge coupe l\'eau', 'Fermeture rapide sous forte pression', 'Antibélier, baisser la pression'], ['Tuyau qui craque en chauffe', 'Dilatation bloquée', 'Colliers glissants']],
   questions: ['Bruit à la fermeture d\'un robinet ?', 'Pression du réseau ?'],
   argument: 'Plus de coups dans les tuyaux, et des raccords qui durent plus longtemps.' },
 
@@ -160,12 +160,12 @@ export default [
   etapes: ['L\'eau usée traverse le siphon', 'Une partie reste dans le coude : la garde d\'eau', 'Cette eau empêche les gaz de remonter', 'Le siphon se démonte pour le nettoyage'],
   modeles: [['Siphon à culot', 'Lavabo, évier, démontable'], ['Siphon en S ou en P', 'Coude simple'], ['Siphon gain de place', 'Sous meuble'], ['Siphon de sol', 'Douche à l\'italienne'], ['Siphon sec', 'Clapet à membrane']],
   carac: [['Diamètre', '32 mm lavabo, 40 mm évier et douche'], ['Garde d\'eau', '50 mm minimum']],
-  elements: [['Corps', 'PVC ou laiton chromé'], ['Culot', 'Démontable'], ['Écrous et joints', 'Raccordement']],
+  elements: [['Corps', 'PVC ou laiton chromé'], ['Culot', 'Démontable'], ['Écrous et joints', 'Serrent le siphon sur la bonde et le tube']],
   choisir: ['Diamètre de l\'appareil', 'Gain de place sous meuble', 'Avec raccord machine pour l\'évier'],
   compatible: ['Bondes', 'Tubes PVC 32 / 40'],
   installation: ['Garde d\'eau suffisante', 'Accessible pour le nettoyage', 'Joints bien en place'],
   avec: ['Bonde', 'Joints', 'Tube PVC'],
-  pannes: [['Odeurs', 'Siphon vide ou désamorcé', 'Remplir, ventilation'], ['Écoulement lent', 'Bouchon de cheveux ou graisse', 'Démonter le culot'], ['Fuite', 'Joint écrasé', 'Changer le joint']],
+  pannes: [['Odeurs', 'Siphon vide ou désamorcé', 'Remplir, ventilation'], ['Écoulement lent', 'Bouchon de cheveux ou graisse', 'Démonter le culot et déboucher le siphon'], ['Fuite', 'Joint écrasé', 'Changer le joint']],
   questions: ['Quel appareil ?', 'Place sous le meuble ?'],
   argument: 'Le siphon est la seule barrière contre les odeurs : il doit toujours avoir de l\'eau.' },
 
@@ -178,7 +178,7 @@ export default [
   compatible: ['Siphons 32 / 40', 'Vasques, éviers, baignoires'],
   installation: ['Joints bien positionnés', 'Serrage sans excès'],
   avec: ['Siphon', 'Joints', 'Mastic sanitaire'],
-  pannes: [['Fuite sous la vasque', 'Joint de bonde', 'Refaire l\'étanchéité'], ['Clic-clac bloqué', 'Calcaire, cheveux', 'Nettoyer']],
+  pannes: [['Fuite sous la vasque', 'Joint de bonde', 'Resserrer l\'écrou de bonde, sinon refaire l\'étanchéité'], ['Clic-clac bloqué', 'Calcaire, cheveux', 'Nettoyer']],
   questions: ['Avec trop-plein ?', 'Quel appareil ?'],
   argument: 'La bonne bonde, c\'est une vasque qui se vide bien et ne fuit jamais.' },
 
@@ -191,7 +191,7 @@ export default [
   compatible: ['Raccords excentriques 1/2"', 'Chauffe-eau à débit suffisant'],
   installation: ['Raccords à 150 mm d\'entraxe', 'Fixation dans un support plein', 'Étanchéité des passages'],
   avec: ['Raccords excentriques', 'Rosaces', 'Joints', 'Mastic'],
-  pannes: [['Faible débit au pommeau', 'Calcaire, pression faible', 'Détartrer, vérifier la pression'], ['Température instable', 'Cartouche thermostatique', 'Nettoyer ou remplacer']],
+  pannes: [['Faible débit au pommeau', 'Calcaire, pression faible', 'Détartrer, vérifier la pression'], ['Température instable', 'Cartouche thermostatique', 'Détartrer ou remplacer la cartouche thermostatique']],
   questions: ['Pression d\'eau ?', 'Chauffe-eau ou chaudière ?', 'Hauteur sous plafond ?'],
   argument: 'Une salle de bain transformée en une heure de pose.' },
 
@@ -204,7 +204,7 @@ export default [
   compatible: ['Robinets d\'arrêt', 'Flexibles', 'Cartouches de rechange de la marque'],
   installation: ['Rincer les tuyaux avant de poser', 'Robinets d\'arrêt en amont', 'Fixation stable'],
   avec: ['Flexibles', 'Robinets d\'arrêt', 'Cartouche de rechange', 'Mousseur'],
-  pannes: [['Goutte au bec', 'Cartouche usée', 'Remplacer la cartouche'], ['Levier dur', 'Calcaire', 'Remplacer la cartouche'], ['Faible débit', 'Mousseur entartré', 'Nettoyer']],
+  pannes: [['Goutte au bec', 'Cartouche usée', 'Remplacer la cartouche'], ['Levier dur', 'Calcaire', 'Détartrer ou remplacer la cartouche'], ['Faible débit', 'Mousseur entartré', 'Nettoyer']],
   questions: ['Quel usage ?', 'Raccordement existant ?', 'Marque de l\'ancien ?'],
   argument: 'Une cartouche se change en 10 minutes : pas besoin de changer tout le mitigeur.' },
 
@@ -217,7 +217,7 @@ export default [
   compatible: ['Mécanismes de chasse', 'Robinet d\'arrêt WC'],
   installation: ['Couper l\'eau', 'Régler le niveau sous le trop-plein', 'Ne pas toucher le mécanisme'],
   avec: ['Robinet d\'arrêt', 'Flexible', 'Mécanisme de chasse'],
-  pannes: [['L\'eau coule en permanence', 'Niveau trop haut ou membrane', 'Régler, nettoyer, remplacer'], ['Remplissage lent', 'Filtre entartré', 'Nettoyer'], ['Bruit', 'Vieux modèle', 'Modèle silencieux']],
+  pannes: [['L\'eau coule en permanence', 'Niveau trop haut ou membrane', 'Régler le niveau sous le trop-plein, changer la membrane'], ['Remplissage lent', 'Filtre entartré', 'Nettoyer'], ['Sifflement au remplissage', 'Vieux modèle', 'Remplacer par un robinet flotteur silencieux']],
   questions: ['Arrivée latérale ou par le bas ?', 'Réservoir attenant ou suspendu ?'],
   argument: 'Une chasse qui coule, c\'est jusqu\'à 200 litres par jour perdus.' },
 
@@ -230,7 +230,7 @@ export default [
   compatible: ['Chauffe-eau électrique, thermodynamique', 'Groupe de sécurité', 'Réducteur de pression'],
   installation: ['Entre le groupe de sécurité et le ballon', 'Prégonfler à la pression du réducteur', 'Accessible pour le contrôle'],
   avec: ['Réducteur de pression', 'Groupe de sécurité', 'Té, flexible'],
-  pannes: [['Le groupe coule encore', 'Vase dégonflé ou trop petit', 'Regonfler, redimensionner'], ['Eau à la valve', 'Membrane percée', 'Remplacer']],
+  pannes: [['Le groupe coule encore', 'Vase dégonflé ou trop petit', 'Regonfler à la pression du réseau, ou prendre un vase plus grand'], ['Eau à la valve', 'Membrane percée', 'Remplacer']],
   questions: ['Volume du ballon ?', 'Pression d\'eau ?', 'Le groupe coule-t-il à chaque chauffe ?'],
   argument: 'Plus d\'eau perdue au groupe de sécurité à chaque chauffe.' },
 
@@ -243,7 +243,7 @@ export default [
   compatible: ['Vannes avant et après', 'Clapet', 'Box domotique'],
   installation: ['Respecter le sens de la flèche', 'Vanne avant et après', 'Hors gel'],
   avec: ['Vannes', 'Raccords', 'Isolation antigel'],
-  pannes: [['Compteur qui tourne sans puisage', 'Fuite', 'Chercher la fuite'], ['Compteur gelé', 'Pas d\'isolation', 'Remplacer, isoler']],
+  pannes: [['Compteur qui tourne sans puisage', 'Fuite', 'Tout fermer, relever l\'index à quelques heures d\'écart, contrôler chasses d\'eau et groupe de sécurité'], ['Compteur gelé', 'Pas d\'isolation', 'Compteur général : prévenir le service des eaux, puis isoler la niche']],
   questions: ['Usage : répartition ou surveillance ?', 'Diamètre ?'],
   argument: 'Relever le compteur un soir et un matin : le meilleur détecteur de fuite gratuit.' },
 
@@ -264,12 +264,12 @@ export default [
   etapes: ['Un circulateur fait tourner l\'eau chaude dans une boucle', 'L\'eau revient au ballon et repart', 'Le robinet éloigné a de l\'eau chaude en quelques secondes', 'Une horloge ou une sonde limite le fonctionnement'],
   modeles: [['Bouclage avec circulateur', 'Réseau en boucle'], ['Cordon chauffant', 'Maintien en température électrique'], ['Pompe de bouclage sans retour', 'Vanne au point le plus éloigné']],
   carac: [['Température', '≥ 50 °C partout (légionelle)'], ['Circulateur', 'Sanitaire, en bronze ou inox'], ['Isolation', 'Indispensable']],
-  elements: [['Circulateur sanitaire', 'Laiton, bronze, inox'], ['Clapet anti-retour', 'Sens de circulation'], ['Horloge', 'Limite les pertes'], ['Isolation', 'Calorifuge']],
+  elements: [['Circulateur sanitaire', 'Pompe en bronze, laiton ou inox : jamais de fonte sur l\'eau potable'], ['Clapet anti-retour', 'Sens de circulation'], ['Horloge', 'Limite les pertes'], ['Isolation', 'Calorifuge']],
   choisir: ['Utile si le point le plus loin est à plus de 8 à 10 m', 'Circulateur sanitaire (pas en fonte)', 'Isolation et programmation'],
   compatible: ['Ballon avec piquage de retour', 'Chaudière avec ballon', 'Calorifuge'],
   installation: ['Isoler toute la boucle', 'Clapet anti-retour', 'Respecter les températures anti-légionelle'],
   avec: ['Circulateur sanitaire', 'Clapet', 'Calorifuge', 'Horloge'],
-  pannes: [['Eau chaude longue à venir', 'Circulateur arrêté', 'Vérifier l\'horloge'], ['Consommation forte', 'Boucle mal isolée', 'Calorifuger']],
+  pannes: [['Eau chaude longue à venir', 'Horloge du circulateur mal programmée', 'Vérifier l\'horloge'], ['Consommation forte', 'Boucle mal isolée', 'Calorifuger']],
   questions: ['Distance du ballon au point le plus loin ?', 'Type de production d\'eau chaude ?'],
   argument: 'De l\'eau chaude tout de suite, sans faire couler des litres d\'eau froide.' }
 ];

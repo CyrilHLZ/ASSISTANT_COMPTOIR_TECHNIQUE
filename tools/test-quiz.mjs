@@ -4,7 +4,7 @@ import path from 'path'; import { pathToFileURL } from 'url';
 const charger = f => import(pathToFileURL(path.resolve(f)).href);
 const { QCM, KITS } = await charger('src/quiz/banque.js');
 const { PRODUITS } = await charger('src/fonctionnement/produits.js');
-const { THEMES, TAILLE, candidats, tirer, juste, DOM } = await charger('src/quiz/generer.js');
+const { THEMES, TAILLE, candidats, tirer, juste, DOM, existe, JAMAIS, FAMILLES } = await charger('src/quiz/generer.js');
 
 const erreurs = [];
 const ids = new Set(PRODUITS.map(p => p.id)), themes = new Set(THEMES.map(([t]) => t));
@@ -52,6 +52,9 @@ for (const d of ['', ...Object.keys(DOM)]) for (const t of ['', ...themes]) {
   if (new Set(s.map(q => q.cle)).size !== s.length) erreurs.push(`Tirage ${d || 'tous'} / ${t || 'tout'} : question en double`);
 }
 for (const p of PRODUITS) if (!tirer({ fiche: p.id, n: 10 }).length) erreurs.push(`Fiche ${p.id} : aucune question`);
+// Les réglages faits à la main visent des fiches et des questions qui existent
+for (const k of Object.keys(JAMAIS)) if (!existe(k)) erreurs.push(`JAMAIS : question ${k} introuvable`);
+for (const f of FAMILLES) for (const id of f) if (!ids.has(id)) erreurs.push(`FAMILLES : fiche inconnue « ${id} »`);
 
 console.log(`${QCM.length} QCM écrits, ${KITS.length} assemblages, ${TAILLE.auto} questions fabriquées à partir des fiches (${TAILLE.total} en tout)`);
 console.log(Object.values(DOM).map(d => `  ${d.nom} : ${candidats({ dom: d.id }).length}`).join('\n'));

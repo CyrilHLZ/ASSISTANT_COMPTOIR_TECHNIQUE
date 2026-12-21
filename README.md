@@ -157,7 +157,13 @@ Deux sortes de questions :
 
 - **QCM à 4 choix** : écrits à la main dans `src/quiz/banque.js` (`QCM`), plus des questions fabriquées automatiquement
   à partir des fiches (`src/quiz/generer.js` : à quoi ça sert, quel produit correspond à la description, rôle d'un élément,
-  que faire devant une panne). Les mauvaises réponses sont prises dans le même domaine, en écartant les produits trop proches.
+  que faire devant une panne). Les mauvaises réponses sont prises dans le même domaine, en écartant :
+  - les fiches sœurs (`FAMILLES` : disjoncteur et disjoncteur différentiel, poêle et chaudière à granulés…) ;
+  - pour les pannes, les solutions qui disent la même chose que la bonne réponse, la cause ou le symptôme
+    (`CONCEPTS` : « changer la pile » et « remplacer la batterie », « resserrer » et « refaire la connexion »…),
+    les solutions passe-partout (« Vérifier la notice », « Nettoyer ou remplacer ») ;
+  - au cas par cas, les pièges qu'un pro pourrait défendre (`JAMAIS`, clé de la question → expression).
+  La fiche comparative « Protections » ne sert pas à fabriquer des questions (`HORS_QUIZ`).
 - **Assemblages** (`KITS` dans `banque.js`) : « Il faut quoi pour une installation complète ? », on coche tous les
   éléments nécessaires parmi une liste qui contient des intrus.
 
@@ -175,7 +181,8 @@ Ajouter une question :
 ```
 
 La bonne réponse est toujours écrite en premier : les choix sont mélangés à l'affichage.
-`npm run test:quiz` vérifie toute la banque (fiche existante, 4 choix différents, explications) et fabrique chaque question.
+`npm run test:quiz` vérifie toute la banque (fiche existante, 4 choix différents, explications), fabrique chaque question
+et contrôle que les fiches de `FAMILLES` et les questions de `JAMAIS` existent.
 
 ## Assistant IA (local, gratuit)
 

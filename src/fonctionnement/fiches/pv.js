@@ -1,19 +1,19 @@
 // Photovoltaïque et énergies renouvelables : fiches complètes
 export default [
-{ id: 'ondhybride', dom: 'pv', nom: 'Onduleur hybride', resume: 'Onduleur qui gère à la fois les panneaux, une batterie et le réseau : stocke le surplus et peut secourir la maison.',
+{ id: 'ondhybride', dom: 'pv', nom: 'Onduleur hybride', resume: 'Onduleur qui gère à la fois les panneaux, une batterie et le réseau : il pilote la charge de la batterie et peut secourir la maison.',
   etapes: ['Les panneaux produisent du courant continu', 'L\'onduleur alimente d\'abord la maison', 'Le surplus charge la batterie', 'Le soir, la batterie se décharge vers la maison', 'Avec une sortie secourue, il alimente des circuits en cas de coupure'],
   modeles: [['Hybride monophasé', 'Maison classique'], ['Hybride triphasé', 'Raccordement triphasé'], ['Avec sortie secours (backup / EPS)', 'Circuits prioritaires'], ['Couplage AC (à comparer)', 'Batterie ajoutée à une installation existante']],
   carac: [['Puissance', '3 à 10 kW'], ['Trackers MPPT', '1 à 3'], ['Tension batterie', 'Basse tension 48 V ou haute tension'], ['Compatibilité', 'Liste des batteries agréées']],
-  elements: [['MPPT', 'Optimise les panneaux'], ['Chargeur', 'Batterie'], ['Onduleur', 'Courant alternatif'], ['Commutateur', 'Secours']],
+  elements: [['MPPT', 'Suit le point de puissance maximale des panneaux'], ['Chargeur', 'Batterie'], ['Onduleur', 'Courant alternatif'], ['Commutateur', 'Secours']],
   choisir: ['Batterie compatible (liste du fabricant)', 'Sortie secours si besoin', 'Puissance selon les panneaux', 'Monophasé ou triphasé'],
   compatible: ['Batteries agréées par le fabricant', 'Compteur d\'énergie (pince ou Modbus)', 'Panneaux selon la tension'],
   installation: ['Protections DC et AC', 'Compteur au point de raccordement', 'Déclaration et raccordement au réseau'],
   avec: ['Batterie', 'Compteur d\'énergie', 'Coffret de protection', 'Câbles solaires'],
-  pannes: [['Batterie qui ne charge pas', 'Communication', 'Vérifier le câble de dialogue'], ['Pas de secours', 'Sortie non câblée', 'Câbler les circuits prioritaires']],
+  pannes: [['Batterie qui ne charge pas', 'Pas de communication entre l\'onduleur et la batterie (BMS)', 'Vérifier le câble de dialogue'], ['Pas de secours', 'Sortie secours (backup) non câblée', 'Câbler les circuits prioritaires']],
   questions: ['Batterie maintenant ou plus tard ?', 'Besoin de secours ?', 'Mono ou tri ?'],
   argument: 'Un seul appareil pour produire, stocker et secourir.' },
 
-{ id: 'optimiseur', dom: 'pv', nom: 'Optimiseur de puissance', resume: 'Boîtier fixé sous chaque panneau qui optimise sa production : l\'ombre sur un panneau ne pénalise plus toute la chaîne.',
+{ id: 'optimiseur', dom: 'pv', nom: 'Optimiseur de puissance', resume: 'Boîtier sous chaque panneau qui optimise sa production en courant continu, avant un onduleur central : l\'ombre sur un panneau ne pénalise plus la chaîne.',
   etapes: ['Chaque panneau a son optimiseur', 'L\'optimiseur trouve le meilleur point de fonctionnement du panneau', 'La chaîne n\'est plus limitée par le panneau le plus faible', 'Il permet un suivi panneau par panneau', 'Il peut couper la tension en cas d\'arrêt (sécurité)'],
   modeles: [['Optimiseur avec onduleur dédié', 'Système complet d\'une marque'], ['Optimiseur universel', 'Sur certains panneaux seulement'], ['Micro-onduleur (à comparer)', 'Convertit directement en alternatif']],
   carac: [['Puissance', 'Selon le panneau'], ['Tension d\'entrée', 'Plage du panneau'], ['Connecteurs', 'MC4']],
@@ -48,7 +48,7 @@ export default [
   compatible: ['Panneaux, onduleurs, optimiseurs'],
   installation: ['Sertir avec l\'outil prévu', 'Ne jamais déconnecter en charge', 'Fixer les câbles, pas dans l\'eau'],
   avec: ['Pince à sertir MC4', 'Clé de déconnexion', 'Colliers anti-UV'],
-  pannes: [['Échauffement d\'un connecteur', 'Mauvais sertissage ou marques mélangées', 'Refaire avec la même marque'], ['Défaut d\'isolement', 'Câble abîmé', 'Remplacer']],
+  pannes: [['Échauffement d\'un connecteur', 'Mauvais sertissage ou marques mélangées', 'Refaire avec deux connecteurs du même fabricant, sertis à la bonne pince'], ['Défaut d\'isolement', 'Câble abîmé', 'Remplacer']],
   questions: ['Longueur des câbles ?', 'Marque des connecteurs ?'],
   argument: 'La plupart des incendies PV viennent d\'un connecteur mal serti : on ne transige pas.' },
 
@@ -74,7 +74,7 @@ export default [
   compatible: ['Compteur communicant', 'Routeur, batterie', 'Programmateurs'],
   installation: ['Déclaration en mairie', 'Demande de raccordement', 'Attestation de conformité'],
   avec: ['Routeur solaire', 'Programmateur', 'Batterie'],
-  pannes: [['Peu d\'économies', 'Consommation la nuit', 'Décaler, routeur'], ['Pas de rémunération', 'Contrat non signé', 'Démarches']],
+  pannes: [['Peu d\'économies', 'Consommation la nuit', 'Décaler les usages en journée, ajouter un routeur solaire'], ['Pas de rémunération', 'Contrat non signé', 'Démarches']],
   questions: ['Consommation annuelle ?', 'Présence la journée ?', 'Vente du surplus ?'],
   argument: 'Le meilleur kWh, c\'est celui qu\'on produit et qu\'on consomme soi-même.' },
 

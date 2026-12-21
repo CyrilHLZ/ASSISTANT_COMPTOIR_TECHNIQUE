@@ -23,7 +23,7 @@ o('multimetre', 'Multimètre et pince ampèremétrique', 'Mesurent la tension, l
   compatible: ['Électricité, chauffage (sondes), automatismes'],
   installation: ['Vérifier les cordons', 'Ne jamais mesurer une tension en position ampère ou ohm'],
   avec: ['Cordons', 'Pinces crocodile', 'Thermocouple'],
-  pannes: [['Valeur fausse', 'Mauvais calibre ou pile', 'Vérifier'], ['Fusible interne grillé', 'Mesure de tension en position A', 'Changer le fusible']],
+  pannes: [['Valeur fausse', 'Mauvais calibre ou pile', 'Vérifier'], ['Fusible interne grillé', 'Mesure de tension en position A', 'Changer le fusible par un modèle identique, mesurer la tension sur la borne V']],
   questions: ['Électricien ou dépannage ?', 'Mesure de fuites ?'],
   argument: 'La pince de fuite trouve en quelques minutes ce qui fait sauter un différentiel.' }),
 
@@ -36,7 +36,7 @@ o('controleur', 'Contrôleur d\'installation (terre, isolement, différentiel)',
   compatible: ['Installations domestiques et tertiaires'],
   installation: ['Isolement : débrancher les appareils sensibles', 'Mesure de terre avec piquets bien espacés'],
   avec: ['Piquets', 'Cordons', 'Logiciel de rapport'],
-  pannes: [['Terre trop élevée', 'Piquet insuffisant ou terrain sec', 'Ajouter un piquet'], ['Isolement faible', 'Humidité, câble abîmé', 'Chercher le circuit']],
+  pannes: [['Résistance de terre trop élevée', 'Piquet insuffisant ou terrain sec', 'Ajouter un piquet'], ['Isolement faible', 'Humidité, câble abîmé', 'Isoler circuit par circuit pour trouver le défaut, puis sécher ou remplacer le câble']],
   questions: ['Contrôle avant mise en service ?', 'Différentiel qui saute ?'],
   argument: 'Mesurer, c\'est prouver que l\'installation protège vraiment.' }),
 
@@ -140,7 +140,7 @@ o('fixations', 'Chevilles et fixations', 'Fixer solidement selon le support : pl
   compatible: ['Vis du diamètre prévu'],
   installation: ['Dépoussiérer le trou', 'Respecter le diamètre et la profondeur'],
   avec: ['Forets', 'Vis', 'Pistolet à cartouche'],
-  pannes: [['Cheville qui tourne', 'Trou trop grand', 'Cheville plus grosse ou chimique'], ['Arrachement', 'Charge trop forte', 'Fixation plus forte']],
+  pannes: [['Cheville qui tourne', 'Trou trop grand', 'Cheville plus grosse ou chimique'], ['Arrachement', 'Charge trop forte', 'Fixation adaptée à la charge : cheville métallique, chimique ou support porteur']],
   questions: ['Quel support ?', 'Quel poids ?'],
   argument: 'Un ballon de 200 L plein pèse plus de 250 kg : la fixation n\'est pas un détail.' }),
 
@@ -153,7 +153,7 @@ o('silicone', 'Mastics, silicones et colles', 'Étanchéifier les joints et coll
   compatible: ['Pistolet à cartouche', 'Supports propres et secs'],
   installation: ['Support sec et propre', 'Lisser à l\'eau savonneuse'],
   avec: ['Pistolet', 'Spatule à joint', 'Nettoyant'],
-  pannes: [['Moisissures', 'Silicone non fongicide', 'Refaire en sanitaire'], ['Joint qui décolle', 'Support humide ou sale', 'Refaire']],
+  pannes: [['Moisissures', 'Silicone non fongicide', 'Refaire le joint au silicone sanitaire (fongicide)'], ['Joint qui décolle', 'Support humide ou sale', 'Refaire']],
   questions: ['Quel support ?', 'Zone humide ?', 'À peindre ?'],
   argument: 'Le bon mastic dans la salle de bain, c\'est un joint propre pendant des années.' })
 ];

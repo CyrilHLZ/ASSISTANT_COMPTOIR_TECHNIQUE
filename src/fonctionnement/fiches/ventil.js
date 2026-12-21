@@ -9,7 +9,7 @@ export default [
   compatible: ['Bouches autoréglables', 'Entrées d\'air en menuiserie', 'Commande 2 vitesses'],
   installation: ['Caisson dans les combles, suspendu', 'Gaines tendues, sans écrasement', 'Rejet en toiture, jamais dans les combles', 'Circuit dédié protégé à 2 A'],
   avec: ['Gaines', 'Bouches', 'Entrées d\'air', 'Sortie de toit', 'Commande'],
-  pannes: [['Condensation, moisissures', 'Débit insuffisant', 'Nettoyer les bouches, vérifier le caisson'], ['Bruit', 'Gaines non isolées, caisson posé', 'Suspendre, gaines isolées'], ['Moteur arrêté', 'Disjoncteur ou condensateur', 'Vérifier']],
+  pannes: [['Condensation, moisissures', 'Débit insuffisant', 'Nettoyer les bouches, vérifier le caisson'], ['Bruit', 'Gaines non isolées, caisson posé à même le plancher', 'Suspendre le caisson, poser des gaines isolées'], ['Moteur arrêté', 'Disjoncteur ou condensateur', 'Vérifier']],
   questions: ['Nombre de pièces humides ?', 'Combles accessibles ?', 'Remplacement ou neuf ?'],
   argument: 'Une VMC qui tourne, c\'est un logement sain et moins de chauffage gaspillé à cause de l\'humidité.' },
 
@@ -22,7 +22,7 @@ export default [
   compatible: ['Chaudière type VMC', 'Bouches spécifiques'],
   installation: ['Par un professionnel qualifié gaz', 'Tester la sécurité', 'Entretien annuel'],
   avec: ['Bouches', 'Pièces de rechange DSC'],
-  pannes: [['Chaudière qui se coupe', 'VMC arrêtée ou DSC', 'Vérifier le caisson'], ['Odeur de fumée', 'Défaut d\'extraction', 'Arrêter la chaudière, appeler un pro']],
+  pannes: [['Chaudière qui se coupe', 'VMC arrêtée ou DSC', 'Vérifier que le caisson tourne, faire contrôler le DSC par un pro (ne jamais le shunter)'], ['Odeur de fumée', 'Défaut d\'extraction', 'Arrêter la chaudière, aérer, appeler un pro']],
   questions: ['La chaudière est-elle raccordée à la VMC ?', 'Individuelle ou collective ?'],
   argument: 'Une VMC gaz ne se remplace jamais par une VMC classique : c\'est une question de sécurité.' },
 
@@ -30,12 +30,12 @@ export default [
   etapes: ['L\'entrée d\'air (menuiserie ou mur) laisse passer l\'air neuf', 'L\'air circule sous les portes (détalonnage)', 'La bouche d\'extraction aspire l\'air humide', 'Les modèles hygroréglables ouvrent selon l\'humidité'],
   modeles: [['Bouche autoréglable', 'Débit fixe'], ['Bouche hygroréglable', 'Débit selon l\'humidité'], ['Bouche cuisine temporisée', 'Grand débit pendant 30 min'], ['Entrée d\'air acoustique', 'Rue bruyante'], ['Bouche de soufflage', 'Double flux']],
   carac: [['Débit', 'En m³/h, par exemple module 30, 45'], ['Diamètre', '80, 125 mm'], ['Acoustique', 'Atténuation en dB']],
-  elements: [['Bouche', 'Grille et module'], ['Manchon', 'Fixation'], ['Entrée d\'air', 'Grille et capot extérieur']],
+  elements: [['Bouche', 'Dans les pièces humides, façade démontable pour le nettoyage'], ['Manchon', 'Fixation'], ['Entrée d\'air', 'Sur les menuiseries des pièces sèches, avec auvent extérieur']],
   choisir: ['Même type que la VMC (auto, hygro A, hygro B)', 'Débit selon la pièce', 'Acoustique côté rue'],
   compatible: ['VMC de la même gamme', 'Menuiseries avec mortaise'],
   installation: ['Bouches en haut, loin de la porte', 'Entrées d\'air dans les pièces de vie seulement', 'Portes détalonnées de 1 à 2 cm'],
   avec: ['Manchons', 'Gaines', 'Capots extérieurs'],
-  pannes: [['Peu d\'aspiration', 'Bouche encrassée', 'Nettoyer à l\'eau savonneuse'], ['Air froid', 'Entrée d\'air mal placée', 'Entrée acoustique ou hygro']],
+  pannes: [['Peu d\'aspiration', 'Bouche encrassée', 'Nettoyer à l\'eau savonneuse'], ['Air froid', 'Entrée d\'air mal placée', 'Reposer l\'entrée d\'air en partie haute de la menuiserie, loin du lit']],
   questions: ['Type de VMC ?', 'Pièce concernée ?', 'Rue bruyante ?'],
   argument: 'Une bouche nettoyée deux fois par an, c\'est une VMC qui fait son travail.' },
 
@@ -87,7 +87,7 @@ export default [
   compatible: ['Clim, PAC air/air, air/eau split', 'Goulottes'],
   installation: ['Évasement propre (dudgeonnière)', 'Serrage au couple', 'Tirage au vide', 'Frigoriste certifié'],
   avec: ['Goulotte', 'Câble de liaison', 'Évacuation condensats', 'Manchons'],
-  pannes: [['Perte de puissance', 'Fuite au flare', 'Refaire l\'évasement'], ['Givre sur les tubes', 'Isolation abîmée', 'Isoler']],
+  pannes: [['Perte de puissance', 'Fuite au raccord dudgeon', 'Frigoriste : refaire le dudgeon, tirer au vide, recharger'], ['Givre sur les tubes', 'Isolation abîmée', 'Isoler']],
   questions: ['Distance entre les unités ?', 'Diamètres de l\'appareil ?'],
   argument: 'Une liaison bien faite, c\'est une clim qui ne perd pas son fluide.' },
 
@@ -104,7 +104,7 @@ export default [
   questions: ['Clim ou chaudière ?', 'Hauteur à remonter ?', 'Pièce de nuit ?'],
   argument: 'Une pompe silencieuse et une alarme câblée : pas de dégât des eaux.' },
 
-{ id: 'deshumidificateur', dom: 'ventil', nom: 'Déshumidificateur', resume: 'Retire l\'humidité de l\'air en la condensant sur une surface froide.',
+{ id: 'deshumidificateur', dom: 'ventil', nom: 'Déshumidificateur', resume: 'Appareil mobile qui retire l\'humidité d\'une pièce et la récupère dans un bac.',
   etapes: ['Un ventilateur aspire l\'air humide', 'L\'air passe sur un évaporateur froid', 'L\'eau se condense et tombe dans un bac', 'L\'air sec est réchauffé et soufflé'],
   modeles: [['À compresseur', 'Efficace au-dessus de 15 °C'], ['À dessiccation', 'Efficace dans les pièces froides'], ['Absorbeur passif', 'Petits volumes']],
   carac: [['Capacité', 'En L/jour'], ['Réservoir', '2 à 6 L'], ['Hygrostat', 'Réglage de l\'humidité']],
@@ -113,7 +113,7 @@ export default [
   compatible: ['Tuyau d\'évacuation', 'Prise 230 V'],
   installation: ['Pièce fermée', 'Régler 50 à 60 %', 'Chercher la cause : ventilation, infiltration'],
   avec: ['Hygromètre', 'Tuyau'],
-  pannes: [['Ne récupère pas d\'eau', 'Pièce trop froide (compresseur)', 'Modèle à dessiccation'], ['S\'arrête', 'Bac plein', 'Vider ou évacuer']],
+  pannes: [['Ne récupère pas d\'eau', 'Pièce trop froide pour un modèle à compresseur', 'Modèle à dessiccation'], ['S\'arrête', 'Bac plein', 'Vider ou évacuer']],
   questions: ['Taille et température de la pièce ?', 'Cause de l\'humidité ?'],
   argument: 'Le déshumidificateur soulage, mais la vraie solution reste la ventilation.' },
 

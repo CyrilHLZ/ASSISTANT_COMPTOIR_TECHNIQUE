@@ -6,7 +6,7 @@ export default [
   elements: [['Commun', 'Borne marquée L ou C, souvent de couleur différente'], ['Navettes', 'Deux bornes reliées à l\'autre interrupteur'], ['Retour lampe', 'Part du commun du second interrupteur'], ['Mécanisme', 'Le même produit sert en simple allumage (commun + une navette)']],
   choisir: ['Va-et-vient : il sert aussi en simple allumage, c\'est le plus polyvalent', 'Même gamme que les prises du client (plaques non interchangeables entre marques)', 'Bornes automatiques : pose plus rapide', 'Voyant lumineux pour un couloir sombre', 'Au-delà de 2 points de commande : télérupteur ou interrupteur permutateur'],
   avec: ['Plaque de finition', 'Boîte d\'encastrement', 'Câble 1,5 mm²', 'Télérupteur'],
-  pannes: [['La lampe ne s\'allume que d\'un côté', 'Navette inversée avec le commun', 'Repérer le commun sur chaque interrupteur et recâbler'], ['Rien ne marche', 'Commun sans phase ou lampe HS', 'Vérifier la phase au commun du premier'], ['Ça grésille', 'Borne mal serrée', 'Resserrer ou changer le mécanisme']],
+  pannes: [['La lampe ne s\'allume que d\'un côté', 'Navette inversée avec le commun', 'Repérer le commun sur chaque interrupteur et recâbler'], ['Rien ne marche', 'Commun sans phase ou lampe HS', 'Vérifier la phase au commun du premier interrupteur, puis la lampe'], ['Ça grésille', 'Borne mal serrée', 'Couper, resserrer ou changer le mécanisme']],
   questions: ['Combien de points de commande pour cette lampe ?', 'Quelle gamme et quelle couleur d\'appareillage ?', 'Encastré ou en saillie ?'],
   argument: 'Deux navettes et deux communs : c\'est tout le secret, et au-delà de deux points on passe au télérupteur.' },
 
@@ -15,13 +15,13 @@ export default [
   elements: [['Socle', 'Partie électrique encastrée'], ['Éclips', 'Obturateurs de sécurité, obligatoires en logement'], ['Broche de terre', 'Protège en cas de défaut d\'isolement'], ['Griffes ou vis', 'Fixent le socle dans la boîte']],
   choisir: ['Toujours 2P+T avec éclips en logement', 'Bornes automatiques pour gagner du temps', 'Prise double ou triple précâblée pour le plan de travail ou le bureau', 'Prise USB à côté du lit et du canapé', 'Extérieur, garage : IP44 minimum, IP55 si exposée'],
   avec: ['Plaque de finition', 'Boîte d\'encastrement', 'Câble 2,5 mm²', 'Prise USB'],
-  pannes: [['La prise chauffe ou noircit', 'Borne mal serrée ou appareil trop puissant', 'Couper, remplacer la prise, vérifier la section'], ['Pas de courant', 'Disjoncteur déclenché ou fil sorti de la borne', 'Vérifier le tableau puis le serrage'], ['Le différentiel saute en branchant', 'Défaut de l\'appareil ou humidité', 'Tester l\'appareil sur une autre prise']],
+  pannes: [['La prise chauffe ou noircit', 'Borne mal serrée ou appareil trop puissant', 'Couper, remplacer la prise, vérifier la section ; appareil puissant sur un circuit dédié'], ['Pas de courant', 'Disjoncteur déclenché ou fil sorti de la borne', 'Vérifier le tableau puis le serrage'], ['Le différentiel saute en branchant', 'Défaut de l\'appareil ou humidité', 'Essayer l\'appareil sur une autre prise : s\'il fait encore sauter, c\'est lui']],
   questions: ['Combien de prises sur ce circuit ?', 'Pièce sèche, humide ou extérieur ?', 'Besoin d\'USB ou de prises multiples ?'],
   argument: 'Une prise bien serrée ne chauffe jamais : la plupart des prises brûlées viennent d\'une vis mal serrée.' },
 
 { id: 'tableau', dom: 'elec', nom: 'Tableau électrique', resume: 'Répartit le courant dans les circuits et regroupe toutes les protections du logement.',
   etapes: ['Le courant arrive du disjoncteur de branchement (500 mA)', 'Les interrupteurs différentiels 30 mA protègent les personnes, par groupes de circuits', 'Le peigne distribue le courant aux disjoncteurs de la rangée', 'Chaque disjoncteur protège un circuit selon la section de son câble', 'Les barrettes de neutre et de terre regroupent les retours'],
-  elements: [['Coffret', '1 à 4 rangées de 13 ou 18 modules'], ['Interrupteurs différentiels', 'Type AC ou type A selon les circuits'], ['Disjoncteurs', 'Un par circuit'], ['Barrette de terre', 'Raccorde tous les conducteurs de protection']],
+  elements: [['Coffret', '1 à 4 rangées de 13 ou 18 modules'], ['Interrupteurs différentiels', 'Type A au minimum (F ou B si un appareil l\'exige)'], ['Disjoncteurs', 'Un par circuit'], ['Barrette de terre', 'Raccorde tous les conducteurs de protection']],
   choisir: ['Compter les circuits et ajouter 20 % de place libre', 'Au moins 2 interrupteurs différentiels 30 mA ; type A pour plaque, lave-linge et borne de recharge', 'Tableau prééquipé : plus rapide et souvent moins cher', 'Même marque pour tous les modules (peignes compatibles)', 'Penser au parafoudre selon la commune et au coffret de communication à côté'],
   avec: ['Disjoncteurs divisionnaires', 'Peigne d\'alimentation', 'Parafoudre', 'Étiquettes de repérage', 'Bornier de terre'],
   pannes: [['Un différentiel saute sans raison', 'Défaut d\'isolement sur un des circuits', 'Couper les disjoncteurs un par un pour trouver le circuit'], ['Plus de place dans le tableau', 'Tableau trop petit', 'Ajouter une rangée ou un coffret'], ['Odeur de chaud au tableau', 'Peigne ou borne desserrés', 'Couper et faire resserrer par un pro']],
@@ -39,10 +39,10 @@ export default [
 
 { id: 'terre', dom: 'elec', nom: 'Prise de terre et liaisons équipotentielles', resume: 'Évacue un courant de défaut dans le sol pour que le différentiel coupe avant que quelqu\'un soit électrocuté.',
   etapes: ['Un piquet ou une boucle en fond de fouille est en contact avec le sol', 'Le conducteur de terre rejoint la barrette de mesure', 'La borne principale de terre relie le tableau et les canalisations métalliques', 'En cas de défaut sur un appareil, le courant part à la terre par le fil vert et jaune', 'Le différentiel voit la fuite et coupe'],
-  elements: [['Piquet de terre', 'Acier cuivré ou galvanisé, 1,5 à 2 m'], ['Barrette de mesure', 'Permet de mesurer la résistance de terre'], ['Liaison équipotentielle principale', 'Relie eau, gaz, chauffage à la terre'], ['Liaison salle de bain', 'Relie les éléments métalliques de la pièce d\'eau']],
+  elements: [['Piquet de terre', 'Acier cuivré ou galvanisé, 2 m au moins'], ['Barrette de mesure', 'Permet de mesurer la résistance de terre'], ['Liaison équipotentielle principale', 'Relie eau, gaz, chauffage à la terre'], ['Liaison salle de bain', 'Relie les éléments métalliques de la pièce d\'eau']],
   choisir: ['Neuf : boucle en fond de fouille ; rénovation : piquet', 'Conducteur cuivre de 25 mm² nu ou 16 mm² isolé', 'Résistance visée : 100 Ω maximum avec un disjoncteur de branchement 500 mA', 'Barrette de mesure accessible', 'Regard de visite pour le piquet'],
   avec: ['Piquet de terre', 'Câble de terre 16 ou 25 mm²', 'Barrette de mesure', 'Regard de terre', 'Colliers de liaison'],
-  pannes: [['Le différentiel ne saute jamais', 'Terre absente ou trop résistante', 'Mesurer et refaire la prise de terre'], ['Petite décharge en touchant un appareil', 'Défaut d\'isolement sans terre', 'Couper, faire vérifier l\'installation'], ['Résistance de terre trop haute', 'Sol sec ou piquet trop court', 'Ajouter des piquets reliés entre eux']],
+  pannes: [['Un appareil en défaut ne fait pas sauter le différentiel', 'Terre absente ou conducteur de protection coupé', 'Mesurer et refaire la prise de terre'], ['Petite décharge en touchant un appareil', 'Défaut d\'isolement sans terre', 'Couper, faire vérifier l\'installation'], ['Résistance de terre trop haute', 'Sol sec ou piquet trop court', 'Ajouter des piquets reliés entre eux']],
   questions: ['Maison neuve ou ancienne ?', 'Une mesure de terre a-t-elle été faite ?', 'Les canalisations métalliques sont-elles reliées ?'],
   argument: 'Sans bonne terre, le différentiel ne peut pas protéger : c\'est la base de toute installation sûre.' },
 
@@ -51,17 +51,17 @@ export default [
   elements: [['DTIo ou DTI', 'Point d\'arrivée de l\'opérateur'], ['Panneau de brassage', 'Reçoit les câbles des pièces'], ['Switch', 'Multiplie les sorties réseau'], ['Répartiteur TV', 'Partage le signal de l\'antenne']],
   choisir: ['Grade 2TV en standard, grade 3TV pour la fibre et le très haut débit', 'Une prise RJ45 par pièce principale au minimum (logement neuf)', 'Coffret assez grand pour loger la box', 'Prise de courant dans ou près du coffret', 'Switch gigabit'],
   avec: ['Câble grade 3', 'Prises RJ45', 'Switch', 'Cordons de brassage', 'Prise de courant'],
-  pannes: [['Une prise RJ45 ne marche pas', 'Connecteur mal serti ou mal brassé', 'Tester avec un testeur de câble'], ['Débit faible', 'Câble ou switch 100 Mbit/s', 'Switch gigabit, câble grade 3'], ['Pas de TV dans une pièce', 'Répartiteur ou prise TV', 'Vérifier le répartiteur et le câble coaxial']],
+  pannes: [['Une prise RJ45 ne marche pas', 'Connecteur mal serti ou mal brassé', 'Tester au testeur de câble, puis refaire le sertissage ou le brassage'], ['Débit faible', 'Câble ou switch 100 Mbit/s', 'Switch gigabit, câble grade 3'], ['Pas de TV dans une pièce', 'Répartiteur ou prise TV', 'Vérifier le répartiteur, le câble coaxial et la prise TV']],
   questions: ['Fibre arrivée ou prévue ?', 'Combien de pièces à câbler ?', 'TV par antenne ou par la box ?'],
   argument: 'Le câble RJ45 dans chaque pièce, c\'est un internet stable partout, là où le Wi-Fi s\'essouffle.' },
 
 /* ======================= CHAUFFAGE ======================= */
 { id: 'poele', dom: 'chauffage', nom: 'Poêle à granulés', resume: 'Brûle des granulés de bois amenés automatiquement depuis un réservoir, avec une régulation comme un chauffage central.',
   etapes: ['Une vis sans fin amène les granulés du réservoir au creuset', 'Une résistance allume les granulés au démarrage', 'Un ventilateur aspire l\'air de combustion et pousse les fumées vers le conduit', 'Un second ventilateur souffle l\'air chaud dans la pièce (ou c\'est un poêle étanche à convection)', 'La carte électronique dose granulés et air selon la température voulue'],
-  elements: [['Réservoir', '15 à 25 kg, 1 à 3 jours d\'autonomie'], ['Vis sans fin', 'Dosage des granulés'], ['Creuset', 'Lieu de la combustion'], ['Extracteur de fumées', 'Le poêle a besoin d\'électricité pour marcher']],
+  elements: [['Réservoir', '15 à 25 kg, 1 à 3 jours d\'autonomie'], ['Vis sans fin', 'Dosage des granulés'], ['Creuset', 'Lieu de la combustion'], ['Extracteur de fumées', 'Aspire les gaz brûlés et les envoie dans le conduit']],
   choisir: ['Puissance selon le volume et l\'isolation, sans surdimensionner', 'Étanche avec ventouse pour les maisons basse consommation', 'Label Flamme verte 7 étoiles', 'Programmation et pilotage à distance', 'Granulés certifiés (ENplus A1 ou équivalent)'],
   avec: ['Conduit de fumée ou ventouse', 'Granulés certifiés', 'Plaque de sol', 'Onduleur en cas de coupure', 'Aspirateur à cendres'],
-  pannes: [['Ne démarre pas', 'Creuset encrassé ou résistance HS', 'Nettoyer le creuset, vérifier la résistance'], ['Fumée dans la pièce', 'Conduit encrassé ou joint de porte', 'Ramonage, changer le joint'], ['S\'arrête en alarme', 'Réservoir vide ou granulés humides', 'Granulés de qualité, stockés au sec']],
+  pannes: [['Ne démarre pas', 'Creuset encrassé ou résistance HS', 'Nettoyer le creuset, vérifier la résistance'], ['Fumée dans la pièce', 'Conduit encrassé ou joint de porte', 'Ramonage, changer le joint'], ['S\'arrête en alarme', 'Réservoir vide ou granulés humides', 'Remplir le réservoir ; granulés certifiés stockés au sec']],
   questions: ['Surface et volume à chauffer ?', 'Conduit existant ou ventouse à créer ?', 'Maison très isolée ou ancienne ?'],
   argument: 'Le confort d\'un chauffage programmable avec le prix d\'un combustible bois : à condition de mettre de bons granulés.' },
 
@@ -70,7 +70,7 @@ export default [
   elements: [['Membrane', 'Sépare l\'eau et l\'air'], ['Précharge', 'Pression de l\'air, souvent 1 bar à 1,5 bar'], ['Valve', 'Pour regonfler (comme un pneu)'], ['Soupape 3 bar', 'Sécurité à côté']],
   choisir: ['Volume : environ 10 % du volume d\'eau de l\'installation (calcul fabricant)', 'Précharge adaptée à la hauteur du bâtiment', 'Vase sanitaire (blanc, alimentaire) ≠ vase chauffage (rouge)', 'Purgeur et soupape vérifiés en même temps'],
   avec: ['Soupape de sécurité 3 bar', 'Manomètre', 'Support mural et flexible', 'Pompe de gonflage'],
-  pannes: [['La pression monte vers 3 bar en chauffe', 'Vase dégonflé ou membrane percée', 'Vérifier la précharge circuit vidé, remplacer si de l\'eau sort de la valve'], ['Il faut remettre de l\'eau souvent', 'La soupape crache à chaque chauffe', 'Regonfler ou changer le vase'], ['Eau à la valve', 'Membrane percée', 'Remplacer le vase']],
+  pannes: [['La pression monte vers 3 bar en chauffe', 'Vase dégonflé ou membrane percée', 'Contrôler la précharge circuit vidangé ; changer le vase si de l\'eau sort de la valve'], ['Il faut remettre de l\'eau souvent', 'Vase dégonflé : la soupape crache à chaque chauffe', 'Regonfler ou changer le vase'], ['Eau à la valve', 'Membrane percée', 'Remplacer le vase']],
   questions: ['Combien de radiateurs ou de m² de plancher ?', 'La pression varie-t-elle beaucoup entre froid et chaud ?', 'Vase intégré à la chaudière ou séparé ?'],
   argument: 'Une pression qui fait le yoyo, c\'est presque toujours le vase : 10 minutes de contrôle évitent une soupape qui fuit.' },
 
@@ -79,7 +79,7 @@ export default [
   elements: [['Corps de vanne', '3 voies, laiton ou fonte'], ['Moteur', '230 V, 3 points ou 0-10 V'], ['Sonde de départ', 'Mesure l\'eau envoyée'], ['Régulateur', 'Applique la loi d\'eau']],
   choisir: ['Diamètre et Kvs selon le débit du circuit', 'Moteur compatible avec la régulation (3 points ou 0-10 V)', 'Kit hydraulique prémonté pour gagner du temps', 'Thermostat de sécurité sur un plancher chauffant'],
   avec: ['Moteur de vanne', 'Sonde de départ', 'Circulateur', 'Thermostat de sécurité plancher'],
-  pannes: [['Plancher trop chaud ou froid', 'Moteur bloqué ou mal réglé', 'Passer en manuel, vérifier le moteur'], ['Vanne grippée', 'Calcaire ou boues', 'Débloquer, désembouer le circuit'], ['Bruit de cliquetis', 'Moteur qui chasse', 'Revoir les réglages de la régulation']],
+  pannes: [['Plancher trop chaud ou froid', 'Moteur bloqué ou mal réglé', 'Passer en manuel, vérifier le moteur'], ['Vanne grippée', 'Calcaire ou boues', 'Débloquer, désembouer le circuit'], ['Bruit de cliquetis', 'Moteur qui chasse', 'Adapter le temps de course et la sensibilité du régulateur']],
   questions: ['Pour quel circuit : plancher, radiateurs ?', 'Quelle régulation pilote la vanne ?', 'Diamètre des tubes ?'],
   argument: 'La vanne 3 voies, c\'est ce qui permet au plancher de chauffer doux même quand la chaudière chauffe fort.' },
 
@@ -88,7 +88,7 @@ export default [
   elements: [['Corps', 'Transparent ou laiton'], ['Aimant', 'Capte la magnétite'], ['Vanne de vidange', 'Purge des boues'], ['Raccords', 'Avec vannes d\'isolement']],
   choisir: ['Sur le retour, juste avant la chaudière ou la PAC', 'Diamètre du circuit (20/27 ou 26/34)', 'Montage horizontal ou vertical selon le modèle', 'Avec désembouage préalable sur un vieux circuit'],
   avec: ['Désembouant', 'Inhibiteur de corrosion', 'Vannes d\'isolement', 'Pot à boues'],
-  pannes: [['Radiateurs froids en bas', 'Boues accumulées', 'Désembouer puis poser le filtre'], ['Filtre vite plein', 'Circuit très encrassé', 'Nettoyer plus souvent, inhibiteur'], ['Fuite au couvercle', 'Joint usé', 'Changer le joint']],
+  pannes: [['Radiateurs froids en bas', 'Boues accumulées', 'Désembouer puis poser le filtre'], ['Filtre vite plein', 'Circuit très encrassé', 'Désembouer tout le circuit, puis ajouter un inhibiteur'], ['Fuite au couvercle', 'Joint usé', 'Changer le joint']],
   questions: ['Âge du circuit et des radiateurs ?', 'Nouvelle chaudière ou PAC ?', 'Radiateurs froids en bas ?'],
   argument: 'Une nouvelle chaudière sur un circuit sale s\'abîme vite : le filtre et l\'inhibiteur protègent l\'investissement.' },
 
@@ -98,7 +98,7 @@ export default [
   elements: [['Moteur', 'Centrifuge (gaine longue) ou hélicoïde (mur)'], ['Clapet anti-retour', 'Évite l\'air froid qui rentre'], ['Hygrostat', 'Démarre selon l\'humidité'], ['Temporisation', 'Continue après extinction']],
   choisir: ['Débit : environ 5 à 8 fois le volume de la pièce par heure', 'Hygro ou temporisé pour la salle de bain', 'TBTS 12 V ou classe II selon le volume de la salle de bain', 'Silencieux (dB) pour un WC près d\'une chambre', 'Une VMC si plusieurs pièces humides'],
   avec: ['Gaine souple', 'Grille extérieure', 'Clapet anti-retour', 'Interrupteur'],
-  pannes: [['Buée qui reste', 'Débit trop faible ou gaine trop longue', 'Modèle plus puissant, gaine plus courte'], ['Bruit', 'Roulement usé ou fixation', 'Remplacer, poser des silentblocs'], ['Ne démarre pas', 'Hygrostat mal réglé', 'Régler le seuil']],
+  pannes: [['Buée qui reste', 'Extracteur sous-dimensionné ou gaine trop longue', 'Modèle plus puissant, gaine plus courte'], ['Bruit', 'Roulement usé ou fixation', 'Remplacer, poser des silentblocs'], ['Ne démarre pas', 'Hygrostat mal réglé', 'Régler le seuil']],
   questions: ['Volume de la pièce ?', 'Sortie par le mur, le plafond, le toit ?', 'Douche proche de l\'appareil ?'],
   argument: 'Une salle de bain sans buée, c\'est zéro moisissure : l\'extracteur hygro le fait tout seul.' },
 
@@ -107,14 +107,14 @@ export default [
   elements: [['Caisson', 'Dans les combles'], ['Filtre', 'À changer une à deux fois par an'], ['Préchauffage', 'Résistance électrique'], ['Bouche d\'insufflation', 'Au plafond du couloir ou du séjour']],
   choisir: ['Logement humide avec condensation sur les vitres', 'Volume du logement et nombre de bouches', 'Filtre adapté aux allergiques', 'Pas en remplacement d\'une VMC sans avis (réglementation en neuf)'],
   avec: ['Filtres de rechange', 'Gaine isolée', 'Bouche d\'insufflation', 'Grilles d\'évacuation'],
-  pannes: [['Air froid soufflé', 'Préchauffage coupé ou réglé bas', 'Vérifier le réglage'], ['Bruit', 'Débit trop fort', 'Baisser la vitesse'], ['Toujours de la condensation', 'Filtre bouché', 'Changer le filtre']],
+  pannes: [['Air froid soufflé', 'Préchauffage coupé ou réglé bas', 'Remettre le préchauffage en marche et relever sa consigne'], ['Bruit', 'Débit trop fort', 'Baisser la vitesse'], ['Toujours de la condensation', 'Filtre bouché', 'Changer le filtre']],
   questions: ['Condensation sur les vitres, moisissures ?', 'Accès aux combles ?', 'Allergies dans la famille ?'],
   argument: 'Insuffler de l\'air propre, c\'est chasser l\'humidité et assainir l\'air en même temps.' },
 
 /* ======================= PLOMBERIE ======================= */
 { id: 'chasse', dom: 'plomb', nom: 'Mécanisme de chasse d\'eau', resume: 'Remplit le réservoir du WC (robinet flotteur) et le vide d\'un coup (mécanisme de chasse).',
   etapes: ['Le robinet flotteur remplit le réservoir', 'Le flotteur monte avec l\'eau et ferme l\'arrivée au bon niveau', 'L\'appui sur le bouton lève la soupape', 'L\'eau tombe dans la cuvette : 3 litres ou 6 litres avec la double commande', 'La soupape retombe et le remplissage recommence'],
-  elements: [['Robinet flotteur', 'Arrivée latérale ou par le bas'], ['Mécanisme de chasse', 'Soupape et joint'], ['Trop-plein', 'Évite le débordement'], ['Double commande', '3 / 6 litres']],
+  elements: [['Robinet flotteur', 'Arrivée latérale ou par le bas'], ['Mécanisme de chasse', 'Soupape et joint'], ['Trop-plein', 'Renvoie le surplus dans la cuvette si le robinet ne coupe plus'], ['Double commande', '3 / 6 litres']],
   choisir: ['Arrivée d\'eau latérale ou par le bas', 'Diamètre de la soupape et hauteur du réservoir', 'Mécanisme universel ou de la marque du WC', 'Double commande pour économiser l\'eau'],
   avec: ['Robinet d\'arrêt', 'Flexible', 'Joints', 'Détartrant'],
   pannes: [['L\'eau coule en permanence', 'Joint de soupape entartré ou usé', 'Changer le joint ou le mécanisme'], ['Le réservoir ne se remplit plus', 'Robinet flotteur bouché', 'Nettoyer ou changer le robinet flotteur'], ['Chasse faible', 'Niveau d\'eau trop bas', 'Régler le flotteur']],
@@ -126,7 +126,7 @@ export default [
   elements: [['Châssis', 'Réglable en hauteur'], ['Réservoir encastré', 'Accessible par la plaque'], ['Tiges de fixation', 'Portent la cuvette'], ['Plaque de commande', 'Mécanique ou pneumatique']],
   choisir: ['Autoportant si le mur n\'est pas porteur', 'Hauteur de cuvette réglable (confort, PMR)', 'Plaque et bâti de la même marque', 'Pack bâti + cuvette + plaque pour simplifier', 'Cuvette sans bride'],
   avec: ['Cuvette suspendue', 'Plaque de commande', 'Plaques de plâtre hydro', 'Manchon d\'évacuation', 'Isolation phonique'],
-  pannes: [['L\'eau coule en continu', 'Joint de soupape', 'Accès par la plaque de commande, changer le joint'], ['Cuvette qui bouge', 'Écrous desserrés', 'Resserrer les tiges'], ['Plaque qui ne déclenche plus', 'Tringle mal réglée', 'Régler la longueur']],
+  pannes: [['L\'eau coule en continu', 'Joint de soupape', 'Accès par la plaque de commande, changer le joint'], ['Cuvette qui bouge', 'Écrous desserrés', 'Resserrer les écrous des tiges'], ['Plaque qui ne déclenche plus', 'Tringle mal réglée', 'Régler la longueur']],
   questions: ['Mur porteur ou cloison ?', 'Évacuation existante et son diamètre ?', 'Hauteur souhaitée ?'],
   argument: 'Le WC suspendu se nettoie en un geste et gagne de la place : le bâti est garanti des années.' },
 
@@ -135,7 +135,7 @@ export default [
   elements: [['Pompe', 'Centrifuge multicellulaire'], ['Réservoir à membrane', '20 à 100 litres'], ['Pressostat', 'Seuils de démarrage et d\'arrêt'], ['Clapet anti-retour', 'Garde l\'amorçage']],
   choisir: ['Débit selon les points d\'eau ouverts en même temps', 'Hauteur et longueur d\'aspiration (8 m maximum en aspiration)', 'Variateur de vitesse pour une pression stable', 'Protection contre la marche à sec', 'Disconnecteur si raccordé au réseau public'],
   avec: ['Réservoir à membrane', 'Clapet crépine', 'Flexibles anti-vibration', 'Filtre', 'Manomètre'],
-  pannes: [['La pompe démarre sans arrêt', 'Réservoir dégonflé', 'Regonfler la membrane'], ['Pas de pression', 'Désamorcée ou crépine bouchée', 'Réamorcer, nettoyer la crépine'], ['Bruit fort', 'Cavitation : aspiration trop longue', 'Raccourcir l\'aspiration']],
+  pannes: [['La pompe démarre à chaque verre d\'eau', 'Réservoir dégonflé', 'Regonfler le réservoir côté air, changer la vessie si percée'], ['Pas de pression', 'Désamorcée ou crépine bouchée', 'Réamorcer, nettoyer la crépine et le clapet de pied'], ['Bruit fort', 'Cavitation (aspiration trop longue)', 'Raccourcir l\'aspiration']],
   questions: ['Eau du réseau, puits ou cuve ?', 'Profondeur de l\'eau ?', 'Combien de robinets à la fois ?'],
   argument: 'Une pression stable au robinet, c\'est un réservoir bien gonflé et une pompe bien choisie.' },
 
@@ -144,7 +144,7 @@ export default [
   elements: [['Filtre', 'Feuilles et débris'], ['Cuve', '300 litres à 10 m³'], ['Pompe', 'Immergée ou de surface'], ['Disconnexion', 'Évite que l\'eau de pluie rentre dans l\'eau potable']],
   choisir: ['Volume selon la toiture et l\'usage', 'Enterrée pour gros volumes, hors sol pour l\'arrosage', 'Réseau d\'eau de pluie séparé et repéré dans la maison', 'Aucune connexion directe avec l\'eau potable'],
   avec: ['Collecteur filtrant', 'Pompe', 'Kit de trop-plein', 'Étiquettes « eau non potable »'],
-  pannes: [['Eau qui sent mauvais', 'Débris dans la cuve', 'Nettoyer le filtre et la cuve'], ['Pompe qui tourne à vide', 'Cuve vide', 'Protection marche à sec'], ['Cuve qui déborde', 'Trop-plein bouché', 'Dégager le trop-plein']],
+  pannes: [['Eau qui sent mauvais', 'Débris dans la cuve', 'Nettoyer le filtre et la cuve'], ['Pompe qui tourne à vide', 'Cuve vide', 'Protection marche à sec'], ['Cuve qui déborde', 'Trop-plein bouché', 'Déboucher le trop-plein et vérifier son exutoire']],
   questions: ['Surface de toiture ?', 'Arrosage seul ou usage dans la maison ?', 'Place pour enterrer ?'],
   argument: 'L\'eau du ciel est gratuite : bien filtrée, elle arrose et remplit les WC sans toucher au compteur.' },
 
@@ -153,7 +153,7 @@ export default [
   elements: [['Bol', 'Transparent pour voir l\'encrassement'], ['Cartouche', 'Lavable ou jetable, 20 à 100 µm'], ['Tête', 'Avec raccords et parfois by-pass'], ['Purge', 'Rinçage du tamis']],
   choisir: ['Après le compteur et le clapet, avant le réducteur', 'Cartouche 90 à 100 µm pour les impuretés', 'Modèle autonettoyant pour éviter de changer les cartouches', 'Diamètre de la canalisation'],
   avec: ['Cartouches de rechange', 'Réducteur de pression', 'Clé de bol', 'Vannes'],
-  pannes: [['Pression qui baisse', 'Cartouche encrassée', 'Changer la cartouche'], ['Fuite au bol', 'Joint mal en place', 'Remettre ou changer le joint'], ['Bol fendu', 'Coup de bélier ou gel', 'Remplacer le bol']],
+  pannes: [['Pression qui baisse', 'Cartouche encrassée', 'Nettoyer ou changer la cartouche'], ['Fuite au bol', 'Joint mal en place', 'Remettre ou changer le joint'], ['Bol fendu', 'Coup de bélier ou gel', 'Remplacer le bol, puis protéger du gel ou poser un antibélier']],
   questions: ['Eau de ville ou de puits ?', 'Diamètre de l\'arrivée ?', 'Problème de sable, de rouille ?'],
   argument: 'Le filtre à l\'arrivée, c\'est le premier rempart qui protège tous les robinets et appareils de la maison.' },
 
@@ -170,10 +170,10 @@ export default [
 
 { id: 'detco', dom: 'secu', nom: 'Détecteur de monoxyde de carbone', resume: 'Sonne quand le CO, gaz invisible et mortel, s\'accumule près d\'une chaudière, d\'un poêle ou d\'une cheminée.',
   etapes: ['Une cellule électrochimique réagit au monoxyde de carbone', 'Le détecteur mesure la concentration et la durée', 'Au-delà d\'un seuil, il déclenche une alarme sonore forte', 'Plus la concentration est haute, plus l\'alarme est rapide', 'On aère, on sort et on appelle les secours'],
-  elements: [['Cellule électrochimique', 'Durée de vie 7 à 10 ans'], ['Sirène', '85 dB'], ['Bouton test', 'Vérifie le fonctionnement'], ['Affichage', 'Concentration sur certains modèles']],
+  elements: [['Cellule électrochimique', 'Mesure le CO ; durée de vie 7 à 10 ans'], ['Sirène', '85 dB'], ['Bouton test', 'Vérifie le fonctionnement'], ['Affichage', 'Concentration sur certains modèles']],
   choisir: ['Norme EN 50291', 'Un par pièce avec un appareil à combustion, et près des chambres', 'Pile scellée 10 ans', 'Ne remplace pas le détecteur de fumée (DAAF)'],
   avec: ['Détecteur de fumée', 'Entretien de la chaudière', 'Ramonage'],
-  pannes: [['Bip régulier', 'Pile faible ou fin de vie', 'Remplacer le détecteur'], ['Alarme', 'Présence de CO', 'Sortir, aérer, appeler le 18 ou le 112'], ['Pas de son au test', 'Détecteur HS', 'Remplacer']],
+  pannes: [['Bip régulier', 'Fin de vie (cellule et pile scellées, 7 à 10 ans)', 'Remplacer le détecteur complet (pile scellée)'], ['Alarme', 'Présence de CO', 'Aérer, arrêter les appareils à combustion, sortir, appeler le 18 ou le 112'], ['Pas de son au test', 'Détecteur HS', 'Remplacer']],
   questions: ['Chaudière, poêle, cheminée dans le logement ?', 'Où dorment les occupants ?', 'Entretien annuel fait ?'],
   argument: 'Le CO ne se voit pas et ne se sent pas : seul un détecteur peut prévenir.' },
 
@@ -183,7 +183,7 @@ export default [
   elements: [['Moteur tubulaire', 'Couple en Nm selon le poids du tablier'], ['Fins de course', 'Mécaniques ou électroniques'], ['Tablier', 'Lames PVC ou alu'], ['Commande', 'Inverseur filaire ou radio']],
   choisir: ['Couple selon la taille et le poids du tablier', 'Diamètre du tube (40, 50, 60 mm)', 'Radio pour éviter de passer des fils', 'Centralisation et programmation horaire', 'Manœuvre de secours si coupure'],
   avec: ['Inverseur', 'Télécommande', 'Box domotique', 'Supports et adaptateurs'],
-  pannes: [['Le volet s\'arrête trop tôt', 'Fins de course déréglés', 'Régler les fins de course'], ['Le moteur grogne sans tourner', 'Condensateur ou moteur HS', 'Changer le moteur'], ['Ne répond plus à la télécommande', 'Pile ou appairage', 'Changer la pile, réappairer']],
+  pannes: [['Le volet s\'arrête trop tôt', 'Fins de course déréglées', 'Régler les fins de course'], ['Le moteur grogne sans tourner', 'Condensateur ou moteur HS', 'Changer le condensateur s\'il est accessible, sinon le moteur'], ['Ne répond plus à la télécommande', 'Pile ou appairage', 'Changer la pile, réappairer']],
   questions: ['Dimensions et matière du volet ?', 'Diamètre du tube existant ?', 'Commande filaire ou radio, centralisée ?'],
   argument: 'Motoriser un volet existant prend une demi-journée et change le quotidien.' }
 ];

@@ -9,7 +9,7 @@ export default [
   compatible: ['Centrale d\'alarme', 'Transmetteur'],
   installation: ['En hauteur et visible', 'Câbler l\'autoprotection', 'Tester avec les voisins prévenus'],
   avec: ['Piles', 'Batterie 12 V', 'Câble alarme'],
-  pannes: [['Déclenchement intempestif', 'Autoprotection ou pile faible', 'Vérifier le capot, les piles'], ['Pas de son', 'Pile HS', 'Remplacer']],
+  pannes: [['Déclenchement intempestif', 'Autoprotection ou pile faible', 'Passer en mode maintenance, vérifier la fermeture du capot, changer les piles'], ['Pas de son', 'Pile HS', 'Remplacer']],
   questions: ['Quelle centrale ?', 'Filaire ou radio ?'],
   argument: 'Une sirène visible dissuade avant même l\'intrusion.' },
 
@@ -17,7 +17,7 @@ export default [
   etapes: ['Le contact d\'ouverture : un aimant face à un capteur, l\'ouverture déclenche', 'Le détecteur infrarouge repère la chaleur d\'un corps qui bouge', 'Le bris de vitre écoute la fréquence du verre cassé', 'Chaque capteur envoie l\'info à la centrale'],
   modeles: [['Contact d\'ouverture (magnétique)', 'Portes, fenêtres'], ['Infrarouge passif (IRP)', 'Volume'], ['Animaux tolérés', 'Jusqu\'à un certain poids'], ['Double technologie', 'Infrarouge + hyperfréquence, moins de fausses alarmes'], ['Avec caméra', 'Lever de doute']],
   carac: [['Portée', '8 à 15 m'], ['Angle', '90 à 110°'], ['Autonomie', '2 à 5 ans']],
-  elements: [['Capteur', 'Aimant ou infrarouge'], ['Lentille', 'Zones de détection'], ['Émetteur', 'Radio ou filaire']],
+  elements: [['Capteur', 'Aimant (ouverture), infrarouge (mouvement), micro ou choc (bris de vitre)'], ['Lentille', 'Zones de détection'], ['Émetteur', 'Radio ou filaire']],
   choisir: ['Même protocole que la centrale', 'Animaux : modèle adapté', 'Périmétrique (ouvertures) + volumétrique'],
   compatible: ['Centrale d\'alarme de la marque'],
   installation: ['Détecteur dans un angle, à 2,2 m', 'Pas face à une fenêtre ou un radiateur', 'Aimant aligné avec le capteur'],
@@ -48,7 +48,7 @@ export default [
   compatible: ['Contrôle d\'accès, visiophone', 'Alimentation secourue', 'Bouton de sortie, bris de glace'],
   installation: ['Diode de roue libre si nécessaire', 'Bouton de sortie et bris de glace pour la ventouse', 'Alignement précis'],
   avec: ['Alimentation', 'Bouton de sortie', 'Bris de glace', 'Ferme-porte'],
-  pannes: [['Ne déverrouille pas', 'Tension insuffisante', 'Contrôler l\'alimentation'], ['Porte qui ne tient pas', 'Mauvais alignement', 'Régler la contre-plaque']],
+  pannes: [['Ne déverrouille pas', 'Tension insuffisante', 'Mesurer la tension aux bornes de la gâche (12/24 V) et la section du câble'], ['Porte qui ne tient pas', 'Mauvais alignement', 'Régler la contre-plaque']],
   questions: ['Issue de secours ?', 'Porte bois, métal, vitrée ?', 'Tension disponible ?'],
   argument: 'La ventouse s\'ouvre en cas de coupure : la sécurité des personnes d\'abord.' },
 
@@ -61,7 +61,7 @@ export default [
   compatible: ['Caméras IP, bornes Wi-Fi, téléphones IP'],
   installation: ['Câbles de 100 m maximum', 'Onduleur UPS pour garder l\'enregistrement', 'Ventilé'],
   avec: ['Câble Cat 6', 'Connecteurs RJ45', 'Onduleur UPS'],
-  pannes: [['Caméra qui redémarre', 'Budget PoE dépassé', 'Switch plus puissant'], ['Pas d\'image', 'Câble trop long ou mal serti', 'Tester le câble']],
+  pannes: [['Caméra qui redémarre', 'Budget PoE dépassé', 'Switch au budget PoE (W) plus élevé'], ['Pas d\'image', 'Câble trop long ou mal serti', 'Tester le câble, resertir les RJ45 ou raccourcir sous 100 m']],
   questions: ['Nombre de caméras ?', 'Distances ?', 'Caméras motorisées ?'],
   argument: 'Un seul câble par caméra pour l\'image et l\'alimentation.' },
 
@@ -74,7 +74,7 @@ export default [
   compatible: ['Box domotique, assistants vocaux', 'Objets du même protocole'],
   installation: ['Commencer par les objets sur secteur', 'Box au centre de la maison', 'Nommer les objets'],
   avec: ['Box', 'Répéteurs', 'Prises connectées'],
-  pannes: [['Objet qui se déconnecte', 'Portée', 'Ajouter un répéteur'], ['Objet non reconnu', 'Protocole différent', 'Vérifier la compatibilité']],
+  pannes: [['Objet qui se déconnecte', 'Portée', 'Ajouter un répéteur'], ['Objet non reconnu', 'Protocole différent', 'Choisir un objet du même protocole ou ajouter une passerelle compatible']],
   questions: ['Box existante ?', 'Assistant vocal utilisé ?'],
   argument: 'Le bon protocole dès le début, c\'est une maison connectée qui ne devient pas un casse-tête.' },
 
@@ -100,7 +100,7 @@ export default [
   compatible: ['Télécommandes et box du protocole', 'Inverseur filaire'],
   installation: ['Fixation dans un support solide', 'Câble extérieur adapté', 'Régler les fins de course'],
   avec: ['Capteur vent', 'Télécommande', 'Câble extérieur'],
-  pannes: [['Ne se replie pas', 'Moteur thermique en protection', 'Attendre le refroidissement'], ['S\'arrête au mauvais endroit', 'Fins de course', 'Régler']],
+  pannes: [['Ne se replie pas', 'Moteur en sécurité thermique (surchauffe)', 'Attendre le refroidissement'], ['S\'arrête au mauvais endroit', 'Fins de course', 'Régler']],
   questions: ['Dimensions ?', 'Exposition au vent ?', 'Commande souhaitée ?'],
   argument: 'Le capteur vent replie le store tout seul : la toile est protégée même en votre absence.' },
 
