@@ -42,7 +42,7 @@ n('classes', 'Classes électriques I, II, III', 'Comment un appareil protège co
   choisir: ['Salle de bain volume 1 : appareils classe III (TBTS 12 V) le plus souvent', 'Volume 2 : classe II ou classe I selon l\'appareil et la norme', 'Raccorder la terre même si l\'appareil est classe II sur une boîte qui la prévoit (ne pas la couper)'],
   compatible: ['Luminaires, radiateurs, appareils ménagers'],
   installation: ['Classe I : toujours raccorder le vert-jaune', 'Classe II : ne pas raccorder la terre sur l\'appareil, isoler le fil'],
-  pannes: [['Appareil classe I sans terre', 'Risque d\'électrocution', 'Raccorder la terre'], ['Transformateur non sécurité en TBTS', 'Protection non garantie', 'Transformateur de sécurité']],
+  pannes: [['Appareil classe I sans terre', 'Risque d\'électrocution', 'Relier la borne de terre de l\'appareil au conducteur vert-jaune de l\'installation'], ['Transformateur non sécurité en TBTS', 'Protection non garantie', 'Alimenter la TBTS par un transformateur de sécurité (norme EN 61558-2-6)']],
   questions: ['Dans quelle pièce ?', 'Terre disponible ?'],
   argument: 'Classe I = la terre, classe II = la double isolation, classe III = la très basse tension.' }),
 
@@ -90,7 +90,7 @@ n('monotri', 'Monophasé, triphasé et puissance', 'Comprendre les deux types de
   choisir: ['Équilibrer les charges sur les trois phases en tri', 'Vérifier la puissance de l\'abonnement avant une PAC ou une borne', 'Délesteur pour éviter de monter l\'abonnement'],
   compatible: ['Disjoncteurs tétrapolaires, contacteurs, PAC, bornes'],
   installation: ['Repérage des phases', 'Équilibrage des circuits'],
-  pannes: [['Phases déséquilibrées', 'Le disjoncteur de branchement saute', 'Rééquilibrer'], ['Abonnement trop faible', 'Coupures', 'Délestage ou augmentation']],
+  pannes: [['Phases déséquilibrées', 'Le disjoncteur de branchement saute', 'Répartir les gros appareils monophasés sur les trois phases du tableau'], ['Abonnement trop faible', 'Coupures', 'Poser un délesteur ou demander au fournisseur une puissance souscrite supérieure']],
   questions: ['Mono ou tri ?', 'Puissance souscrite ?'],
   argument: 'Watts = volts × ampères : la formule qui répond à la moitié des questions du comptoir.' }),
 
@@ -102,7 +102,7 @@ n('dtu60', 'DTU 60.1 et 60.11 : plomberie sanitaire', 'Les règles de l\'art pou
   choisir: ['Suivre la notice du fabricant de tubes et raccords', 'Réducteur de pression au-delà de 3 bar', 'Vérifier la version en vigueur des DTU'],
   compatible: ['Tubes, raccords, appareils sanitaires'],
   installation: ['Accessibilité des raccords mécaniques', 'Protection contre le gel', 'Dilatation'],
-  pannes: [['Diamètre trop petit', 'Débit faible au point le plus loin', 'Passer au diamètre supérieur (calcul DTU 60.11)'], ['Pente insuffisante', 'Engorgement', 'Reprendre la pente']],
+  pannes: [['Diamètre trop petit', 'Débit faible au point le plus loin', 'Passer au diamètre supérieur (calcul DTU 60.11)'], ['Pente insuffisante', 'Engorgement', 'Reprendre la pente des évacuations entre 1 et 3 cm par mètre']],
   questions: ['Combien d\'appareils ?', 'Pression du réseau ?'],
   argument: 'Le DTU, c\'est ce que l\'assureur regardera en cas de sinistre.' }),
 
@@ -114,7 +114,7 @@ n('dtu6514', 'DTU 65.14 : plancher chauffant hydraulique', 'Les règles de pose 
   choisir: ['Étude thermique pour le pas et les boucles', 'Revêtement de sol compatible (résistance thermique)', 'Régulation adaptée'],
   compatible: ['PAC, chaudière à condensation', 'Collecteurs, vannes mélangeuses'],
   installation: ['Essai en pression', 'Mise en chauffe progressive', 'Pas de raccord dans la chape'],
-  pannes: [['Mise en chauffe trop rapide', 'Chape fissurée', 'Montée progressive'], ['Revêtement trop isolant', 'Pièce froide', 'Revêtement compatible']],
+  pannes: [['Mise en chauffe trop rapide', 'Chape fissurée', 'Attendre le séchage de la chape puis monter l\'eau par paliers sur plusieurs jours'], ['Revêtement trop isolant', 'Pièce froide', 'Choisir un revêtement marqué compatible plancher chauffant, peu isolant']],
   questions: ['Neuf ou rénovation ?', 'Revêtement prévu ?', 'Générateur ?'],
   argument: 'Une chaleur douce et invisible, à condition de respecter les règles de pose.' }),
 
@@ -126,7 +126,7 @@ n('fgaz', 'Réglementation F-Gaz et attestation de capacité', 'La réglementati
   choisir: ['Vendre un appareil split : vérifier que le client a un installateur certifié', 'Préférer les fluides à faible PRG (R32, R290)'],
   compatible: ['Clim, PAC, chauffe-eau thermodynamiques split'],
   installation: ['Mise en service par un professionnel certifié'],
-  pannes: [['Pose par un non-certifié', 'Garantie perdue, illégal', 'Faire poser par une entreprise titulaire de l\'attestation de capacité'], ['Pas de fiche d\'intervention', 'Pas de traçabilité', 'L\'exiger']],
+  pannes: [['Pose par un non-certifié', 'Garantie perdue, illégal', 'Faire poser par une entreprise titulaire de l\'attestation de capacité'], ['Pas de fiche d\'intervention', 'Pas de traçabilité', 'Exiger la fiche d\'intervention signée à chaque manipulation de fluide frigorigène']],
   questions: ['Le client a-t-il un installateur certifié ?'],
   argument: 'Un split posé par un pro certifié, c\'est la garantie du fabricant conservée.' }),
 
@@ -138,7 +138,7 @@ n('re2020', 'RE2020 et rénovation énergétique', 'La réglementation des bâti
   choisir: ['Neuf : PAC, chauffe-eau thermodynamique, VMC performante', 'Rénovation : isoler avant de changer le générateur', 'Vérifier les aides en vigueur et l\'exigence RGE'],
   compatible: ['PAC, CET, VMC hygro B ou double flux, poêles'],
   installation: ['Étude thermique', 'Test d\'étanchéité à l\'air en neuf'],
-  pannes: [['Générateur avant isolation', 'Surdimensionnement', 'Isoler d\'abord'], ['Installateur non RGE', 'Pas d\'aides', 'Vérifier que l\'installateur est RGE (annuaire France Rénov\')']],
+  pannes: [['Générateur avant isolation', 'Surdimensionnement', 'Isoler d\'abord le logement, puis choisir le générateur sur les besoins réduits'], ['Installateur non RGE', 'Pas d\'aides', 'Vérifier que l\'installateur est RGE (annuaire France Rénov\')']],
   questions: ['Neuf ou rénovation ?', 'Aides envisagées ?'],
   argument: 'Isoler, ventiler, puis chauffer avec du renouvelable : dans cet ordre.' }),
 
@@ -162,7 +162,7 @@ n('filetages', 'Filetages et compatibilité des raccords', 'Pouces gaz, filetage
   choisir: ['Mesurer le diamètre extérieur du filet mâle et comparer au tableau', 'Ne pas mélanger G et R sans raccord prévu', 'Réductions et mamelons pour adapter'],
   compatible: ['Robinetterie, vannes, raccords laiton, flexibles'],
   installation: ['Joint plat sur G', 'Téflon ou filasse sur R', 'Ne pas forcer'],
-  pannes: [['Confusion 15/21 = 15 mm', 'Mauvaise pièce', 'Mesurer le Ø extérieur du filetage mâle (≈ 21 mm)'], ['Téflon sur un raccord à joint plat', 'Fuite', 'Juste le joint']],
+  pannes: [['Confusion 15/21 = 15 mm', 'Mauvaise pièce', 'Mesurer le Ø extérieur du filetage mâle (≈ 21 mm)'], ['Téflon sur un raccord à joint plat', 'Fuite', 'Retirer le téflon et étancher uniquement par un joint plat neuf bien placé']],
   questions: ['Mâle ou femelle ?', 'Diamètre mesuré ?', 'Joint plat ou conique ?'],
   argument: 'Le 15/21, c\'est du 1/2" : environ 21 mm à l\'extérieur du filetage mâle.' }),
 
@@ -186,7 +186,7 @@ n('dimchauffage', 'Dimensionner un chauffage', 'Estimer la puissance nécessaire
   choisir: ['Méthode rapide pour un radiateur', 'Bilan thermique pour un générateur', 'Ne pas surdimensionner une PAC'],
   compatible: ['Radiateurs, PAC, chaudières, poêles'],
   installation: ['Exemple : 20 m² × 2,5 m = 50 m³ × 40 W ≈ 2 000 W'],
-  pannes: [['PAC surdimensionnée', 'Cycles courts, usure', 'Bilan thermique'], ['Radiateur sous-dimensionné en basse température', 'Pièce froide', 'Choisir le radiateur sur sa puissance à la température d\'eau réelle, pas à ΔT 50']],
+  pannes: [['PAC surdimensionnée', 'Cycles courts, usure', 'Calculer les déperditions pièce par pièce avant de choisir la puissance de la PAC'], ['Radiateur sous-dimensionné en basse température', 'Pièce froide', 'Choisir le radiateur sur sa puissance à la température d\'eau réelle, pas à ΔT 50']],
   questions: ['Surface et hauteur ?', 'Isolation ?', 'Région ?'],
   argument: 'Volume × coefficient pour un radiateur ; bilan thermique pour une PAC.' }),
 
@@ -198,7 +198,7 @@ n('debitpression', 'Débit et pression d\'eau', 'La pression pousse l\'eau, le d
   choisir: ['Mesurer avant de vendre un surpresseur ou un mitigeur', 'Vérifier les mousseurs et filtres avant tout'],
   compatible: ['Réducteur, surpresseur, mitigeurs, chauffe-eau'],
   installation: ['Mesurer la pression robinets fermés (statique) et ouverts (dynamique)'],
-  pannes: [['Faible débit pris pour un manque de pression', 'Mauvais achat', 'Mesurer les deux'], ['Pression trop forte', 'Coups de bélier, groupe de sécurité qui coule', 'Réducteur']],
+  pannes: [['Faible débit pris pour un manque de pression', 'Surpresseur acheté alors que le tube est bouché ou trop petit', 'Mesurer la pression au manomètre et le débit au seau chronométré avant d\'acheter'], ['Pression trop forte', 'Coups de bélier, groupe de sécurité qui coule', 'Poser un réducteur de pression après le compteur, réglé autour de 3 bar']],
   questions: ['Pression mesurée ?', 'Débit au robinet ?', 'Problème partout ou à un seul endroit ?'],
   argument: 'Mesurer avant de vendre : un mousseur entartré ne se règle pas avec un surpresseur.' }),
 
@@ -210,7 +210,7 @@ n('schemaselec', 'Lire un schéma électrique', 'Les symboles et conventions pou
   choisir: ['Commencer par l\'alimentation', 'Suivre un circuit à la fois', 'Lire la commande puis la puissance'],
   compatible: ['Contacteurs, relais, télérupteurs, automatismes'],
   installation: ['Repérer les fils', 'Vérifier les bornes sur l\'appareil réel'],
-  pannes: [['Confondre NO et NF', 'Fonctionnement inversé', 'Vérifier les repères 13-14 / 21-22'], ['Neutre coupé au lieu de la phase', 'Danger', 'Toujours couper la phase']],
+  pannes: [['Confondre NO et NF', 'Fonctionnement inversé', 'Lire le repère des bornes : finissant par 3-4 = NO, par 1-2 = NF'], ['Neutre coupé au lieu de la phase', 'Danger', 'Toujours couper la phase']],
   questions: ['Quel schéma a-t-il ?', 'Quels appareils ?'],
   argument: 'Un schéma se lit comme un chemin : de l\'alimentation jusqu\'à l\'appareil.' })
 ];

@@ -10,7 +10,7 @@ o('vat', 'Vérificateur d\'absence de tension (VAT)', 'Le seul appareil autoris�
   compatible: ['Toutes interventions électriques BT'],
   installation: ['Procédure : vérifier, mesurer, revérifier', 'Gants et écran selon l\'habilitation'],
   avec: ['Piles', 'Cadenas de consignation', 'Gants isolants'],
-  pannes: [['Indication douteuse', 'Pile faible', 'Changer les piles, autotest'], ['Pointe abîmée', 'Usure', 'Remplacer l\'appareil']],
+  pannes: [['Indication douteuse', 'Pile faible', 'Changer les piles, autotest'], ['Pointe abîmée', 'Usure', 'Retirer le VAT du service et le remplacer par un modèle conforme EN 61243-3']],
   questions: ['Usage pro ou particulier ?', 'Tension maximale ?'],
   argument: 'Le VAT n\'est pas un outil de confort : c\'est la sécurité de base avant toute intervention.' }),
 
@@ -23,7 +23,7 @@ o('multimetre', 'Multimètre et pince ampèremétrique', 'Mesurent la tension, l
   compatible: ['Électricité, chauffage (sondes), automatismes'],
   installation: ['Vérifier les cordons', 'Ne jamais mesurer une tension en position ampère ou ohm'],
   avec: ['Cordons', 'Pinces crocodile', 'Thermocouple'],
-  pannes: [['Valeur fausse', 'Mauvais calibre ou pile', 'Vérifier'], ['Fusible interne grillé', 'Mesure de tension en position A', 'Changer le fusible par un modèle identique, mesurer la tension sur la borne V']],
+  pannes: [['Valeur fausse', 'Mauvais calibre ou pile', 'Choisir la bonne fonction et le bon calibre, changer la pile si le symbole s\'affiche'], ['Fusible interne grillé', 'Mesure de tension en position A', 'Changer le fusible par un modèle identique, mesurer la tension sur la borne V']],
   questions: ['Électricien ou dépannage ?', 'Mesure de fuites ?'],
   argument: 'La pince de fuite trouve en quelques minutes ce qui fait sauter un différentiel.' }),
 
@@ -36,7 +36,7 @@ o('controleur', 'Contrôleur d\'installation (terre, isolement, différentiel)',
   compatible: ['Installations domestiques et tertiaires'],
   installation: ['Isolement : débrancher les appareils sensibles', 'Mesure de terre avec piquets bien espacés'],
   avec: ['Piquets', 'Cordons', 'Logiciel de rapport'],
-  pannes: [['Résistance de terre trop élevée', 'Piquet insuffisant ou terrain sec', 'Ajouter un piquet'], ['Isolement faible', 'Humidité, câble abîmé', 'Isoler circuit par circuit pour trouver le défaut, puis sécher ou remplacer le câble']],
+  pannes: [['Résistance de terre trop élevée', 'Piquet insuffisant ou terrain sec', 'Enfoncer un piquet plus long ou ajouter des piquets reliés et espacés, puis remesurer'], ['Isolement faible', 'Humidité, câble abîmé', 'Isoler circuit par circuit pour trouver le défaut, puis sécher ou remplacer le câble']],
   questions: ['Contrôle avant mise en service ?', 'Différentiel qui saute ?'],
   argument: 'Mesurer, c\'est prouver que l\'installation protège vraiment.' }),
 
@@ -49,7 +49,7 @@ o('pincesertir', 'Pinces à sertir et à dénuder', 'Préparent et raccordent le
   compatible: ['Embouts, cosses, connecteurs RJ45, MC4'],
   installation: ['Bonne longueur de dénudage', 'Tirer sur le câble pour contrôler'],
   avec: ['Embouts', 'Cosses', 'Gaines thermo'],
-  pannes: [['Embout qui ressort', 'Mauvais profil', 'Bonne pince'], ['Brins coupés', 'Dénudage trop fort', 'Régler']],
+  pannes: [['Embout qui ressort', 'Mauvais profil', 'Sertir avec une pince à profil carré ou trapèze adaptée à la section de l\'embout'], ['Brins coupés', 'Dénudage trop fort', 'Régler la pince à dénuder sur la bonne section et recouper la partie abîmée']],
   questions: ['Quels câbles ?', 'Quels embouts ?'],
   argument: 'Un raccord bien serti, c\'est un échauffement de moins dans le tableau.' }),
 
@@ -62,7 +62,7 @@ o('outilsplomb', 'Coupe-tube, cintreuse et ébavureur', 'Les outils de base pour
   compatible: ['Tubes cuivre, multicouche, PER'],
   installation: ['Coupe droite', 'Toujours ébavurer'],
   avec: ['Molettes de rechange', 'Ressorts'],
-  pannes: [['Fuite au raccord', 'Tube mal coupé', 'Recouper'], ['Tube écrasé', 'Mauvaise forme de cintreuse', 'Bonne forme']],
+  pannes: [['Fuite au raccord', 'Tube mal coupé', 'Recouper le tube d\'équerre au coupe-tube et l\'ébavurer avant de refaire le raccord'], ['Tube écrasé', 'Mauvaise forme de cintreuse', 'Remplacer le tronçon et cintrer avec la forme au diamètre exact du tube']],
   questions: ['Quels tubes et diamètres ?'],
   argument: 'Une coupe droite et ébavurée, c\'est la moitié de l\'étanchéité.' }),
 
@@ -75,7 +75,7 @@ o('chalumeau', 'Chalumeau et brasure', 'Chauffe le cuivre pour assembler les tub
   compatible: ['Cuivre, laiton', 'Flux adapté'],
   installation: ['Écran de protection et extincteur', 'Permis feu en entreprise', 'Ventiler'],
   avec: ['Brasure', 'Flux', 'Écran', 'Paille de fer'],
-  pannes: [['Brasure qui ne prend pas', 'Mauvais décapage', 'Recommencer'], ['Flamme instable', 'Buse encrassée', 'Nettoyer']],
+  pannes: [['Brasure qui ne prend pas', 'Mauvais décapage', 'Poncer le cuivre jusqu\'au brillant, décaper puis chauffer le raccord, pas la baguette'], ['Flamme instable', 'Buse encrassée', 'Fermer le gaz, laisser refroidir, nettoyer la buse à l\'aiguille ou la changer']],
   questions: ['Sanitaire, gaz ou froid ?'],
   argument: 'Un raccord bien chauffé et bien décapé dure toute la vie de l\'installation.' }),
 
@@ -88,7 +88,7 @@ o('perfo', 'Perforateur, visseuse et scie cloche', 'Percer, visser et faire des 
   compatible: ['Forets SDS, scies cloches, embouts'],
   installation: ['Détecter les câbles et tuyaux avant de percer', 'Lunettes et protection auditive'],
   avec: ['Forets', 'Embouts', 'Batteries', 'Détecteur'],
-  pannes: [['Ne frappe plus', 'Graisse ou usure', 'SAV'], ['Batterie qui ne tient plus', 'Usure', 'Remplacer']],
+  pannes: [['Ne frappe plus', 'Graisse sèche ou pièces de frappe usées', 'Confier le perforateur au SAV pour regraissage et changement des pièces usées'], ['Batterie qui ne tient plus', 'Usure', 'Remplacer la batterie par une d\'origine, même tension et même gamme d\'outils']],
   questions: ['Quels matériaux ?', 'Batteries déjà possédées ?'],
   argument: 'Une seule plateforme de batteries pour tous les outils, c\'est plus pratique et plus économique.' }),
 
@@ -101,7 +101,7 @@ o('detecteurmat', 'Détecteur de matériaux et caméra thermique', 'Trouver ce q
   compatible: ['Électricité, plomberie, chauffage, isolation'],
   installation: ['Calibrer sur le mur', 'Comparer avec les plans'],
   avec: ['Piles', 'Application'],
-  pannes: [['Fausse détection', 'Mauvais calibrage', 'Recalibrer']],
+  pannes: [['Fausse détection', 'Mauvais calibrage', 'Recalibrer le détecteur sur une zone vide du mur, puis refaire le balayage']],
   questions: ['Percer ou diagnostiquer ?'],
   argument: 'Trouver la fuite ou le câble sans casser tout le mur.' }),
 
@@ -114,7 +114,7 @@ o('outilsfroid', 'Manifold, pompe à vide et détecteur de fuite', 'Outillage du
   compatible: ['Clim, PAC, chambres froides'],
   installation: ['Réservé aux titulaires de l\'attestation de capacité'],
   avec: ['Flexibles', 'Huile de pompe', 'Balance de charge', 'Dudgeonnière'],
-  pannes: [['Vide qui ne tient pas', 'Fuite', 'Rechercher'], ['Pompe faible', 'Huile usée', 'Vidanger l\'huile']],
+  pannes: [['Vide qui ne tient pas', 'Fuite', 'Resserrer les flexibles, puis mettre le circuit sous azote et chercher la fuite au savon'], ['Pompe faible', 'Huile usée', 'Vidanger la pompe encore chaude et refaire le plein d\'huile neuve pour pompe à vide']],
   questions: ['Frigoriste certifié ?', 'Quels fluides ?'],
   argument: 'Un vide bien fait, c\'est une clim qui dure.' }),
 
@@ -127,7 +127,7 @@ o('etancheite', 'Téflon, filasse, pâte et colle d\'étanchéité', 'Rendent é
   compatible: ['Raccords filetés laiton, acier'],
   installation: ['Sens du serrage', 'Pas de surplus dans le tube', 'Pas de téflon sur un raccord à joint'],
   avec: ['Joints plats', 'Pâte', 'Clés'],
-  pannes: [['Fuite au filetage', 'Produit inadapté ou mal posé', 'Refaire'], ['Raccord fendu', 'Trop de produit et serrage excessif', 'Remplacer']],
+  pannes: [['Fuite au filetage', 'Produit inadapté ou mal posé', 'Démonter, nettoyer le filetage, refaire avec le bon produit posé dans le sens du vissage'], ['Raccord fendu', 'Trop de produit et serrage excessif', 'Remplacer le raccord, mettre moins de produit et serrer sans forcer']],
   questions: ['Eau, chauffage ou gaz ?', 'Filetage conique ou cylindrique ?'],
   argument: 'Le bon produit pour le bon filetage : c\'est une fuite de moins à reprendre.' }),
 
@@ -153,7 +153,7 @@ o('silicone', 'Mastics, silicones et colles', 'Étanchéifier les joints et coll
   compatible: ['Pistolet à cartouche', 'Supports propres et secs'],
   installation: ['Support sec et propre', 'Lisser à l\'eau savonneuse'],
   avec: ['Pistolet', 'Spatule à joint', 'Nettoyant'],
-  pannes: [['Moisissures', 'Silicone non fongicide', 'Refaire le joint au silicone sanitaire (fongicide)'], ['Joint qui décolle', 'Support humide ou sale', 'Refaire']],
+  pannes: [['Moisissures', 'Silicone non fongicide', 'Refaire le joint au silicone sanitaire (fongicide)'], ['Joint qui décolle', 'Support humide ou sale', 'Retirer le joint, nettoyer et dégraisser à l\'alcool, laisser sécher puis refaire']],
   questions: ['Quel support ?', 'Zone humide ?', 'À peindre ?'],
   argument: 'Le bon mastic dans la salle de bain, c\'est un joint propre pendant des années.' })
 ];

@@ -51,7 +51,7 @@ const BASE = [
   elements: [['Bobine', 'Commandée par le contact du compteur'], ['Contacts de puissance', '20 ou 25 A'], ['Commutateur', 'Auto / Marche forcée / Arrêt']],
   choisir: ['Calibre 20 ou 25 A selon le chauffe-eau', 'Avec commutateur 3 positions', 'Bobine 230 V standard'],
   avec: ['Disjoncteur 20 A', 'Câble 2,5 mm²', 'Routeur solaire si panneaux'],
-  pannes: [['Plus d\'eau chaude', 'Commutateur sur Arrêt ou contacteur HS', 'Vérifier la position, forcer en Marche pour tester'], ['Chauffe en journée', 'Commutateur resté sur Marche forcée', 'Remettre sur Auto']],
+  pannes: [['Plus d\'eau chaude', 'Commutateur sur Arrêt ou contacteur HS', 'Vérifier la position, forcer en Marche pour tester'], ['Chauffe en journée', 'Commutateur resté sur Marche forcée', 'Remettre le commutateur du contacteur sur Auto pour chauffer en heures creuses']],
   questions: ['Le commutateur est sur quelle position ?', 'Avez-vous changé d\'abonnement récemment ?'],
   argument: 'Il fait chauffer l\'eau quand le kWh est le moins cher.' },
 
@@ -88,7 +88,7 @@ const BASE = [
   elements: [['Évaporateur', 'Batterie à ailettes de l\'unité extérieure'], ['Compresseur inverter', 'Adapte sa vitesse au besoin'], ['Condenseur', 'Échangeur fluide / eau'], ['Détendeur', 'Fait chuter pression et température'], ['Module hydraulique', 'Circulateur, vase, soupape, appoint']],
   choisir: ['Température d\'eau : basse température (plancher, radiateurs BT) ou haute (radiateurs anciens)', 'Puissance par étude thermique ; repère 50 à 100 W/m² selon l\'isolation', 'Monobloc (pas de fluide à manipuler) ou bi-bloc', 'Fluide : R290 sur les PAC ≤ 12 kW neuves à partir de 2027', 'Mono ou triphasé selon la puissance'],
   avec: ['Différentiel type F', 'Câble U-1000 R2V', 'Interrupteur-sectionneur', 'Plots anti-vibratiles, support', 'Filtre magnétique / pot à boues', 'Vase d\'expansion, ballon tampon si demandé'],
-  pannes: [['Unité extérieure couverte de givre, puis vapeur et eau', 'Dégivrage automatique (normal)', 'Laisser dégivrer, vérifier l\'écoulement'], ['Code erreur débit', 'Filtre encrassé, air dans le circuit', 'Nettoyer le filtre, purger'], ['Chauffe mal par grand froid', 'PAC sous-dimensionnée ou appoint désactivé dans les réglages', 'Vérifier l\'appoint et la loi d\'eau']],
+  pannes: [['Unité extérieure couverte de givre, puis vapeur et eau', 'Dégivrage automatique (normal)', 'Laisser dégivrer, vérifier l\'écoulement'], ['Code erreur débit', 'Filtre encrassé, air dans le circuit', 'Nettoyer le filtre, purger'], ['Chauffe mal par grand froid', 'PAC sous-dimensionnée ou appoint désactivé dans les réglages', 'Activer l\'appoint dans les réglages, sinon faire vérifier le dimensionnement de la PAC']],
   questions: ['Surface, isolation, émetteurs ?', 'Mono ou tri, abonnement ?', 'Production d\'eau chaude voulue ?', 'Emplacement de l\'unité extérieure (bruit, voisins) ?'],
   argument: '1 kWh électrique donne 3 à 4 kWh de chaleur : jusqu\'à 3 à 4 fois moins de consommation qu\'un chauffage électrique direct.' },
 
@@ -106,7 +106,7 @@ const BASE = [
   elements: [['PAC sur le dessus', 'Compresseur, évaporateur, ventilateur'], ['Cuve', '200 à 300 L en général'], ['Résistance d\'appoint', 'Stéatite le plus souvent'], ['Anode', 'Magnésium ou ACI']],
   choisir: ['Air ambiant : local non chauffé d\'au moins 20 m³ (garage, cellier)', 'Air extérieur ou gainé si le local est petit', 'Capacité selon le foyer : 200 L (3-4 pers.), 270 L (4-5 pers.)', 'Alimentation électrique permanente (pas seulement heures creuses selon notice)'],
   avec: ['Groupe de sécurité 7 bar', 'Siphon', 'Raccords diélectriques', 'Gaines si air extérieur', 'Évacuation des condensats'],
-  pannes: [['Bruyant', 'Ventilateur ou plots', 'Vérifier les plots anti-vibratiles et le ventilateur'], ['Eau tiède', 'Local trop froid, filtre encrassé', 'Nettoyer le filtre, mode appoint'], ['Fuite d\'eau sous l\'appareil', 'Condensats non évacués', 'Raccorder l\'évacuation']],
+  pannes: [['Bruyant', 'Ventilateur ou plots', 'Vérifier les plots anti-vibratiles et le ventilateur'], ['Eau tiède', 'Local trop froid, filtre encrassé', 'Nettoyer le filtre, mode appoint'], ['Fuite d\'eau sous l\'appareil', 'Condensats non évacués', 'Déboucher le tuyau de condensats et le raccorder à une évacuation avec siphon']],
   questions: ['Où sera-t-il installé, quel volume de local ?', 'Combien de personnes ?', 'Panneaux solaires ?'],
   argument: 'Même service que le cumulus, pour 2 à 3 fois moins d\'électricité.' },
 
@@ -127,7 +127,7 @@ const BASE = [
   elements: [['Tubes PER ou multicouche', 'En boucles, noyés dans la chape'], ['Collecteur', 'Avec débitmètres de réglage'], ['Isolant et bande périphérique', 'Sous la chape et le long des murs'], ['Têtes électrothermiques', 'Pilotage par pièce']],
   choisir: ['Pas de pose selon les besoins', 'Une boucle par pièce, longueur limitée (repère 100 à 120 m)', 'Thermostat par pièce', 'Revêtement compatible (résistance thermique)'],
   avec: ['Collecteur équipé', 'Isolant', 'Thermostats', 'Vanne mélangeuse si chaudière haute température'],
-  pannes: [['Une pièce froide', 'Boucle fermée, débit mal réglé, tête HS', 'Régler les débitmètres, tester la tête'], ['Lent à réagir', 'Inertie normale', 'Programmer à l\'avance']],
+  pannes: [['Une pièce froide', 'Boucle fermée, débit mal réglé, tête HS', 'Régler les débitmètres, tester la tête'], ['Lent à réagir', 'Inertie normale', 'Anticiper la programmation de plusieurs heures et réduire l\'abaissement de nuit']],
   questions: ['Neuf ou rénovation ?', 'Quel générateur ?', 'Revêtement de sol ?'],
   argument: 'L\'émetteur idéal d\'une PAC : eau basse température, donc meilleur rendement.' },
 
@@ -136,7 +136,7 @@ const BASE = [
   elements: [['Sonde', 'Dans le thermostat ou déportée'], ['Sortie', 'Contact sec, OpenTherm, fil pilote'], ['Liaison', 'Filaire ou radio'], ['Passerelle', 'Pour le pilotage à distance']],
   choisir: ['Compatible avec le générateur (contact sec, OpenTherm, bus fabricant)', 'Filaire ou radio selon les travaux', 'Pose dans la pièce de vie, loin des sources de chaleur', 'Sonde extérieure pour une régulation fine'],
   avec: ['Piles', 'Passerelle', 'Têtes thermostatiques connectées'],
-  pannes: [['La chaudière ne démarre pas', 'Piles vides ou liaison radio perdue', 'Changer les piles, réappairer'], ['Température faussée', 'Mal placé (soleil, cheminée)', 'Déplacer']],
+  pannes: [['La chaudière ne démarre pas', 'Piles vides ou liaison radio perdue', 'Changer les piles, réappairer'], ['Température faussée', 'Mal placé (soleil, cheminée)', 'Reposer le thermostat sur un mur intérieur, loin du soleil et des sources de chaleur']],
   questions: ['Quel générateur et quelle marque ?', 'Fils existants vers la chaudière ?', 'Pilotage à distance souhaité ?'],
   argument: 'Baisser d\'1 °C, c\'est environ 7 % de chauffage en moins.' },
 
@@ -145,7 +145,7 @@ const BASE = [
   elements: [['Corps de robinet', 'Droit ou équerre, sur le radiateur'], ['Tête', 'Bulbe sensible, graduée de * à 5'], ['Adaptateur', 'Permet de monter une tête d\'une autre marque sur le corps']],
   choisir: ['Corps + tête de marques compatibles (sinon adaptateur)', 'Pas de tête thermostatique dans la pièce du thermostat d\'ambiance', 'Tête connectée pour programmer pièce par pièce'],
   avec: ['Adaptateurs', 'Té de réglage', 'Équilibrage du réseau'],
-  pannes: [['Radiateur froid', 'Pointeau grippé après l\'été', 'Déposer la tête et débloquer la tige du pointeau'], ['Chauffe tout le temps', 'Tête HS', 'Changer la tête']],
+  pannes: [['Radiateur froid', 'Pointeau grippé après l\'été', 'Déposer la tête et débloquer la tige du pointeau'], ['Chauffe tout le temps', 'Tête thermostatique HS ou bloquée ouverte', 'Remplacer la tête thermostatique par un modèle compatible avec le corps du robinet']],
   questions: ['Marque du corps de robinet ?', 'Radiateur droit ou équerre ?'],
   argument: 'Chaque pièce à la bonne température, sans travaux.' },
 
@@ -158,7 +158,7 @@ const BASE = [
   compatible: ['Raccords union 1" ou 1"1/2', 'Commande par la chaudière ou un thermostat', 'Vannes d\'isolement'],
   installation: ['Axe du moteur toujours horizontal', 'Flèche du corps dans le sens de l\'eau', 'Entre deux vannes d\'isolement', 'Joints neufs à chaque remplacement', 'Purger l\'installation après la pose'],
   avec: ['Joints fibre', 'Vannes d\'isolement', 'Filtre magnétique', 'Câble d\'alimentation'],
-  pannes: [['Radiateurs froids, circulateur chaud', 'Circulateur bloqué (boues)', 'Débloquer ou remplacer, désembouer'], ['Bruit de cascade', 'Air dans le circuit', 'Purger'], ['Ne démarre pas', 'Pas d\'alimentation ou condensateur', 'Vérifier l\'alimentation et la commande, puis changer le condensateur, sinon le circulateur']],
+  pannes: [['Radiateurs froids, circulateur chaud', 'Circulateur bloqué (boues)', 'Débloquer ou remplacer, désembouer'], ['Bruit de cascade', 'Air dans le circuit', 'Purger les radiateurs et le circulateur, puis refaire la pression à froid (1 à 1,5 bar)'], ['Ne démarre pas', 'Pas d\'alimentation ou condensateur', 'Vérifier l\'alimentation, puis hors tension changer le condensateur, sinon le circulateur']],
   questions: ['Marque, entraxe et filetage de l\'ancien ?', 'Chauffage ou eau chaude sanitaire ?', 'Maison ou collectif, combien d\'émetteurs ?'],
   argument: 'Un circulateur électronique consomme jusqu\'à 80 % de moins qu\'un ancien 3 vitesses.' },
 /* ======================= VENTILATION ET CLIM ======================= */
@@ -167,7 +167,7 @@ const BASE = [
   elements: [['Caisson moteur', 'Dans les combles'], ['Bouches hygro', 'Bande sensible à l\'humidité'], ['Entrées d\'air', 'Fixes (hygro A) ou hygro (hygro B)'], ['Gaines', 'Isolées en combles']],
   choisir: ['Hygro A : bouches hygro ; Hygro B : bouches et entrées d\'air hygro (plus économe)', 'Nombre de bouches selon le logement', 'Moteur basse consommation', 'Gaines isolées en volume non chauffé'],
   avec: ['Bouches et entrées d\'air', 'Gaines isolées', 'Sortie de toit', 'Disjoncteur 2 A'],
-  pannes: [['Condensation, moisissures', 'VMC arrêtée ou bouches encrassées', 'Remettre la VMC en marche (ne jamais la couper), nettoyer les bouches'], ['Bruit', 'Gaine écrasée, moteur fatigué', 'Reprendre la gaine, changer le groupe']],
+  pannes: [['Condensation, moisissures', 'VMC arrêtée ou bouches encrassées', 'Remettre la VMC en marche (ne jamais la couper), nettoyer les bouches'], ['Bruit', 'Gaine écrasée, moteur fatigué', 'Reprendre la gaine écrasée ; courant coupé, changer le groupe d\'extraction']],
   questions: ['Combien de pièces humides ?', 'Accès aux combles ?', 'Entrées d\'air aux fenêtres ?'],
   argument: 'Un air sain et pas de moisissures, en ne ventilant que quand c\'est utile.' },
 
@@ -176,7 +176,7 @@ const BASE = [
   elements: [['Échangeur', 'À plaques, haut rendement'], ['Filtres', 'Protègent l\'échangeur, à changer 1 à 2 fois par an'], ['By-pass', 'Évite de réchauffer l\'air en été'], ['Bouches d\'insufflation', 'Pièces de vie']],
   choisir: ['Logement étanche à l\'air (neuf, rénovation lourde)', 'Place pour le caisson et deux réseaux de gaines', 'Rendement de l\'échangeur et consommation des moteurs'],
   avec: ['Filtres de rechange', 'Gaines isolées', 'Bouches', 'Plénums'],
-  pannes: [['Débit faible', 'Filtres encrassés', 'Changer les filtres 1 à 2 fois par an'], ['Air chaud insufflé l\'été', 'By-pass bloqué', 'Vérifier le by-pass']],
+  pannes: [['Débit faible', 'Filtres encrassés', 'Changer les filtres 1 à 2 fois par an'], ['Air chaud insufflé l\'été', 'By-pass bloqué', 'Vérifier le mode été, puis, courant coupé, débloquer ou changer le moteur du by-pass']],
   questions: ['Neuf ou rénovation ?', 'Place en combles ou volume chauffé ?', 'Allergies, pollens ?'],
   argument: 'L\'air neuf arrive filtré et presque à température : moins de pertes de chauffage.' },
 
@@ -195,7 +195,7 @@ const BASE = [
   elements: [['Résistance', 'Blindée (dans l\'eau) ou stéatite (sous fourreau)'], ['Thermostat', 'Réglage et sécurité'], ['Anode', 'Magnésium (à changer) ou ACI (sans entretien)'], ['Groupe de sécurité', 'Soupape 7 bar']],
   choisir: ['Capacité : 50 L/pers. environ (150-200 L pour 3 pers.)', 'Vertical mural, sur socle ou horizontal selon la place', 'Stéatite : se change sans vidanger, dure plus', 'Diamètre et hauteur pour remplacement à l\'identique'],
   avec: ['Groupe de sécurité + siphon', 'Raccords diélectriques', 'Flexibles', 'Trépied ou kit de fixation', 'Réducteur de pression si > 3 bar'],
-  pannes: [['Plus d\'eau chaude', 'Contacteur sur Arrêt, sécurité déclenchée, résistance HS', 'Remettre le contacteur sur Auto, réarmer la sécurité, tester la résistance'], ['Ça disjoncte', 'Résistance en défaut d\'isolement', 'Changer la résistance'], ['Le groupe coule en permanence', 'Pression trop forte ou soupape entartrée', 'Réducteur de pression, groupe neuf']],
+  pannes: [['Plus d\'eau chaude', 'Contacteur sur Arrêt, sécurité déclenchée, résistance HS', 'Contacteur sur Auto ; hors tension, réarmer la sécurité et tester la résistance'], ['Ça disjoncte', 'Résistance en défaut d\'isolement', 'Couper le courant, remplacer la résistance et son joint (vidanger si elle est blindée)'], ['Le groupe coule en permanence', 'Pression trop forte ou soupape entartrée', 'Réducteur de pression, groupe neuf']],
   questions: ['Capacité et dimensions de l\'ancien ?', 'Combien de personnes ?', 'Pression d\'eau ?'],
   argument: 'Stéatite + anode ACI : un chauffe-eau qui dure et qui ne demande presque pas d\'entretien.' },
 
@@ -204,7 +204,7 @@ const BASE = [
   elements: [['Robinet d\'arrêt', 'Isole le chauffe-eau'], ['Clapet anti-retour', 'Protège le réseau'], ['Soupape tarée 7 bar', 'Sécurité'], ['Siphon', 'Évacuation visible']],
   choisir: ['Droit ou coudé selon le raccordement', 'Diamètre 20×27 (3/4")', 'Siphon obligatoire, raccordé à l\'égout'],
   avec: ['Siphon', 'Réducteur de pression', 'Vase d\'expansion sanitaire'],
-  pannes: [['Goutte pendant la chauffe', 'Dilatation normale', 'Rien à faire'], ['Coule en permanence', 'Pression réseau trop haute ou soupape entartrée', 'Réducteur de pression, manœuvrer la soupape, remplacer']],
+  pannes: [['Goutte pendant la chauffe', 'Dilatation normale', 'Laisser goutter, c\'est normal ; un vase d\'expansion sanitaire supprime l\'écoulement'], ['Coule en permanence', 'Pression réseau trop haute ou soupape entartrée', 'Réducteur de pression, manœuvrer la soupape, remplacer']],
   questions: ['Il goutte ou il coule tout le temps ?', 'Pression mesurée ?'],
   argument: 'Obligatoire : c\'est lui qui empêche la cuve d\'exploser.' },
 
@@ -222,7 +222,7 @@ const BASE = [
   elements: [['Bouteille de résine', 'Capte le calcaire ; taille choisie selon la consommation'], ['Bac à sel', 'Pastilles spéciales'], ['Vanne', 'Chronométrique ou volumétrique'], ['By-pass', 'Pour l\'entretien']],
   choisir: ['Volume de résine selon le foyer et la dureté', 'Vanne volumétrique (régénère selon la consommation)', 'Place et évacuation à l\'égout'],
   avec: ['Kit by-pass', 'Filtre en amont', 'Sel en pastilles', 'Bandelettes de dureté', 'Désinfectant de résine'],
-  pannes: [['Eau toujours dure', 'Plus de sel, vanne de mélange mal réglée', 'Remettre du sel, régler'], ['Eau salée', 'Problème de rinçage', 'Vérifier l\'évacuation à l\'égout et la vanne, relancer une régénération']],
+  pannes: [['Eau toujours dure', 'Plus de sel, vanne de mélange mal réglée', 'Remplir le bac de sel, régler la vanne de mélange et contrôler la dureté au test'], ['Eau salée', 'Problème de rinçage', 'Vérifier l\'évacuation à l\'égout et la vanne, relancer une régénération']],
   questions: ['Dureté de l\'eau (facture) ?', 'Combien de personnes ?', 'Place près d\'une évacuation ?'],
   argument: 'Protège le chauffe-eau, la robinetterie et l\'électroménager du tartre.' },
 
@@ -231,7 +231,7 @@ const BASE = [
   elements: [['Clapets amont et aval', 'Anti-retour'], ['Zone intermédiaire', 'Décharge à l\'égout'], ['Prises de pression', 'Contrôle (type BA)']],
   choisir: ['Type CA : chauffage sans additif', 'Type BA : chauffage avec additifs, risques plus élevés (contrôle annuel)', 'Évacuation de la décharge prévue'],
   avec: ['Filtre', 'Vannes', 'Entonnoir d\'évacuation'],
-  pannes: [['Coule en permanence', 'Clapet encrassé ou pression aval', 'Nettoyer ou changer la cartouche, vérifier la pression'], ['Remplissage impossible', 'Vanne fermée, filtre bouché', 'Vérifier']],
+  pannes: [['Coule en permanence', 'Clapet encrassé ou pression aval', 'Nettoyer ou changer la cartouche, vérifier la pression'], ['Remplissage impossible', 'Vanne fermée, filtre bouché', 'Ouvrir les vannes amont et aval, puis nettoyer le filtre placé avant le disconnecteur']],
   questions: ['Que veut-on remplir ou protéger ?', 'Le circuit contient-il des additifs ?'],
   argument: 'Obligatoire pour protéger l\'eau du réseau, et donc la santé des voisins.' },
 
@@ -240,7 +240,7 @@ const BASE = [
   elements: [['Cuve', 'Volume tampon'], ['Pompe', 'Eaux claires ou eaux chargées (broyeur, vortex)'], ['Flotteur', 'Démarrage automatique'], ['Clapet', 'Au refoulement']],
   choisir: ['Eaux claires (vide-cave) ou eaux usées / vannes', 'Débit et hauteur de refoulement sur la courbe', 'Alarme de niveau haut', 'Alimentation électrique protégée 30 mA'],
   avec: ['Clapet anti-retour', 'Vanne', 'Tube de refoulement', 'Alarme'],
-  pannes: [['Tourne sans arrêt', 'Clapet HS, flotteur coincé', 'Changer le clapet de refoulement, débloquer le flotteur'], ['Ne démarre pas', 'Flotteur bloqué, disjonction', 'Dégager le flotteur, réarmer, faire contrôler la pompe si ça redisjoncte'], ['Odeurs', 'Ventilation de la cuve absente ou bouchée, joint de couvercle', 'Rétablir la ventilation, changer les joints du couvercle']],
+  pannes: [['Tourne sans arrêt', 'Clapet HS, flotteur coincé', 'Couper le courant, changer le clapet de refoulement et débloquer le flotteur'], ['Ne démarre pas', 'Flotteur bloqué, disjonction', 'Dégager le flotteur, réarmer, faire contrôler la pompe si ça redisjoncte'], ['Odeurs', 'Ventilation de la cuve absente ou bouchée, joint de couvercle', 'Rétablir la ventilation, changer les joints du couvercle']],
   questions: ['Eaux claires ou eaux usées ?', 'Hauteur et distance de refoulement ?', 'Quels appareils raccordés ?'],
   argument: 'Permet une salle d\'eau ou un WC en sous-sol sans casser le sol.' },
 
@@ -249,7 +249,7 @@ const BASE = [
   elements: [['Pressostat', 'Détecte la montée de l\'eau'], ['Couteau', 'Broyage'], ['Clapet anti-retour', 'Sur le refoulement'], ['Filtre à charbon', 'Odeurs']],
   choisir: ['Nombre d\'appareils raccordables (WC seul, lave-mains, douche)', 'Hauteur et distance de refoulement', 'Ne doit pas être le seul WC si un raccordement gravitaire est possible (règlement sanitaire)'],
   avec: ['Prise dédiée 30 mA', 'Tube de refoulement', 'Détartrant spécial broyeur'],
-  pannes: [['Se déclenche tout seul ou tourne sans s\'arrêter', 'Pressostat, clapet, fuite de chasse', 'Contrôler pressostat et clapet, puis joint et flotteur de la chasse'], ['Ne se déclenche plus', 'Pressostat entartré, objet coincé', 'Détartrer, retirer l\'objet']],
+  pannes: [['Se déclenche tout seul ou tourne sans s\'arrêter', 'Pressostat, clapet, fuite de chasse', 'Contrôler pressostat et clapet, puis joint et flotteur de la chasse'], ['Ne se déclenche plus', 'Pressostat entartré, objet coincé', 'Débrancher le broyeur, retirer l\'objet coincé et détartrer le pressostat']],
   questions: ['Distance et hauteur jusqu\'à la chute ?', 'Quels appareils à raccorder ?'],
   argument: 'Un WC ou une salle d\'eau partout, sans grosse évacuation.' },
 
@@ -281,7 +281,7 @@ const BASE = [
   compatible: ['Panneaux dans la plage de tension et de courant de l\'onduleur', 'Connecteurs MC4 de même marque', 'Batterie de la liste du fabricant (hybride)', 'Routeur solaire et gestionnaire d\'énergie'],
   installation: ['Onduleur central : local ventilé, à l\'abri du soleil, près du tableau', 'Micro-onduleurs : fixés sous chaque panneau, câble AC en chaîne', 'Coffret DC (central) et coffret AC dans tous les cas', 'Consuel puis raccordement au réseau'],
   avec: ['Coffret AC (disjoncteur, différentiel, parafoudre)', 'Coffret DC pour un string', 'Passerelle de supervision', 'Câble solaire et connecteurs MC4'],
-  pannes: [['Coupures à midi', 'Tension réseau haute, câble AC trop fin', 'Section supérieure, signaler au gestionnaire du réseau'], ['Plus de suivi', 'Box changée', 'Reconfigurer le Wi-Fi'], ['Un panneau ne produit pas (micro)', 'Micro-onduleur ou connecteur HS', 'Repérer avec la passerelle, remplacer']],
+  pannes: [['Coupures à midi', 'Tension réseau haute, câble AC trop fin', 'Section supérieure, signaler au gestionnaire du réseau'], ['Plus de suivi de production dans l\'appli', 'Box changée', 'Reconnecter l\'onduleur ou sa passerelle au Wi-Fi de la nouvelle box via l\'appli'], ['Un panneau ne produit pas (micro)', 'Micro-onduleur ou connecteur HS', 'Repérer le micro HS sur la passerelle, couper l\'AC, remplacer le micro ou le connecteur']],
   questions: ['Ombrages, nombre de pans et orientations ?', 'Batterie envisagée ?', 'Mono ou triphasé ?', 'Budget et évolution prévue ?'],
   argument: 'Toit simple : l\'onduleur central ; toit compliqué : les micro-onduleurs, pour qu\'une ombre ne pénalise pas tout.' },
 { id: 'routeur', dom: 'pv', nom: 'Routeur solaire', resume: 'Envoie le surplus de production dans la résistance du chauffe-eau au lieu de le revendre presque gratuitement.',
@@ -289,7 +289,7 @@ const BASE = [
   elements: [['Pince de mesure', 'Sur la phase générale, en tête d\'installation, sens selon la notice'], ['Gradateur', 'Dose la puissance envoyée'], ['Marche forcée', 'Si pas assez de soleil']],
   choisir: ['Puissance de la résistance', 'Une ou plusieurs sorties', 'Compatible avec le contacteur heures creuses'],
   avec: ['Pince de mesure', 'Contacteur', 'Chauffe-eau électrique'],
-  pannes: [['N\'envoie rien', 'Pince inversée, ballon déjà chaud, contacteur sur 0', 'Repositionner la pince, contacteur en auto']],
+  pannes: [['N\'envoie rien', 'Pince inversée, ballon déjà chaud, contacteur sur 0', 'Couper le courant, remettre la pince dans le bon sens et le contacteur sur Auto']],
   questions: ['Chauffe-eau électrique ?', 'Puissance des panneaux ?'],
   argument: 'La façon la plus rentable de consommer son surplus solaire.' },
 
@@ -317,7 +317,7 @@ const BASE = [
   elements: [['Wi-Fi', '2,4 GHz le plus souvent'], ['Stockage', 'microSD ou cloud'], ['Batterie / panneau solaire', 'Sans alimentation']],
   choisir: ['Bonne couverture Wi-Fi à l\'emplacement', 'Coût de l\'abonnement cloud', 'Autonomie de la batterie', 'Pour plus de 3 ou 4 caméras : préférer un système PoE'],
   avec: ['Carte microSD', 'Répéteur Wi-Fi', 'Panneau solaire', 'Support'],
-  pannes: [['Hors ligne', 'Wi-Fi trop faible, batterie vide', 'Répéteur, recharge'], ['Enregistrements manquants', 'Carte pleine ou abonnement', 'Carte neuve, vérifier l\'abonnement']],
+  pannes: [['Hors ligne', 'Wi-Fi trop faible, batterie vide', 'Recharger la batterie et rapprocher la box ou ajouter un répéteur Wi-Fi'], ['Enregistrements manquants', 'Carte pleine ou abonnement', 'Carte neuve, vérifier l\'abonnement']],
   questions: ['Le Wi-Fi passe-t-il à l\'emplacement ?', 'Une prise à proximité ?'],
   argument: 'Installée en 15 minutes, sans travaux.' },
 
@@ -353,7 +353,7 @@ const BASE = [
   elements: [['Moteurs', 'À vérins, à bras articulés ou enterrés'], ['Armoire de commande', 'Réglages de force, de vitesse, fermeture auto'], ['Photocellules', 'Sécurité de passage'], ['Feu clignotant', 'Signalisation'], ['Déverrouillage manuel', 'En cas de coupure']],
   choisir: ['Largeur et poids du vantail', 'Vérins si le pilier est assez large ; bras articulés si pilier épais ; enterrés pour l\'esthétique', '24 V : ralentissements, batterie de secours possible', 'Fréquence d\'utilisation', 'Ouverture vers l\'intérieur ou l\'extérieur'],
   avec: ['Photocellules et feu clignotant', 'Télécommandes supplémentaires', 'Batterie de secours', 'Câble en fourreau TPC', 'Butées au sol', 'Contact sec vers le visiophone'],
-  pannes: [['Ne se ferme plus', 'Photocellules sales ou désalignées', 'Nettoyer, réaligner'], ['S\'arrête en cours de route', 'Force mal réglée, gond dur', 'Graisser, régler la force'], ['Télécommande sans effet', 'Pile, perte de programmation', 'Changer la pile, puis réenregistrer la télécommande sur la carte']],
+  pannes: [['Ne se ferme plus', 'Photocellules sales ou désalignées', 'Nettoyer les vitres des photocellules et les réaligner jusqu\'à l\'allumage du voyant'], ['S\'arrête en cours de route', 'Force mal réglée, gond dur', 'Graisser, régler la force'], ['Télécommande sans effet', 'Pile, perte de programmation', 'Changer la pile, puis réenregistrer la télécommande sur la carte']],
   questions: ['Largeur et poids de chaque vantail ?', 'Largeur des piliers ?', 'Ouverture vers l\'intérieur ?', 'Alimentation électrique au portail ?'],
   argument: 'Ouvrir sans sortir de la voiture, sous la pluie comme la nuit.' },
 
@@ -371,7 +371,7 @@ const BASE = [
   elements: [['Moteur', 'Force en newtons (600 à 1 200 N)'], ['Rail', 'Chaîne (robuste) ou courroie (silencieuse)'], ['Débrayage', 'Manuel, de l\'intérieur (kit extérieur si pas d\'autre accès)'], ['Détection d\'obstacle', 'Sécurité']],
   choisir: ['Type de porte : sectionnelle, basculante, enroulable (moteur tubulaire)', 'Surface et poids de la porte → force du moteur', 'Courroie si chambre au-dessus', 'Débrayage extérieur si pas d\'autre accès'],
   avec: ['Télécommandes', 'Photocellules', 'Débrayage extérieur', 'Clavier extérieur'],
-  pannes: [['S\'arrête et remonte', 'Obstacle, ressorts fatigués ou effort mal réglé', 'Retirer l\'obstacle, vérifier les ressorts, régler l\'effort'], ['Ne bouge plus', 'Débrayage enclenché', 'Réembrayer']],
+  pannes: [['S\'arrête et remonte', 'Obstacle, ressorts fatigués ou effort mal réglé', 'Retirer l\'obstacle, vérifier les ressorts, régler l\'effort'], ['Ne bouge plus', 'Débrayage enclenché', 'Réenclencher le débrayage puis pousser la porte à la main jusqu\'au clic du chariot']],
   questions: ['Type et dimensions de la porte ?', 'Hauteur sous plafond ?', 'Autre accès au garage ?'],
   argument: 'Confort au quotidien et sécurité : la porte ne s\'ouvre plus à la main.' },
 
@@ -380,7 +380,7 @@ const BASE = [
   elements: [['Chambre optique', 'Détection de la fumée'], ['Pile', '10 ans conseillée'], ['Bouton test', 'Tous les mois'], ['Norme', 'NF EN 14604']],
   choisir: ['Obligatoire dans tout logement, 1 minimum', 'Un par niveau en maison à étage', 'Interconnectables pour les grandes maisons', 'Version pour malentendants si besoin'],
   avec: ['Détecteur de CO près d\'un appareil à combustion', 'Piles'],
-  pannes: [['Bip régulier', 'Pile faible ou fin de vie', 'Changer la pile ou le détecteur'], ['Se déclenche en cuisinant', 'Trop près de la cuisine', 'Déplacer']],
+  pannes: [['Bip régulier', 'Pile faible ou fin de vie', 'Changer la pile ou le détecteur'], ['Se déclenche en cuisinant', 'Trop près de la cuisine', 'Déplacer le détecteur hors de la cuisine, dans le couloir, loin des vapeurs']],
   questions: ['Combien de niveaux ?', 'Chaudière, poêle, cheminée ?'],
   argument: 'Obligatoire, pas cher, et il sauve des vies la nuit.' },
 
@@ -394,7 +394,7 @@ const BASE = [
   compatible: ['Variateur et LED de la liste de compatibilité du fabricant', 'Driver adapté au variateur', 'Box domotique (variateur connecté)', 'Détecteur de présence'],
   installation: ['Variateur à la place de l\'interrupteur, dans une boîte profonde', 'Respecter la puissance minimale (sinon scintillement)', 'Spots : distance aux isolants ou capot de protection', 'Régler le niveau minimum du variateur'],
   avec: ['Variateur compatible LED', 'Compensateur', 'Boîtes d\'encastrement profondes', 'Capots de protection pour spots'],
-  pannes: [['Scintille', 'LED non dimmable ou puissance mini non atteinte', 'LED dimmable, régler le minimum, compensateur'], ['Luit éteinte', 'Courant de fuite d\'un variateur sans neutre', 'Compensateur ou variateur avec neutre'], ['Bourdonnement', 'Mauvais mode de coupure', 'Passer en fin de phase']],
+  pannes: [['Scintille', 'LED non dimmable ou puissance mini non atteinte', 'LED dimmable, régler le minimum, compensateur'], ['Luit éteinte', 'Courant de fuite d\'un variateur sans neutre', 'Compensateur ou variateur avec neutre'], ['Bourdonnement', 'Mauvais mode de coupure', 'Régler le variateur en coupure fin de phase ou prendre un modèle compatible LED']],
   questions: ['Variation voulue ?', 'Neutre à l\'interrupteur ?', 'Ambiance chaude ou neutre ?', 'Combien de points lumineux ?'],
   argument: 'Jusqu\'à 80 % d\'économie et 25 000 heures de durée de vie ; avec un variateur compatible, aucun scintillement.' },
 { id: 'detecteur', dom: 'domo', nom: 'Détecteur de présence et de mouvement', resume: 'Allume l\'éclairage quand quelqu\'un passe, et l\'éteint quand il n\'y a plus personne.',
@@ -402,7 +402,7 @@ const BASE = [
   elements: [['Capteur IR', 'Champ de détection en degrés'], ['Cellule crépusculaire', 'Seuil en lux'], ['Temporisation', 'Réglable']],
   choisir: ['Mouvement (passage) ou présence (bureau : détecte de petits gestes)', 'Plafond 360° ou mural 180°', 'Portée selon la pièce', 'IP55 en extérieur'],
   avec: ['Lampes LED compatibles', 'Boîte de dérivation étanche'],
-  pannes: [['S\'allume tout seul', 'Chaleur, branches, voiture dans le champ', 'Réorienter, réduire la portée'], ['S\'éteint trop vite', 'Temporisation courte', 'Régler']],
+  pannes: [['S\'allume tout seul', 'Chaleur, branches, voiture dans le champ', 'Réorienter, réduire la portée'], ['S\'éteint trop vite', 'Temporisation courte', 'Augmenter la temporisation au bouton de réglage ou dans l\'appli du détecteur']],
   questions: ['Intérieur ou extérieur ?', 'Hauteur de pose ?', 'Passage ou travail assis ?'],
   argument: 'La lumière seulement quand on en a besoin, sans chercher l\'interrupteur.' },
 

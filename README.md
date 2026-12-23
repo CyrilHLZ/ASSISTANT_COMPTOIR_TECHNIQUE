@@ -27,12 +27,16 @@ Autres commandes :
 ```
 src/
   main.jsx              démarrage : routeur, état global, styles, service worker
-  App.jsx               les routes (une URL = une page) ; tableau, schéma et formations chargés à la demande
+  App.jsx               les routes (une URL = une page) ; seuls catalogue, famille et fiche sont dans le premier
+                        chargement, les autres pages sont chargées à leur ouverture
   store.jsx             état global : réponses, quantités, tableau, logement du schéma, dossiers clients, préférences
   outils.js             copier dans le presse-papier, télécharger un fichier
   moteur/
-    moteur.js           LE MOTEUR : fiches, recommandations, kits, codes erreur, pannes, calculs, tableau, schéma 3D…
-    index.js            les fonctions qu'utilisent les composants (ne jamais importer moteur.js ailleurs)
+    moteur.js           LE MOTEUR (cœur) : fiches, recommandations, kits, codes erreur, calculs, recherche…
+    moteur-pages.js     la partie du moteur qui ne sert qu'aux pages chargées à la demande : tableau électrique,
+                        schéma 3D, pannes, formations (et l'ancien code qui ne sert plus) ; importe le cœur
+    index.js            les fonctions qu'utilisent les composants (ne jamais importer moteur.js ailleurs ; les pages
+                        Tableau, Schéma 3D, Pannes, Outils et Formations importent aussi moteur-pages.js en MP)
     recherche.js        recherche du haut, tolérante (synonymes, codes erreur toutes marques) : fiches, pannes, ruptures,
                         fiches Fonctionnement, lexique, calculs et tableaux de repères des Outils
     trois.js            three.js (npm) pour les vues 3D
@@ -57,6 +61,10 @@ src/
   quiz/
     banque.js           questions écrites à la main (QCM) et assemblages (KITS)
     generer.js          questions fabriquées à partir des fiches Fonctionnement, tirage au sort, correction
+    symboles.js         symboles de schéma électrique (dessins) pour le quiz et la fiche « Lire un schéma »
+    Symbole.jsx         dessine un symbole en SVG
+  fonctionnement/
+    sources.js          normes et textes cités par les fiches, avec leur date de relecture
   styles/
     base.css            styles communs (cartes, puces, tableaux…)
     app.css             mise en page React, téléphone, impression
@@ -72,8 +80,10 @@ tools/
 
 1. **Le moteur** (`src/moteur/moteur.js`) contient tout le savoir métier : fiches et questions (`CATS`),
    `rec(a)` qui calcule la recommandation, kits (`KITS`), repères (`META`), codes erreur (`CODESETS`),
-   pannes (`DIAG`), calculs (`CALC`, `XK`), tableau électrique (`tbBuild`), schéma du logement (`p3Model`)…
-   C'est ce fichier qu'on modifie pour changer une donnée ou un calcul.
+   calculs (`CALC`, `XK`)… Les pannes (`DIAG`), le tableau électrique (`tbBuild`) et le schéma du logement
+   (`p3Model`) sont dans `moteur-pages.js`, chargé seulement avec ces pages.
+   C'est dans ces deux fichiers qu'on change une donnée ou un calcul. Règle : `moteur.js` n'importe jamais
+   `moteur-pages.js` (sinon tout repart dans le premier chargement) ; l'inverse est normal.
 2. **Les composants React** ne calculent rien : ils appellent le moteur et affichent le résultat.
    Les vues 3D (tableau, maquette) sont dessinées par le moteur avec three.js dans une boîte vide que React lui donne.
 3. **L'état** (`store.jsx`) : on range la modification dans le moteur puis on « rafraîchit » pour que React redessine.
@@ -145,11 +155,17 @@ Pour les fiches « notions », les intitulés s'adaptent (L'essentiel, Erreurs f
   - `v3d.pieces` : pavés `B`, cylindres `C`, tuyaux ou câbles `T` (avec `f: true` pour un flux animé), plaques de fond `P` ;
   - `cab` : éléments `E` avec leurs bornes, fils `F` d'une borne à l'autre (types : `ph`, `n`, `pe`, `ec`, `ef`, `dep`, `ret`, `bus`… voir `Cablage.jsx`).
 - Les deux moteurs de dessin sont `Vue3D.jsx` et `Cablage.jsx` (SVG, sans bibliothèque).
+- Normes et textes (`src/fonctionnement/sources.js`) : pour les fiches qui dépendent d'une norme ou d'un texte
+  (NF C 15-100, DTU, F-Gaz, CNIL…), une ligne par point : `[référence, ce que la fiche en retient, 'AAAA-MM', true?]`.
+  La fiche affiche un bloc « Normes et textes de référence » avec la date de relecture ; `true` affiche
+  « à confirmer » (point repris de l'usage courant, à valider sur le texte officiel). Après vérification sur le texte :
+  enlever `true` et mettre la date du jour. Au-delà de 24 mois (`RELU_MAX_MOIS`), la fiche affiche « à relire ».
 
 ## Quiz produits
 
 Bouton **Quiz** de la barre (aussi dans **Former** et en bas de chaque fiche Fonctionnement : « Quiz sur cette fiche »).
-On choisit un domaine, un thème (fonctionnement, utilité, choix et repères, pannes, assemblages) et 10, 20 ou 30 questions.
+On choisit un domaine, un thème (fonctionnement, utilité, choix et repères, pannes, assemblages, schémas et symboles)
+et 10, 20 ou 30 questions.
 Correction immédiate avec l'explication et un lien vers la fiche. Les questions ratées vont dans **Mes erreurs à revoir**
 (une bonne réponse les en sort) ; les records et la série en cours sont gardés dans le navigateur.
 
@@ -164,6 +180,11 @@ Deux sortes de questions :
     les solutions passe-partout (« Vérifier la notice », « Nettoyer ou remplacer ») ;
   - au cas par cas, les pièges qu'un pro pourrait défendre (`JAMAIS`, clé de la question → expression).
   La fiche comparative « Protections » ne sert pas à fabriquer des questions (`HORS_QUIZ`).
+- **Symboles de schéma** (`src/quiz/symboles.js`) : un symbole dessiné → son nom, et un nom → le bon dessin parmi
+  quatre. Les pièges sont d'abord des « sosies » (`SOSIES` : contact NO / NF / poussoir, fusible / résistance /
+  bobine…). Un dessin = une liste de traits dans une boîte de 80 × 60 (`l` trait, `c` cercle, `r` rectangle,
+  `p` chemin SVG, `t` texte, `g` trait épais, `d` pointillés). Ils sont aussi affichés sur la fiche
+  « Lire un schéma électrique ».
 - **Assemblages** (`KITS` dans `banque.js`) : « Il faut quoi pour une installation complète ? », on coche tous les
   éléments nécessaires parmi une liste qui contient des intrus.
 
@@ -182,7 +203,13 @@ Ajouter une question :
 
 La bonne réponse est toujours écrite en premier : les choix sont mélangés à l'affichage.
 `npm run test:quiz` vérifie toute la banque (fiche existante, 4 choix différents, explications), fabrique chaque question
-et contrôle que les fiches de `FAMILLES` et les questions de `JAMAIS` existent.
+et contrôle que les fiches de `FAMILLES` et les questions de `JAMAIS` existent. Il vérifie aussi la qualité des fiches,
+qui fabriquent la plupart des questions : chaque panne a un symptôme, une cause et une solution différents, la solution
+fait au moins 20 caractères et 3 mots qui comptent (pas de « Vérifier » ou « Remplacer » tout seul), pas de symptôme ni
+d'élément en double ; et les symboles, et les normes de `sources.js` (fiche connue, date valide).
+Une **erreur bloque la mise en ligne** (le workflow GitHub lance le test avant le build). Un **avertissement** ne bloque
+pas : points de norme « à confirmer » ou relus il y a plus de 24 mois, QCM dont la bonne réponse est nettement plus
+longue que les fausses (elle se devine). `npm run test:quiz -- --details` en donne la liste.
 
 ## Assistant IA (local, gratuit)
 

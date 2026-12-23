@@ -5,10 +5,11 @@ import Icone from '../components/Icone.jsx';
 import Html from '../components/Html.jsx';
 import { CalculBase, CalculXK } from '../components/Calcul.jsx';
 import { M, reperesOutils } from '../moteur/index.js';
+import * as MP from '../moteur/moteur-pages.js';
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const CATEGORIES = [['tout', 'Toutes', 'list'], ...M.XK_CATS.map(c => [c[0], c[1], c[2]])];
-const visible = (id, f) => f === 'tout' || !M.OT_CAT[id] || M.OT_CAT[id].split(' ').includes(f);
+const visible = (id, f) => f === 'tout' || !MP.OT_CAT[id] || MP.OT_CAT[id].split(' ').includes(f);
 
 /* Tableaux de repères : cartes HTML du moteur, regroupées par métier */
 const GROUPES = reperesOutils();
@@ -16,7 +17,7 @@ const GROUPES = reperesOutils();
 /** Lien depuis la recherche (?calc=pui ou ?rep=rpfil) : la catégorie qui montre ce calcul ou ce tableau */
 function categorieDe(calc, rep) {
   if (calc) return (M.XK_CATS.find(c => c[3].includes(calc) || c[4].includes(calc)) || ['tout'])[0];
-  if (rep) return M.OT_CAT[rep] ? M.OT_CAT[rep].split(' ')[0] : 'tout';
+  if (rep) return MP.OT_CAT[rep] ? MP.OT_CAT[rep].split(' ')[0] : 'tout';
   return null;
 }
 
@@ -57,7 +58,7 @@ export default function Outils() {
   // bouton « Utiliser dans Créer un tableau » du calcul d'équipement minimal
   const clicCalcul = e => {
     const b = e.target.closest('[data-eqapply]'); if (!b) return;
-    const tb = M.tbConf();
+    const tb = MP.tbConf();
     b.dataset.eqapply.split(';').forEach(p => { const [k, v] = p.split(':'); tb[k] = +v; });
     rafraichir(); naviguer('/tableau');
   };

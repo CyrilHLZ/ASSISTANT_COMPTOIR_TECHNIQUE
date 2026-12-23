@@ -1,17 +1,18 @@
 // Schéma 3D du logement : la scène three.js (maquette, plan 2D, bulles, vidéo).
 // La page React (pages/Schema3D.jsx) garde l'état (pièce, circuit, lot, calques…) et appelle ces fonctions ;
-// le modèle et le dessin viennent du moteur (M.p3Model, M.P3V).
+// le modèle et le dessin viennent du moteur (MP.p3Model, MP.P3V).
 import THREE from '../moteur/trois.js';
 import { M } from '../moteur/index.js';
+import * as MP from '../moteur/moteur-pages.js';
 
-const P3V = () => M.P3V;
-const couleur = kind => M.P3K[kind].c;
+const P3V = () => MP.P3V;
+const couleur = kind => MP.P3K[kind].c;
 let camera = null; // position de la caméra gardée entre deux reconstructions de la maquette
 
 /* ---------- sélection commune 3D / plan : circuits visibles selon le lot, la pièce, le circuit choisi ---------- */
 function filtres(sel) {
   const D = P3V().D;
-  const lot = sel.lot && sel.lot !== 'all' ? new Set(D.circ.map((c, j) => (M.p3InLot(c, sel.lot) ? j : -1)).filter(j => j >= 0)) : null;
+  const lot = sel.lot && sel.lot !== 'all' ? new Set(D.circ.map((c, j) => (MP.p3InLot(c, sel.lot) ? j : -1)).filter(j => j >= 0)) : null;
   const piece = sel.room != null ? P3V().roomCircs(sel.room) : null;
   const elOk = i => !lot || D.els[i].t === 'tab' || !P3V().circOfEl(i).length || P3V().circOfEl(i).some(({ j }) => lot.has(j));
   return { D, lot, piece, elOk };
@@ -98,7 +99,7 @@ export function creerMaquette(boite, modele, { log, bulles, auClic }) {
       if (sel.room != null) {
         [...P3V().roomCircs(sel.room)].forEach(j => {
           const c = D.circ[j];
-          if (sel.off.has(c.kind) || !M.p3InLot(c, sel.lot)) return;
+          if (sel.off.has(c.kind) || !MP.p3InLot(c, sel.lot)) return;
           const P = c.els.map(i => D.els[i]).filter(e => e.room === sel.room); if (!P.length) return;
           const a = P.reduce((s, e) => [s[0] + e.x / P.length, s[1] + e.y / P.length, s[2] + e.z / P.length], [0, 0, 0]);
           items.push({ a: [a[0], a[1] + 0.3, a[2]], h: `<button type="button" class="bub${sel.hl === j ? ' on' : ''}" data-p3bhl="${j}" style="--c:${couleur(c.kind)}" title="${M.esc(c.name)} — ${M.esc(c.prot)} · ${M.esc(c.cable)}"><i></i>${M.esc(c.name.replace(/ \(\d+ W\)/, ''))}${c.prot !== '—' ? `<small>${M.esc(c.prot.replace('Disj. ', ''))}</small>` : ''}</button>` });
@@ -173,10 +174,10 @@ export function etapes(modele, logement, mode, hl) {
     const c = modele.circ[hl];
     return [{ d: 7, title: c.name, sub: [c.prot !== '—' ? c.prot : '', c.cable, `${c.els.length} élément${c.els.length > 1 ? 's' : ''}`, `≈ ${c.len} m`].filter(Boolean).join(' · '), c: couleur(c.kind), show: 'circ', circ: hl }];
   }
-  const kinds = Object.keys(M.P3K).filter(k => modele.circ.some(c => c.kind === k));
+  const kinds = Object.keys(MP.P3K).filter(k => modele.circ.some(c => c.kind === k));
   return [
     { d: 4, title: `${logement === 'appart' ? 'Appartement' : 'Maison'} · ${modele.rooms.length} pièces · ${surface} m²`, sub: 'Schéma de principe de l\'installation selon la NF C 15-100', c: '#4f46e5', show: 'none' },
-    ...kinds.map((k, ki) => ({ d: 4.5, title: M.P3K[k].n, sub: resume(modele.circ.filter(c => c.kind === k)).txt, c: M.P3K[k].c, show: 'kind', kind: k, ki, kinds })),
+    ...kinds.map((k, ki) => ({ d: 4.5, title: MP.P3K[k].n, sub: resume(modele.circ.filter(c => c.kind === k)).txt, c: MP.P3K[k].c, show: 'kind', kind: k, ki, kinds })),
     { d: 5, title: 'Installation complète', sub: `${modele.circ.length} circuits · ≈ ${tot.L} m de câbles et liaisons · métrés indicatifs`, c: '#4f46e5', show: 'all' }
   ];
 }

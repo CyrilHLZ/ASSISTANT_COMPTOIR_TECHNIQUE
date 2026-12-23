@@ -9,7 +9,7 @@ export default [
   compatible: ['Collecteurs et nourrices', 'Raccords PER du même système (sertissage : mâchoires du bon profil)', 'Boîtes d\'encastrement'],
   installation: ['Pas de raccord dans une dalle', 'Ne pas exposer aux UV', 'Ébavurer et calibrer avant raccordement'],
   avec: ['Raccords à sertir', 'Collecteur', 'Gaine', 'Boîtes d\'encastrement', 'Coupe-tube'],
-  pannes: [['Fuite au raccord', 'Tube mal calibré ou mal serti', 'Recouper d\'équerre, calibrer et resertir'], ['Tube qui blanchit', 'Exposition aux UV', 'Remplacer le tronçon exposé et le protéger des UV (gaine, fourreau)'], ['Le tube cogne quand on ferme un robinet', 'Tube mal fixé, coup de bélier', 'Fixer, antibélier']],
+  pannes: [['Fuite au raccord', 'Tube mal calibré ou mal serti', 'Recouper d\'équerre, calibrer et resertir'], ['Tube qui blanchit', 'Exposition aux UV', 'Remplacer le tronçon exposé et le protéger des UV (gaine, fourreau)'], ['Le tube cogne quand on ferme un robinet', 'Tube mal fixé, coup de bélier', 'Fixer le tube avec des colliers rapprochés et poser un antibélier près du robinet']],
   questions: ['Encastré ou apparent ?', 'Quel système de raccord ?', 'Eau sanitaire ou chauffage ?'],
   argument: 'Un tube par point d\'eau, sans raccord caché : la solution la plus sûre en encastré.' },
 
@@ -22,7 +22,7 @@ export default [
   compatible: ['Raccords multicouche (profil TH, U, B… selon la marque)', 'Collecteurs', 'Raccords de transition vers cuivre'],
   installation: ['Couper d\'équerre, calibrer et ébavurer', 'Respecter les rayons de cintrage', 'Supports réguliers'],
   avec: ['Pince à sertir et mâchoires', 'Calibreur', 'Ressort à cintrer', 'Colliers'],
-  pannes: [['Fuite au raccord', 'Joint coupé, tube non calibré', 'Recouper, calibrer, refaire le raccord'], ['Tube écrasé', 'Cintrage trop serré', 'Remplacer le tronçon']],
+  pannes: [['Fuite au raccord', 'Joint coupé, tube non calibré', 'Recouper, calibrer, refaire le raccord'], ['Tube écrasé', 'Cintrage trop serré', 'Remplacer le tronçon et recintrer au ressort ou à la cintreuse, sans rayon trop court']],
   questions: ['Quel profil de sertissage pour la pince du client ?', 'Diamètre ?', 'Apparent ou encastré ?'],
   argument: 'Aussi propre que le cuivre, sans soudure, et ça garde la forme.' },
 
@@ -35,7 +35,7 @@ export default [
   compatible: ['Raccords laiton', 'Multicouche et PER par raccords de transition', 'Gaz (avec les règles du gaz)'],
   installation: ['Décaper avant brasure', 'Permis feu et protection en rénovation', 'Pas de contact direct avec l\'acier galvanisé (corrosion)'],
   avec: ['Coupe-tube', 'Cintreuse', 'Chalumeau et brasure', 'Raccords', 'Colliers'],
-  pannes: [['Fuite à la brasure', 'Décapage insuffisant', 'Refaire'], ['Raccord acier qui rouille au contact du cuivre', 'Couple galvanique cuivre-acier', 'Raccord isolant (diélectrique)'], ['Tube éclaté', 'Gel', 'Remplacer le tronçon éclaté, puis isoler le tube']],
+  pannes: [['Fuite à la brasure', 'Décapage insuffisant', 'Vider le tube, dessouder, poncer à la toile émeri, décaper puis rebraser'], ['Raccord acier qui rouille au contact du cuivre', 'Couple galvanique cuivre-acier', 'Raccord isolant (diélectrique)'], ['Tube éclaté', 'Gel', 'Remplacer le tronçon éclaté, puis isoler le tube']],
   questions: ['Diamètre existant ?', 'Brasure ou sertissage ?', 'Sanitaire, chauffage ou gaz ?'],
   argument: 'Le cuivre dure des décennies et reste le plus propre en apparent.' },
 
@@ -48,7 +48,7 @@ export default [
   compatible: ['Siphons, bondes', 'Clapets aérateurs', 'Raccords fonte par manchons'],
   installation: ['Décaper avant de coller', 'Collier de dilatation sur les chutes', 'Ventilation primaire ou clapet aérateur'],
   avec: ['Colle PVC', 'Décapant', 'Colliers', 'Clapet aérateur', 'Tampons de visite'],
-  pannes: [['Glouglou', 'Manque de ventilation', 'Clapet aérateur'], ['Écoulement lent', 'Pente insuffisante ou bouchon', 'Corriger, déboucher'], ['Odeurs', 'Siphon désamorcé', 'Ventilation, siphon']],
+  pannes: [['Glouglou', 'Manque de ventilation', 'Poser un clapet aérateur sur la descente ou rétablir la ventilation en toiture'], ['Écoulement lent', 'Pente insuffisante ou bouchon', 'Déboucher au furet, puis reprendre la pente des tubes (1 cm par mètre minimum)'], ['Odeurs', 'Siphon vidé par aspiration ou par évaporation', 'Remplir le siphon ; s\'il se vide quand un autre appareil s\'écoule, ventiler la chute']],
   questions: ['Quel appareil évacuer ?', 'Pente possible ?', 'Chute dans une pièce de vie ?'],
   argument: 'Le bon diamètre et la bonne pente : c\'est 90 % des problèmes d\'évacuation évités.' },
 
@@ -61,7 +61,7 @@ export default [
   compatible: ['Pompes de piscine, filtres', 'Vannes PVC', 'Raccords de transition filetés'],
   installation: ['Décaper et coller avec la bonne colle', 'Temps de séchage avant mise en pression', 'Protéger du gel et des UV'],
   avec: ['Colle pression', 'Décapant', 'Vannes PVC', 'Unions'],
-  pannes: [['Fuite au collage', 'Pas décapé, pas assez sec', 'Refaire'], ['Éclatement', 'Gel ou pression trop forte', 'Remplacer le tronçon, purger l\'hiver, vérifier la pression nominale']],
+  pannes: [['Fuite au collage', 'Tube non décapé ou mis en pression avant séchage', 'Recouper, dégraisser au décapant, recoller et respecter le temps de séchage'], ['Éclatement', 'Gel ou pression trop forte', 'Remplacer le tronçon, purger l\'hiver, vérifier la pression nominale']],
   questions: ['Usage : piscine, arrosage ?', 'Pression ?', 'Diamètre de la pompe ?'],
   argument: 'Le bon PN et la bonne colle : un réseau sous pression qui tient.' },
 
@@ -74,7 +74,7 @@ export default [
   compatible: ['PVC par manchon', 'Colliers SME'],
   installation: ['Couper à la scie à chaîne ou disqueuse adaptée', 'Soutenir avant de couper une chute', 'Mesurer le diamètre extérieur'],
   avec: ['Manchon de raccordement', 'Colliers', 'Coupe-tube à chaîne'],
-  pannes: [['Fuite à l\'emboîtement', 'Joint ancien', 'Manchon de réparation'], ['Tuyau fendu', 'Corrosion', 'Remplacer le tronçon']],
+  pannes: [['Fuite à l\'emboîtement', 'Joint ancien', 'Nettoyer la fonte et poser un manchon de réparation à serrage sur l\'emboîtement'], ['Tuyau fendu', 'Corrosion', 'Soutenir la colonne, couper le tronçon fendu, le remplacer avec des raccords fonte-PVC']],
   questions: ['Diamètre extérieur mesuré ?', 'Immeuble ou maison ?'],
   argument: 'Le bon manchon de transition, c\'est un raccord fonte-PVC propre et étanche.' },
 
@@ -87,7 +87,7 @@ export default [
   compatible: ['Tubes de la même gamme', 'Pince manuelle ou électrique avec la bonne mâchoire'],
   installation: ['Calibrer le tube', 'Contrôler l\'enfoncement par le témoin', 'Mâchoire bien perpendiculaire'],
   avec: ['Pince et mâchoires', 'Calibreur', 'Coupe-tube'],
-  pannes: [['Fuite après sertissage', 'Mauvais profil ou tube non enfoncé', 'Couper et refaire'], ['Raccord déformé', 'Mâchoire usée', 'Remplacer la mâchoire, refaire le raccord']],
+  pannes: [['Fuite après sertissage', 'Mauvais profil ou tube non enfoncé', 'Couper le raccord, enfoncer le tube jusqu\'au repère et resertir avec le bon profil'], ['Raccord déformé', 'Mâchoire usée', 'Remplacer la mâchoire, refaire le raccord']],
   questions: ['Quel profil a sa pince ?', 'Quel tube ?', 'Diamètre ?'],
   argument: 'Une seconde par raccord, sans flamme, et durable.' },
 
@@ -100,7 +100,7 @@ export default [
   compatible: ['Cuivre, PER, multicouche (avec insert)', 'Robinets d\'arrêt, flexibles'],
   installation: ['Tube coupé droit', 'Serrer sans excès', 'Accessible : jamais encastré'],
   avec: ['Olives de rechange', 'Inserts', 'Clés plates'],
-  pannes: [['Suintement', 'Pas assez serré ou tube rayé', 'Resserrer d\'un quart de tour ; si le tube est rayé, recouper et poser une olive neuve'], ['Tube qui ressort', 'Pas d\'insert', 'Ajouter un insert']],
+  pannes: [['Suintement', 'Pas assez serré ou tube rayé', 'Resserrer d\'un quart de tour ; si le tube est rayé, recouper et poser une olive neuve'], ['Tube qui ressort', 'Tube souple (PER, PE, multicouche) sans douille de renfort', 'Recouper le tube, y glisser une douille de renfort et resserrer avec une olive neuve']],
   questions: ['Diamètre et matière du tube ?', 'Apparent ?'],
   argument: 'Démontable et sans outil spécial : parfait pour un dépannage accessible.' },
 
@@ -113,7 +113,7 @@ export default [
   compatible: ['Tube PER ou multicouche', 'Réducteur de pression en amont', 'Coffret'],
   installation: ['Accessible', 'Repérer chaque sortie', 'Réducteur de pression en amont si plus de 3 bar'],
   avec: ['Coffret', 'Réducteur de pression', 'Étiquettes', 'Raccords'],
-  pannes: [['Peu de débit sur un point', 'Vanne fermée ou tube écrasé', 'Vérifier'], ['Fuite', 'Joint de raccord', 'Changer le joint']],
+  pannes: [['Peu de débit sur un point', 'Vanne fermée ou tube écrasé', 'Ouvrir à fond la vanne de cette sortie, sinon remplacer le tube écrasé'], ['Fuite', 'Joint de raccord', 'Couper l\'eau, démonter le raccord qui fuit et remplacer son joint ou son olive']],
   questions: ['Combien de points d\'eau ?', 'Tube PER ou multicouche ?', 'Eau chaude et froide ?'],
   argument: 'Une fuite sur un appareil ? On coupe juste lui, le reste de la maison garde l\'eau.' },
 
@@ -126,7 +126,7 @@ export default [
   compatible: ['Tous tubes avec les bons raccords', 'Compteur, réducteur, groupe de sécurité'],
   installation: ['Une vanne générale après le compteur', 'Une vanne par appareil ou par collecteur', 'La manœuvrer deux fois par an pour éviter qu\'elle grippe'],
   avec: ['Raccords', 'Téflon ou filasse', 'Joints'],
-  pannes: [['Ne ferme plus complètement', 'Sphère entartrée', 'Remplacer'], ['Fuite au carré de manœuvre', 'Presse-étoupe', 'Resserrer l\'écrou de presse-étoupe, sinon changer le joint']],
+  pannes: [['Ne ferme plus complètement', 'Sphère entartrée', 'Couper l\'eau en amont, remplacer la vanne, puis la manœuvrer deux fois par an'], ['Fuite au carré de manœuvre', 'Presse-étoupe', 'Resserrer l\'écrou de presse-étoupe, sinon changer le joint']],
   questions: ['Diamètre ?', 'Usage : générale ou appareil ?', 'Avec purge ?'],
   argument: 'Une vanne qui ferme vraiment, c\'est l\'assurance de pouvoir couper vite en cas de fuite.' },
 
@@ -152,7 +152,7 @@ export default [
   compatible: ['Réseaux sanitaires et chauffage', 'Électrovannes'],
   installation: ['Antibélier vertical, au plus près du robinet', 'Points fixes de part et d\'autre d\'un compensateur'],
   avec: ['Colliers', 'Points fixes', 'Réducteur de pression'],
-  pannes: [['Claquement quand le lave-linge coupe l\'eau', 'Fermeture rapide sous forte pression', 'Antibélier, baisser la pression'], ['Tuyau qui craque en chauffe', 'Dilatation bloquée', 'Colliers glissants']],
+  pannes: [['Claquement quand le lave-linge coupe l\'eau', 'Fermeture rapide sous forte pression', 'Antibélier, baisser la pression'], ['Tuyau qui craque en chauffe', 'Dilatation bloquée', 'Remplacer les colliers serrés par des colliers glissants et libérer les traversées de mur']],
   questions: ['Bruit à la fermeture d\'un robinet ?', 'Pression du réseau ?'],
   argument: 'Plus de coups dans les tuyaux, et des raccords qui durent plus longtemps.' },
 
@@ -165,7 +165,7 @@ export default [
   compatible: ['Bondes', 'Tubes PVC 32 / 40'],
   installation: ['Garde d\'eau suffisante', 'Accessible pour le nettoyage', 'Joints bien en place'],
   avec: ['Bonde', 'Joints', 'Tube PVC'],
-  pannes: [['Odeurs', 'Siphon vide ou désamorcé', 'Remplir, ventilation'], ['Écoulement lent', 'Bouchon de cheveux ou graisse', 'Démonter le culot et déboucher le siphon'], ['Fuite', 'Joint écrasé', 'Changer le joint']],
+  pannes: [['Odeurs', 'Siphon vide ou désamorcé', 'Faire couler l\'eau pour remplir le siphon, poser un clapet aérateur s\'il se vide'], ['Écoulement lent', 'Bouchon de cheveux ou graisse', 'Démonter le culot et déboucher le siphon'], ['Fuite', 'Joint écrasé', 'Démonter le siphon, poser un joint neuf bien à plat et resserrer à la main']],
   questions: ['Quel appareil ?', 'Place sous le meuble ?'],
   argument: 'Le siphon est la seule barrière contre les odeurs : il doit toujours avoir de l\'eau.' },
 
@@ -178,7 +178,7 @@ export default [
   compatible: ['Siphons 32 / 40', 'Vasques, éviers, baignoires'],
   installation: ['Joints bien positionnés', 'Serrage sans excès'],
   avec: ['Siphon', 'Joints', 'Mastic sanitaire'],
-  pannes: [['Fuite sous la vasque', 'Joint de bonde', 'Resserrer l\'écrou de bonde, sinon refaire l\'étanchéité'], ['Clic-clac bloqué', 'Calcaire, cheveux', 'Nettoyer']],
+  pannes: [['Fuite sous la vasque', 'Joint de bonde', 'Resserrer l\'écrou de bonde, sinon refaire l\'étanchéité'], ['Clic-clac bloqué', 'Calcaire, cheveux', 'Dévisser le bouchon clic-clac, retirer les cheveux et le détartrer au vinaigre blanc']],
   questions: ['Avec trop-plein ?', 'Quel appareil ?'],
   argument: 'La bonne bonde, c\'est une vasque qui se vide bien et ne fuit jamais.' },
 
@@ -204,7 +204,7 @@ export default [
   compatible: ['Robinets d\'arrêt', 'Flexibles', 'Cartouches de rechange de la marque'],
   installation: ['Rincer les tuyaux avant de poser', 'Robinets d\'arrêt en amont', 'Fixation stable'],
   avec: ['Flexibles', 'Robinets d\'arrêt', 'Cartouche de rechange', 'Mousseur'],
-  pannes: [['Goutte au bec', 'Cartouche usée', 'Remplacer la cartouche'], ['Levier dur', 'Calcaire', 'Détartrer ou remplacer la cartouche'], ['Faible débit', 'Mousseur entartré', 'Nettoyer']],
+  pannes: [['Goutte au bec', 'Cartouche usée', 'Couper l\'eau, démonter le levier et poser une cartouche neuve du même diamètre'], ['Levier dur', 'Calcaire', 'Détartrer ou remplacer la cartouche'], ['Faible débit', 'Mousseur entartré', 'Dévisser le mousseur du bec, le détartrer au vinaigre blanc ou le remplacer']],
   questions: ['Quel usage ?', 'Raccordement existant ?', 'Marque de l\'ancien ?'],
   argument: 'Une cartouche se change en 10 minutes : pas besoin de changer tout le mitigeur.' },
 
@@ -217,7 +217,7 @@ export default [
   compatible: ['Mécanismes de chasse', 'Robinet d\'arrêt WC'],
   installation: ['Couper l\'eau', 'Régler le niveau sous le trop-plein', 'Ne pas toucher le mécanisme'],
   avec: ['Robinet d\'arrêt', 'Flexible', 'Mécanisme de chasse'],
-  pannes: [['L\'eau coule en permanence', 'Niveau trop haut ou membrane', 'Régler le niveau sous le trop-plein, changer la membrane'], ['Remplissage lent', 'Filtre entartré', 'Nettoyer'], ['Sifflement au remplissage', 'Vieux modèle', 'Remplacer par un robinet flotteur silencieux']],
+  pannes: [['L\'eau coule en permanence', 'Niveau trop haut ou membrane', 'Régler le niveau sous le trop-plein, changer la membrane'], ['Remplissage lent', 'Filtre entartré', 'Couper l\'eau, démonter le filtre à l\'entrée du robinet flotteur et le détartrer'], ['Sifflement au remplissage', 'Vieux modèle', 'Remplacer par un robinet flotteur silencieux']],
   questions: ['Arrivée latérale ou par le bas ?', 'Réservoir attenant ou suspendu ?'],
   argument: 'Une chasse qui coule, c\'est jusqu\'à 200 litres par jour perdus.' },
 
@@ -230,7 +230,7 @@ export default [
   compatible: ['Chauffe-eau électrique, thermodynamique', 'Groupe de sécurité', 'Réducteur de pression'],
   installation: ['Entre le groupe de sécurité et le ballon', 'Prégonfler à la pression du réducteur', 'Accessible pour le contrôle'],
   avec: ['Réducteur de pression', 'Groupe de sécurité', 'Té, flexible'],
-  pannes: [['Le groupe coule encore', 'Vase dégonflé ou trop petit', 'Regonfler à la pression du réseau, ou prendre un vase plus grand'], ['Eau à la valve', 'Membrane percée', 'Remplacer']],
+  pannes: [['Le groupe coule encore', 'Vase dégonflé ou trop petit', 'Regonfler à la pression du réseau, ou prendre un vase plus grand'], ['Eau à la valve', 'Membrane percée', 'Isoler et vidanger le vase, puis le remplacer par un vase sanitaire neuf']],
   questions: ['Volume du ballon ?', 'Pression d\'eau ?', 'Le groupe coule-t-il à chaque chauffe ?'],
   argument: 'Plus d\'eau perdue au groupe de sécurité à chaque chauffe.' },
 
@@ -256,7 +256,7 @@ export default [
   compatible: ['Filtre anti-impuretés en amont', 'Chauffe-eau, lave-linge'],
   installation: ['Après le compteur, avant le chauffe-eau', 'By-pass pour l\'entretien'],
   avec: ['Recharges', 'Filtre à sédiments', 'Kit by-pass'],
-  pannes: [['Calcaire toujours présent', 'Recharge épuisée ou eau trop dure', 'Recharger, adoucisseur'], ['Fuite au bol', 'Joint', 'Remplacer']],
+  pannes: [['Calcaire toujours présent', 'Recharge épuisée ou eau trop dure', 'Changer la recharge de polyphosphates ; si l\'eau est très dure, poser un adoucisseur'], ['Fuite au bol', 'Joint', 'Couper l\'eau, changer le joint torique du bol, le graisser au silicone et revisser']],
   questions: ['Dureté de l\'eau ?', 'Protéger un appareil ou toute la maison ?'],
   argument: 'Une protection simple et peu chère pour le chauffe-eau et les machines.' },
 
@@ -269,7 +269,7 @@ export default [
   compatible: ['Ballon avec piquage de retour', 'Chaudière avec ballon', 'Calorifuge'],
   installation: ['Isoler toute la boucle', 'Clapet anti-retour', 'Respecter les températures anti-légionelle'],
   avec: ['Circulateur sanitaire', 'Clapet', 'Calorifuge', 'Horloge'],
-  pannes: [['Eau chaude longue à venir', 'Horloge du circulateur mal programmée', 'Vérifier l\'horloge'], ['Consommation forte', 'Boucle mal isolée', 'Calorifuger']],
+  pannes: [['Eau chaude longue à venir', 'Horloge du circulateur mal programmée', 'Reprogrammer l\'horloge du circulateur sur les heures où l\'on puise l\'eau chaude'], ['Consommation forte', 'Boucle mal isolée', 'Calorifuger tout le circuit de bouclage, aller et retour, avec des manchons isolants']],
   questions: ['Distance du ballon au point le plus loin ?', 'Type de production d\'eau chaude ?'],
   argument: 'De l\'eau chaude tout de suite, sans faire couler des litres d\'eau froide.' }
 ];

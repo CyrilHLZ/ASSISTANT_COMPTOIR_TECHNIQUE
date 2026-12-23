@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
 import Html from '../components/Html.jsx';
 import { M } from '../moteur/index.js';
+import * as MP from '../moteur/moteur-pages.js';
 import { codeEquipe, enregistrerVendeur, envoyerProgression, lireProgression, retirerVendeur, suiviEquipe, vendeur as vendeurEnregistre } from '../partage.js';
 import '../styles/formations.css';
 
@@ -266,11 +267,11 @@ function SuiviEquipe() {
       {vendeurs.length === 0 ? <p className="qhint">Personne n'a encore enregistré de progression.</p> : (
         <div className="fmsuivitab">
           <table className="rtable">
-            <thead><tr><th>Vendeur</th>{M.FORMS.map(([fid, n]) => <th key={fid}>{COURT[fid] || n}</th>)}<th>Dernière activité</th><th></th></tr></thead>
+            <thead><tr><th>Vendeur</th>{MP.FORMS.map(([fid, n]) => <th key={fid}>{COURT[fid] || n}</th>)}<th>Dernière activité</th><th></th></tr></thead>
             <tbody>{vendeurs.map(v => (
               <tr key={v.nom}>
                 <td><b>{v.nom}</b></td>
-                {M.FORMS.map(([fid]) => {
+                {MP.FORMS.map(([fid]) => {
                   const r = v.f[fid];
                   return <td key={fid} className={r?.badge ? 'fmok' : ''}>{r ? <>{r.modules}/{r.total} modules<br /><small>{r.examen != null ? `Examen ${r.examen} %` : 'Examen non passé'}{r.badge ? ' ★' : ''}</small></> : '—'}</td>;
                 })}
@@ -294,9 +295,9 @@ const aBadge = fid => (lire(REGLAGES[fid].cle).meilleur ?? 0) >= SEUIL;
 
 /** Formations : choix de la formation, puis la formation elle-même (ou le suivi d'équipe) */
 export default function Formations() {
-  const { id = M.FORMS[0][0] } = useParams();
+  const { id = MP.FORMS[0][0] } = useParams();
   const suivi = id === 'equipe';
-  const choix = REGLAGES[id] ? id : M.FORMS[0][0];
+  const choix = REGLAGES[id] ? id : MP.FORMS[0][0];
   const [F, setF] = useState(null);
   const [nom, setNom] = useState(vendeurEnregistre);
   useEffect(() => {
@@ -312,7 +313,7 @@ export default function Formations() {
       <div className="cphead"><div><h1>Formations</h1><p className="qhint" style={{ margin: 0 }}>Les formations expert comptoir : modules, quiz, examen final et badge.</p></div></div>
       <Identite nom={nom} setNom={setNom} />
       <div className="fmgrid">
-        {M.FORMS.map(([fid, n, ic, c, d]) => {
+        {MP.FORMS.map(([fid, n, ic, c, d]) => {
           const on = !suivi && fid === choix;
           return (
             <Link key={fid} to={`/formations/${fid}`} className={'fmcard' + (on ? ' on' : '')} aria-current={on ? 'page' : undefined} style={{ '--c': c }}>

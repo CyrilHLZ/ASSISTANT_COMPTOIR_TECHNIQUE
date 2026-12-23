@@ -1,5 +1,6 @@
 import { DOMAINES, PRODUITS } from '../fonctionnement/produits.js';
 import { QCM, KITS } from './banque.js';
+import { SYMBOLES, SOSIES, SYMBOLE } from './symboles.js';
 
 // Quiz : rassemble les questions écrites à la main (banque.js) et des questions fabriquées
 // à partir des fiches Fonctionnement, puis tire une série équilibrée.
@@ -9,6 +10,7 @@ import { QCM, KITS } from './banque.js';
 //   - ident : « Quel produit correspond… ? » → le nom de X parmi des produits du même domaine
 //   - elem  : « X : « Bilame » ? »           → la définition, parmi celles des autres éléments de X (puis du domaine)
 //   - panne : « X — symptôme, cause : que faire ? » → la solution, parmi celles d'autres produits du domaine
+//   - schema : un symbole de schéma électrique → son nom, et un nom → le bon symbole parmi quatre dessins (symboles.js)
 // Les mauvaises réponses trop proches de la bonne (mots en commun, produits « frères ») sont écartées.
 
 export const THEMES = [
@@ -16,7 +18,8 @@ export const THEMES = [
   ['util', 'Utilité', 'list'],
   ['choix', 'Choix et repères', 'sliders'],
   ['panne', 'Pannes', 'alert'],
-  ['kit', 'Assemblages', 'puzzle']
+  ['kit', 'Assemblages', 'puzzle'],
+  ['schema', 'Schémas et symboles', 'zap']
 ];
 export const NOM_THEME = Object.fromEntries(THEMES.map(([id, nom]) => [id, nom]));
 export const DOM = Object.fromEntries(DOMAINES.map(([id, nom, ic, c]) => [id, { id, nom, ic, c }]));
@@ -27,24 +30,39 @@ const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const cleTexte = s => sansAccent(s).replace(/[^a-z0-9,.]+/g, '');
 const VIDES = new Set(('dans le la les des du de un une et ou en au aux sur par pour avec sans pas plus est sont son sa ses qui que quoi ne se ce ces cette tout tous toute '
   + 'trop mal tres bien peu selon entre apres avant sous chez leur leurs vers fait faire elle il ils on nous vous meme aussi comme').split(' '));
+/** Garde en mémoire le résultat d'une fonction d'un texte (mots, concepts : appelés très souvent sur les mêmes pièges) */
+const memo = f => { const m = new Map(); return s => { let v = m.get(s); if (v === undefined) m.set(s, (v = f(s))); return v; }; };
 // Mots significatifs d'un texte, au singulier (« piles » = « pile »)
-const mots = (s, min = 4) => new Set(sansAccent(s).split(/[^a-z0-9]+/).filter(m => m.length >= min && !VIDES.has(m)).map(m => (m.length > 4 ? m.replace(/[sx]$/, '') : m)));
+const motsBruts = (s, min = 4) => new Set(sansAccent(s).split(/[^a-z0-9]+/).filter(m => m.length >= min && !VIDES.has(m)).map(m => (m.length > 4 ? m.replace(/[sx]$/, '') : m)));
+const motsMemo = memo(s => motsBruts(s));
+export const mots = (s, min = 4) => (min === 4 ? motsMemo(s) : motsBruts(s, min));
 const partage = (a, b) => { for (const m of a) if (b.has(m)) return true; return false; };
 const communs = (a, b) => { let n = 0; for (const m of a) if (b.has(m)) n++; return n; };
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
 const point = s => (/[.!?…»]$/.test(s.trim()) ? s.trim() : s.trim() + '.');
 
 /** Pioche n textes au hasard, tous différents entre eux et de la bonne réponse : d'abord dans prio, puis dans liste.
- *  proche(a, b) : deux pièges trop proches l'un de l'autre ne sortent pas ensemble. */
+ *  proche(a, b) : deux pièges trop proches l'un de l'autre ne sortent pas ensemble. La recherche revient en arrière
+ *  si un premier choix bloque la suite : s'il existe n pièges compatibles, elle les trouve toujours (null sinon). */
 function piocher(liste, n, bonne, prio = [], proche = null) {
-  const vus = new Set([cleTexte(bonne)]), res = [];
+  const vus = new Set([cleTexte(bonne)]), cand = [];
   for (const t of [...melanger(prio), ...melanger(liste)]) {
-    if (res.length === n) break;
     const k = cleTexte(t);
-    if (vus.has(k) || (proche && res.some(x => proche(x, t)))) continue;
-    vus.add(k); res.push(t);
+    if (!vus.has(k)) { vus.add(k); cand.push(t); }
   }
-  return res.length === n ? res : null;
+  if (!proche) return cand.length >= n ? cand.slice(0, n) : null;
+  const res = [];
+  const chercher = i => {
+    if (res.length === n) return true;
+    for (let j = i; j <= cand.length - (n - res.length); j++) {
+      if (res.some(x => proche(x, cand[j]))) continue;
+      res.push(cand[j]);
+      if (chercher(j + 1)) return true;
+      res.pop();
+    }
+    return false;
+  };
+  return chercher(0) ? res : null;
 }
 const qcm = (base, bonne, faux) => {
   if (!faux) return null;
@@ -102,7 +120,7 @@ const CONCEPTS = [
   /mise en service/,
   /humid|etanche|sec\b/
 ];
-const concepts = s => { const t = sansAccent(s), r = new Set(); CONCEPTS.forEach((re, i) => { if (re.test(t)) r.add(i); }); return r; };
+const concepts = memo(s => { const t = sansAccent(s), r = new Set(); CONCEPTS.forEach((re, i) => { if (re.test(t)) r.add(i); }); return r; });
 
 // Verbes et mots passe-partout : une solution qui n'a rien d'autre (« Nettoyer ou remplacer », « Vérifier la notice »)
 // convient à presque toute panne, elle ne sert pas de piège.
@@ -118,18 +136,39 @@ const piegeValable = r => r.length >= 12 && objets(r) >= 1 && !VAGUE.test(sansAc
 // Pièges écartés question par question, après relecture : défendables pour cette cause précise
 export const JAMAIS = {
   'ap:sectionneur:2': /puissance demandee|retirer des appareils|isolement|pince/,
-  'ap:transfo:0': /un par un|retirer des appareils|surcharge/,
+  'ap:transfo:0': /un par un|retirer des appareils|surcharge|attendre/,
   'ap:transfo:1': /repartir/,
   'ap:parafoudre:0': /remplacer apres/,
-  'ap:relaisth:0': /relais plus fort/,
+  'ap:relaisth:0': /relais plus fort|refroidir/,
+  'ap:relaisth:2': /refroidir/,
+  'ap:prisespec:2': /controleur|isolement/,
+  'ap:onduleur:0': /routeur|decaler/,
+  'ap:minuterie:0': /mecanisme/,
+  'ap:disjoncteur:0': /revoir le calibre/,
+  'ap:prise:1': /tout debrancher/,
+  'ap:telerupteur:1': /a1-a2/,
   'ap:contacteurp:0': /transformateur/,
   'ap:contacteurp:2': /transformateur|section/,
   'ap:bobine:2': /section|puissance demandee|transformateur/,
   'ap:irve:0': /retirer des appareils/,
   'ap:radiateur:0': /cable|bornes/,
+  'ap:radiateur:2': /cable|bornes/,
+  'ap:plancher:0': /levier/,
+  'ap:chaudbois:2': /rearmer/,
+  'ap:pachybride:1': /debloquer ou remplacer/,
+  'ap:vanne3v:2': /refixer/,
+  'ap:chaudclassique:2': /desembou|vidanger et rincer/,
+  'ap:multisplit:1': /bac et le flotteur|ne repart pas/,
+  'ap:liaisons:1': /calorifug/,
+  'ap:gainesvmc:0': /givre revient/,
   'ap:chaudbois:0': /ramon/,
   'ap:pacae:1': /un tour/,
+  'ap:mitigeur:0': /joint ou le mecanisme/,
   'ap:mitigeur:1': /mecanisme/,
+  'ap:debitpression:0': /diametre superieur|dtu 60/,
+  'ap:reducteur:0': /detartrer, verifier/,
+  'ap:reducteur:1': /detartrer, verifier/,
+  'ap:detco:2': /alimentation et la batterie/,
   'ap:mitigeurthermo:1': /contacteur|resistance/,
   'ap:flotteur:2': /belier/,
   'ap:garage:0': /align|cellule/,
@@ -259,9 +298,25 @@ for (const p of PRODUITS) {
       : `${nom} — symptôme : « ${s} » ; cause : « ${c} ». Que faire ?`;
     const ex = nt ? point(`« ${s} » → ${minus(r)}`) : point(`${s} — ${minus(c)} → ${minus(r)}`);
     const proche = (a, b) => partage(concepts(a), concepts(b)) || communs(mots(a), mots(b)) >= 1;
+    if (!piocher(autres, 3, r, [], proche)) return; // pas trois pièges assez différents entre eux
     ajouter({ cle, fiche: p.id, theme: 'panne', src: 'auto' }, () =>
       qcm({ cle, fiche: p.id, theme: 'panne', q, ex }, r, piocher(autres, 3, r, [], proche)));
   });
+}
+
+// 3. Symboles des schémas électriques, rattachés à la fiche « Lire un schéma électrique ».
+//    sym : le dessin est affiché avec la question ; osym : les réponses sont des dessins (q.o garde les noms, pour la correction).
+//    Pièges : deux « sosies » au plus (symboles qui se ressemblent), le reste au hasard.
+if (FICHE.has('schemaselec')) {
+  const noms = SYMBOLES.map(s => s.nom);
+  for (const s of SYMBOLES) {
+    const sosies = () => melanger((SOSIES.find(g => g.includes(s.id)) || []).filter(id => id !== s.id)).slice(0, 2).map(id => SYMBOLE[id].nom);
+    const base = { fiche: 'schemaselec', theme: 'schema', ex: s.ex };
+    ajouter({ cle: 'sy:' + s.id, fiche: 'schemaselec', theme: 'schema', src: 'auto' }, () =>
+      qcm({ ...base, cle: 'sy:' + s.id, q: 'Sur un schéma électrique, que représente ce symbole ?', sym: s.id }, s.nom, piocher(noms, 3, s.nom, sosies())));
+    ajouter({ cle: 'sn:' + s.id, fiche: 'schemaselec', theme: 'schema', src: 'auto' }, () =>
+      qcm({ ...base, cle: 'sn:' + s.id, q: `Quel est le symbole de : ${minus(s.nom)} ?`, osym: true }, s.nom, piocher(noms, 3, s.nom, sosies())));
+  }
 }
 
 const PAR_CLE = new Map(CANDIDATS.map(c => [c.cle, c]));

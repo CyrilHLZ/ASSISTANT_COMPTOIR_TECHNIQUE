@@ -6,12 +6,13 @@ import MiseAJour from './components/MiseAJour.jsx';
 import Catalogue from './pages/Catalogue.jsx';
 import Famille from './pages/Famille.jsx';
 import Fiche from './pages/Fiche.jsx';
-import Recap from './pages/Recap.jsx';
-import Lexique from './pages/Lexique.jsx';
-import Substitutions from './pages/Substitutions.jsx';
-import Pannes from './pages/Pannes.jsx';
-import Outils from './pages/Outils.jsx';
-// Pages lourdes (3D, formations) chargées seulement à l'ouverture
+// Les autres pages sont chargées à leur ouverture : le premier affichage (catalogue, fiche) reste léger.
+// Hors ligne, le service worker les a déjà en cache.
+const Recap = lazy(() => import('./pages/Recap.jsx'));
+const Lexique = lazy(() => import('./pages/Lexique.jsx'));
+const Substitutions = lazy(() => import('./pages/Substitutions.jsx'));
+const Pannes = lazy(() => import('./pages/Pannes.jsx'));
+const Outils = lazy(() => import('./pages/Outils.jsx'));
 const Tableau = lazy(() => import('./pages/Tableau.jsx'));
 const Schema3D = lazy(() => import('./pages/Schema3D.jsx'));
 const Formations = lazy(() => import('./pages/Formations.jsx'));

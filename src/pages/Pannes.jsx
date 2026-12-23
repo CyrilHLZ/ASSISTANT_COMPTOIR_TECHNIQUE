@@ -4,6 +4,7 @@ import Icone from '../components/Icone.jsx';
 import Html from '../components/Html.jsx';
 import { useCalcul, ChampsCalcul } from '../components/Calcul.jsx';
 import { M, lienTereva } from '../moteur/index.js';
+import * as MP from '../moteur/moteur-pages.js';
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const texteDe = d => norm([d.t, ...d.steps, ...d.ref.flat(), ...d.prod].join(' '));
@@ -24,7 +25,7 @@ function CalculPanne({ d }) {
 }
 
 function FichePanne({ d, ouverte }) {
-  const fam = M.PN_FAM.find(f => f[0] === d.fam);
+  const fam = MP.PN_FAM.find(f => f[0] === d.fam);
   return (
     <details className="pnc" open={ouverte || undefined}>
       <summary><Icone nom={fam ? fam[2] : 'wrench'} /><span>{d.t}<small>{fam?.[1]} · {d.ref.length} mesure{d.ref.length > 1 ? 's' : ''}</small></span></summary>
@@ -56,9 +57,9 @@ export default function Pannes() {
   const fiche = params.get('fiche') || '';
   const [fam, setFam] = useState('tout');
   const [q, setQ] = useState('');
-  const index = useMemo(() => new Map(M.DIAG.map(d => [d.id, texteDe(d)])), []);
+  const index = useMemo(() => new Map(MP.DIAG.map(d => [d.id, texteDe(d)])), []);
   const mots = norm(q.trim()).split(/\s+/).filter(Boolean);
-  const liste = M.DIAG.filter(d => (fiche ? d.cats.includes(fiche) : fam === 'tout' || d.fam === fam) && mots.every(w => index.get(d.id).includes(w)));
+  const liste = MP.DIAG.filter(d => (fiche ? d.cats.includes(fiche) : fam === 'tout' || d.fam === fam) && mots.every(w => index.get(d.id).includes(w)));
   const nomFiche = fiche && M.CATS[fiche]?.name;
   const choisir = k => { setFam(k); if (fiche) setParams({}); };
 
@@ -70,7 +71,7 @@ export default function Pannes() {
       </div>
       <section className="card">
         <div className="chips" role="group" aria-label="Famille">
-          {M.PN_FAM.map(([k, l, ic]) => <button key={k} type="button" className="chip" aria-pressed={!fiche && fam === k} onClick={() => choisir(k)}><Icone nom={ic} />{l}</button>)}
+          {MP.PN_FAM.map(([k, l, ic]) => <button key={k} type="button" className="chip" aria-pressed={!fiche && fam === k} onClick={() => choisir(k)}><Icone nom={ic} />{l}</button>)}
         </div>
         <input type="search" className="glq" style={{ marginTop: 10 }} autoComplete="off" value={q} onChange={e => setQ(e.target.value)}
           placeholder="Chercher une panne ou une mesure (ex. différentiel, pression, sonde, pile…)" />
@@ -83,7 +84,7 @@ export default function Pannes() {
         <div style={{ overflowX: 'auto' }}>
           <table className="rtable">
             <thead><tr><th>Mesure</th><th>Valeur normale</th><th>Domaine</th></tr></thead>
-            <tbody>{M.PN_QUICK.map(([a, b, d]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td><td>{d}</td></tr>)}</tbody>
+            <tbody>{MP.PN_QUICK.map(([a, b, d]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td><td>{d}</td></tr>)}</tbody>
           </table>
         </div>
         <p className="qhint" style={{ margin: '8px 0 0' }}>Sources : NF C 15-100 (isolement, terre, continuité), NF DTU 60.11 (débits de base), arrêté du 30 novembre 2005 (50 °C en salle de bain), notices fabricants.</p>

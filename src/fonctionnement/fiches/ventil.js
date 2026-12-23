@@ -9,7 +9,7 @@ export default [
   compatible: ['Bouches autoréglables', 'Entrées d\'air en menuiserie', 'Commande 2 vitesses'],
   installation: ['Caisson dans les combles, suspendu', 'Gaines tendues, sans écrasement', 'Rejet en toiture, jamais dans les combles', 'Circuit dédié protégé à 2 A'],
   avec: ['Gaines', 'Bouches', 'Entrées d\'air', 'Sortie de toit', 'Commande'],
-  pannes: [['Condensation, moisissures', 'Débit insuffisant', 'Nettoyer les bouches, vérifier le caisson'], ['Bruit', 'Gaines non isolées, caisson posé à même le plancher', 'Suspendre le caisson, poser des gaines isolées'], ['Moteur arrêté', 'Disjoncteur ou condensateur', 'Vérifier']],
+  pannes: [['Condensation, moisissures', 'Débit insuffisant', 'Nettoyer les bouches, vérifier le caisson'], ['Bruit', 'Gaines non isolées, caisson posé à même le plancher', 'Suspendre le caisson, poser des gaines isolées'], ['Moteur arrêté', 'Disjoncteur ou condensateur', 'Réarmer le disjoncteur de la VMC, sinon, courant coupé, tester et changer le condensateur']],
   questions: ['Nombre de pièces humides ?', 'Combles accessibles ?', 'Remplacement ou neuf ?'],
   argument: 'Une VMC qui tourne, c\'est un logement sain et moins de chauffage gaspillé à cause de l\'humidité.' },
 
@@ -35,7 +35,7 @@ export default [
   compatible: ['VMC de la même gamme', 'Menuiseries avec mortaise'],
   installation: ['Bouches en haut, loin de la porte', 'Entrées d\'air dans les pièces de vie seulement', 'Portes détalonnées de 1 à 2 cm'],
   avec: ['Manchons', 'Gaines', 'Capots extérieurs'],
-  pannes: [['Peu d\'aspiration', 'Bouche encrassée', 'Nettoyer à l\'eau savonneuse'], ['Air froid', 'Entrée d\'air mal placée', 'Reposer l\'entrée d\'air en partie haute de la menuiserie, loin du lit']],
+  pannes: [['Peu d\'aspiration', 'Bouche encrassée', 'Déposer la bouche, la laver à l\'eau savonneuse et la laisser sécher avant de la remonter'], ['Air froid', 'Entrée d\'air mal placée', 'Reposer l\'entrée d\'air en partie haute de la menuiserie, loin du lit']],
   questions: ['Type de VMC ?', 'Pièce concernée ?', 'Rue bruyante ?'],
   argument: 'Une bouche nettoyée deux fois par an, c\'est une VMC qui fait son travail.' },
 
@@ -48,7 +48,7 @@ export default [
   compatible: ['Caissons VMC', 'Bouches et sorties de toit'],
   installation: ['Gaines tendues, sans écrasement', 'Pas de point bas', 'Colliers serrés'],
   avec: ['Colliers', 'Sortie de toit', 'Isolant', 'Adhésif aluminium'],
-  pannes: [['Condensation dans la gaine', 'Gaine non isolée', 'Isoler'], ['Débit faible', 'Gaine écrasée ou trop longue', 'Reprendre']],
+  pannes: [['Condensation dans la gaine', 'Gaine non isolée', 'Remplacer la gaine par une gaine isolée dans les combles, ou la calorifuger'], ['Débit faible', 'Gaine écrasée ou trop longue', 'Remplacer la gaine écrasée, la tendre sans coudes inutiles et raccourcir le trajet']],
   questions: ['Combles chauffés ou non ?', 'Longueur à poser ?'],
   argument: 'Des gaines tendues et isolées, c\'est moins de bruit et plus de débit.' },
 
@@ -61,7 +61,7 @@ export default [
   compatible: ['Liaisons et supports', 'Pompe de relevage', 'Wi-Fi'],
   installation: ['Frigoriste certifié', 'Pente des condensats', 'Unité extérieure dégagée'],
   avec: ['Liaisons frigorifiques', 'Support', 'Goulottes', 'Pompe de relevage'],
-  pannes: [['Ne refroidit plus', 'Fuite de fluide', 'Frigoriste'], ['Fuite d\'eau', 'Condensats bouchés', 'Nettoyer'], ['Odeur', 'Filtres sales', 'Nettoyer']],
+  pannes: [['Ne refroidit plus', 'Fuite de fluide', 'Appeler un frigoriste certifié pour trouver la fuite et refaire la charge de fluide'], ['Fuite d\'eau', 'Condensats bouchés', 'Déboucher le bac et le tuyau de condensats de l\'unité intérieure et vérifier la pente'], ['Mauvaise odeur au démarrage', 'Filtres sales', 'Laver les filtres à l\'eau tiède, les sécher, et traiter l\'échangeur avec un nettoyant clim']],
   questions: ['Combien de pièces ?', 'Surface ?', 'Place pour l\'unité extérieure ?'],
   argument: 'Une seule unité dehors pour plusieurs pièces : discrétion et confort.' },
 
@@ -74,7 +74,7 @@ export default [
   compatible: ['Unités extérieures de la marque', 'Multi-split selon le modèle'],
   installation: ['Faux plafond adapté', 'Évacuation des condensats', 'Frigoriste certifié'],
   avec: ['Liaisons', 'Kit de condensats', 'Télécommande filaire'],
-  pannes: [['Fuite d\'eau', 'Pompe de condensats HS', 'Remplacer'], ['Mauvaise diffusion', 'Volets mal réglés', 'Régler']],
+  pannes: [['Fuite d\'eau', 'Pompe de condensats HS', 'Couper le courant, vider le bac et remplacer la pompe de relevage intégrée'], ['Mauvaise diffusion', 'Volets mal réglés', 'Régler l\'orientation et le balayage des volets avec la télécommande']],
   questions: ['Faux plafond ?', 'Usage commerce ou maison ?'],
   argument: 'Invisible au plafond ou discret au sol : la bonne forme pour chaque pièce.' },
 
@@ -87,7 +87,7 @@ export default [
   compatible: ['Clim, PAC air/air, air/eau split', 'Goulottes'],
   installation: ['Évasement propre (dudgeonnière)', 'Serrage au couple', 'Tirage au vide', 'Frigoriste certifié'],
   avec: ['Goulotte', 'Câble de liaison', 'Évacuation condensats', 'Manchons'],
-  pannes: [['Perte de puissance', 'Fuite au raccord dudgeon', 'Frigoriste : refaire le dudgeon, tirer au vide, recharger'], ['Givre sur les tubes', 'Isolation abîmée', 'Isoler']],
+  pannes: [['Perte de puissance', 'Fuite au raccord dudgeon', 'Frigoriste : refaire le dudgeon, tirer au vide, recharger'], ['Tubes qui gouttent ou se couvrent de givre', 'Isolation abîmée', 'Refaire l\'isolant abîmé ; si le givre revient, faire contrôler la charge par un frigoriste']],
   questions: ['Distance entre les unités ?', 'Diamètres de l\'appareil ?'],
   argument: 'Une liaison bien faite, c\'est une clim qui ne perd pas son fluide.' },
 
@@ -100,7 +100,7 @@ export default [
   compatible: ['Climatiseurs, chaudières à condensation, déshumidificateurs'],
   installation: ['Câbler le contact d\'alarme', 'Refoulement vers un siphon', 'Nettoyer le réservoir'],
   avec: ['Goulotte', 'Tube de refoulement', 'Siphon', 'Pastilles antibactériennes'],
-  pannes: [['Fuite d\'eau', 'Pompe HS ou bouchée', 'Nettoyer, remplacer'], ['Bruit', 'Pompe qui tourne à vide', 'Vérifier le flotteur']],
+  pannes: [['Fuite d\'eau', 'Pompe HS ou bouchée', 'Couper le courant, nettoyer le bac et le flotteur ; si la pompe ne repart pas, la changer'], ['Bruit', 'Pompe qui tourne à vide', 'Couper le courant, nettoyer le flotteur grippé et contrôler le clapet anti-retour']],
   questions: ['Clim ou chaudière ?', 'Hauteur à remonter ?', 'Pièce de nuit ?'],
   argument: 'Une pompe silencieuse et une alarme câblée : pas de dégât des eaux.' },
 
@@ -113,7 +113,7 @@ export default [
   compatible: ['Tuyau d\'évacuation', 'Prise 230 V'],
   installation: ['Pièce fermée', 'Régler 50 à 60 %', 'Chercher la cause : ventilation, infiltration'],
   avec: ['Hygromètre', 'Tuyau'],
-  pannes: [['Ne récupère pas d\'eau', 'Pièce trop froide pour un modèle à compresseur', 'Modèle à dessiccation'], ['S\'arrête', 'Bac plein', 'Vider ou évacuer']],
+  pannes: [['Ne récupère pas d\'eau', 'Pièce trop froide pour un modèle à compresseur', 'Choisir un modèle à dessiccation, efficace dans les pièces froides (garage, cave)'], ['S\'arrête', 'Bac plein', 'Vider le bac, ou brancher un tuyau d\'évacuation continue vers un siphon']],
   questions: ['Taille et température de la pièce ?', 'Cause de l\'humidité ?'],
   argument: 'Le déshumidificateur soulage, mais la vraie solution reste la ventilation.' },
 
@@ -126,7 +126,7 @@ export default [
   compatible: ['Filtres de rechange de la marque'],
   installation: ['Dégager autour de l\'appareil', 'Changer les filtres selon la notice'],
   avec: ['Filtres de rechange'],
-  pannes: [['Efficacité faible', 'Filtre saturé', 'Remplacer'], ['Bruit', 'Vitesse élevée', 'Mode nuit']],
+  pannes: [['Efficacité faible', 'Filtre saturé', 'Remplacer le filtre (HEPA, charbon) par la bonne référence et remettre le voyant à zéro'], ['Bruit', 'Vitesse élevée', 'Passer en mode nuit ou auto, ou choisir un modèle plus puissant pour la surface']],
   questions: ['Surface ?', 'Allergies, odeurs ?'],
   argument: 'Un air plus sain, surtout pour les personnes allergiques.' },
 
@@ -139,7 +139,7 @@ export default [
   compatible: ['PAC air/eau réversible', 'Vannes 2 voies', 'Thermostat'],
   installation: ['Tubes isolés contre la condensation', 'Évacuation des condensats', 'Purge'],
   avec: ['Vanne 2 voies', 'Thermostat', 'Pompe de condensats'],
-  pannes: [['Fuite d\'eau', 'Condensats', 'Nettoyer'], ['Pas de soufflage', 'Moteur ou thermostat', 'Vérifier']],
+  pannes: [['Fuite d\'eau', 'Bac ou évacuation des condensats bouché (mode froid)', 'Nettoyer le bac à condensats, déboucher son évacuation et vérifier la pente'], ['Pas de soufflage', 'Moteur ou thermostat', 'Contrôler la consigne et le thermostat, puis, courant coupé, tester le moteur']],
   questions: ['PAC réversible ?', 'Chauffage seul ou rafraîchissement ?'],
   argument: 'Avec une PAC réversible, le même émetteur chauffe l\'hiver et rafraîchit l\'été.' },
 
@@ -152,7 +152,7 @@ export default [
   compatible: ['Point de centre existant', 'Interrupteur ou télécommande'],
   installation: ['Fixation solide au plafond', 'Hauteur de sécurité des pales', 'Équilibrage'],
   avec: ['Crochet', 'Domino', 'Télécommande'],
-  pannes: [['Vibrations', 'Pales déséquilibrées', 'Équilibrer'], ['Ne tourne pas', 'Récepteur', 'Vérifier']],
+  pannes: [['Vibrations', 'Pales déséquilibrées', 'Couper le courant, resserrer les vis des pales et équilibrer avec le kit de masselottes'], ['Ne tourne pas', 'Récepteur de télécommande HS ou désappairé', 'Changer la pile et réappairer la télécommande, sinon, courant coupé, changer le récepteur']],
   questions: ['Surface ?', 'Hauteur sous plafond ?'],
   argument: 'Quelques watts pour gagner plusieurs degrés de confort ressenti.' }
 ];

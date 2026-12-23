@@ -22,7 +22,7 @@ export default [
   compatible: ['Onduleur de la même marque', 'Panneaux de puissance adaptée'],
   installation: ['Fixé sur la structure', 'Connecteurs identiques', 'Mise en service avec l\'onduleur'],
   avec: ['Onduleur compatible', 'Connecteurs MC4'],
-  pannes: [['Un panneau à zéro', 'Optimiseur HS', 'Remplacer'], ['Communication perdue', 'Passerelle', 'Vérifier']],
+  pannes: [['Un panneau à zéro', 'Optimiseur HS', 'Arrêter l\'onduleur, ouvrir le sectionneur DC, remplacer l\'optimiseur et l\'appairer'], ['Communication perdue', 'Passerelle débranchée ou déconnectée de la box', 'Redémarrer la passerelle et vérifier son raccordement à la box (câble ou Wi-Fi)']],
   questions: ['Ombrages ?', 'Orientations différentes ?'],
   argument: 'Une cheminée qui fait de l\'ombre ne pénalise plus toute l\'installation.' },
 
@@ -35,7 +35,7 @@ export default [
   compatible: ['Onduleurs, panneaux', 'Tableau électrique'],
   installation: ['Selon la norme et le guide UTE C15-712', 'Étiquetage obligatoire', 'Câbles solaires et connecteurs identiques'],
   avec: ['Câbles solaires', 'Étiquettes', 'Connecteurs MC4'],
-  pannes: [['Onduleur sans tension DC', 'Sectionneur ouvert', 'Fermer'], ['Parafoudre en défaut', 'Surtension', 'Remplacer la cartouche']],
+  pannes: [['Onduleur sans tension DC', 'Sectionneur ouvert', 'Refermer le sectionneur DC du coffret, après avoir vérifié pourquoi il était ouvert'], ['Parafoudre en défaut', 'Cartouche usée par une surtension (foudre)', 'Ouvrir les sectionneurs AC et DC, changer la cartouche par une identique (AC ou DC)']],
   questions: ['Nombre de chaînes ?', 'Tension et courant ?', 'Puissance de l\'onduleur ?'],
   argument: 'Le coffret, c\'est la sécurité de l\'installation et de la personne qui intervient.' },
 
@@ -48,7 +48,7 @@ export default [
   compatible: ['Panneaux, onduleurs, optimiseurs'],
   installation: ['Sertir avec l\'outil prévu', 'Ne jamais déconnecter en charge', 'Fixer les câbles, pas dans l\'eau'],
   avec: ['Pince à sertir MC4', 'Clé de déconnexion', 'Colliers anti-UV'],
-  pannes: [['Échauffement d\'un connecteur', 'Mauvais sertissage ou marques mélangées', 'Refaire avec deux connecteurs du même fabricant, sertis à la bonne pince'], ['Défaut d\'isolement', 'Câble abîmé', 'Remplacer']],
+  pannes: [['Échauffement d\'un connecteur', 'Mauvais sertissage ou marques mélangées', 'Couper AC puis DC, refaire avec deux MC4 du même fabricant, sertis à la bonne pince'], ['Défaut d\'isolement', 'Câble abîmé', 'Arrêter l\'onduleur, ouvrir le sectionneur DC, remplacer le tronçon de câble abîmé']],
   questions: ['Longueur des câbles ?', 'Marque des connecteurs ?'],
   argument: 'La plupart des incendies PV viennent d\'un connecteur mal serti : on ne transige pas.' },
 
@@ -61,7 +61,7 @@ export default [
   compatible: ['Panneaux de la bonne épaisseur', 'Couvertures prévues par le fabricant'],
   installation: ['Fixer dans la charpente', 'Respecter l\'étanchéité', 'Travail en hauteur sécurisé'],
   avec: ['Crochets', 'Rails', 'Brides', 'Tresse de terre'],
-  pannes: [['Infiltration', 'Tuile mal reposée', 'Reprendre la couverture'], ['Panneau qui bouge', 'Bride desserrée', 'Resserrer']],
+  pannes: [['Infiltration d\'eau sous les panneaux', 'Tuile mal reposée', 'Reposer la tuile autour du crochet, l\'entailler si besoin pour qu\'elle reste à plat'], ['Panneau qui bouge', 'Bride desserrée', 'Resserrer les brides du panneau au couple indiqué par le fabricant du système']],
   questions: ['Type de toiture ?', 'Nombre de panneaux ?'],
   argument: 'Une bonne structure, c\'est un toit qui reste étanche pendant 25 ans.' },
 
@@ -74,7 +74,7 @@ export default [
   compatible: ['Compteur communicant', 'Routeur, batterie', 'Programmateurs'],
   installation: ['Déclaration en mairie', 'Demande de raccordement', 'Attestation de conformité'],
   avec: ['Routeur solaire', 'Programmateur', 'Batterie'],
-  pannes: [['Peu d\'économies', 'Consommation la nuit', 'Décaler les usages en journée, ajouter un routeur solaire'], ['Pas de rémunération', 'Contrat non signé', 'Démarches']],
+  pannes: [['Peu d\'économies', 'Consommation la nuit', 'Décaler les usages en journée, ajouter un routeur solaire'], ['Pas de rémunération', 'Contrat d\'achat du surplus non signé', 'Signer le contrat d\'achat du surplus sur le portail EDF OA après la mise en service']],
   questions: ['Consommation annuelle ?', 'Présence la journée ?', 'Vente du surplus ?'],
   argument: 'Le meilleur kWh, c\'est celui qu\'on produit et qu\'on consomme soi-même.' },
 
@@ -87,7 +87,7 @@ export default [
   compatible: ['Circuit dédié avec disjoncteur et différentiel', 'Support adapté'],
   installation: ['Déclarer la production', 'Fixation solide contre le vent', 'Circuit dédié plutôt qu\'une prise multiple'],
   avec: ['Support', 'Disjoncteur', 'Prise dédiée'],
-  pannes: [['Pas de production', 'Micro-onduleur déconnecté', 'Vérifier'], ['Production faible', 'Ombre', 'Déplacer']],
+  pannes: [['Pas de production', 'Micro-onduleur déconnecté', 'Débrancher la prise, reconnecter les MC4 panneau/micro-onduleur, puis rebrancher'], ['Production faible', 'Ombre', 'Déplacer le panneau loin de l\'ombre des arbres et murs, face au sud si possible']],
   questions: ['Où installer ?', 'Consommation de jour ?'],
   argument: 'Simple pour débuter, à condition de respecter le raccordement et la déclaration.' },
 
@@ -100,7 +100,7 @@ export default [
   compatible: ['Chaudière, résistance électrique', 'Vase d\'expansion solaire'],
   installation: ['Vase solaire spécifique', 'Purge et remplissage du glycol', 'Protection contre la surchauffe'],
   avec: ['Glycol', 'Vase solaire', 'Purgeur solaire'],
-  pannes: [['Pas de chauffe solaire', 'Circulateur ou sonde', 'Vérifier'], ['Pression qui chute', 'Fuite ou vaporisation', 'Contrôler']],
+  pannes: [['Pas de chauffe solaire', 'Circulateur bloqué ou sonde de capteur défectueuse', 'Tester le circulateur en mode manuel, mesurer les sondes, remplacer la pièce HS'], ['Pression qui chute', 'Fuite ou vaporisation du liquide en surchauffe', 'Trouver la fuite ou la soupape qui a lâché, contrôler le vase, recompléter le liquide']],
   questions: ['Nombre de personnes ?', 'Orientation du toit ?', 'Appoint existant ?'],
   argument: 'Le soleil chauffe gratuitement la moitié de l\'eau chaude de l\'année.' },
 
@@ -113,7 +113,7 @@ export default [
   compatible: ['Onduleurs, routeurs, batteries', 'Box domotique'],
   installation: ['Pinces dans le bon sens', 'Au point de raccordement'],
   avec: ['Pinces de courant', 'Câble réseau', 'Répéteur Wi-Fi'],
-  pannes: [['Valeurs inversées', 'Pince à l\'envers', 'Retourner'], ['Plus de données', 'Wi-Fi', 'Reconnecter']],
+  pannes: [['Production et consommation inversées', 'Pince de mesure posée à l\'envers', 'Couper le courant, retourner la pince sur le câble dans le sens de la notice'], ['Plus de données', 'Module déconnecté du Wi-Fi (box changée ou trop loin)', 'Reconnecter le module au Wi-Fi via l\'appli, ou ajouter un répéteur s\'il capte mal']],
   questions: ['Quel onduleur ?', 'Wi-Fi au tableau ?'],
   argument: 'Voir sa production, c\'est repérer une panne avant qu\'elle coûte cher.' }
 ];

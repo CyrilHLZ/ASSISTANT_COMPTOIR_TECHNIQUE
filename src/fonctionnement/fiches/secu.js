@@ -9,7 +9,7 @@ export default [
   compatible: ['Centrale d\'alarme', 'Transmetteur'],
   installation: ['En hauteur et visible', 'Câbler l\'autoprotection', 'Tester avec les voisins prévenus'],
   avec: ['Piles', 'Batterie 12 V', 'Câble alarme'],
-  pannes: [['Déclenchement intempestif', 'Autoprotection ou pile faible', 'Passer en mode maintenance, vérifier la fermeture du capot, changer les piles'], ['Pas de son', 'Pile HS', 'Remplacer']],
+  pannes: [['Déclenchement intempestif', 'Autoprotection ou pile faible', 'Passer en mode maintenance, vérifier la fermeture du capot, changer les piles'], ['Pas de son', 'Pile HS', 'Remplacer le bloc pile (centrale en mode maintenance), puis lancer un test sirène']],
   questions: ['Quelle centrale ?', 'Filaire ou radio ?'],
   argument: 'Une sirène visible dissuade avant même l\'intrusion.' },
 
@@ -22,7 +22,7 @@ export default [
   compatible: ['Centrale d\'alarme de la marque'],
   installation: ['Détecteur dans un angle, à 2,2 m', 'Pas face à une fenêtre ou un radiateur', 'Aimant aligné avec le capteur'],
   avec: ['Piles', 'Rotule', 'Aimant de rechange'],
-  pannes: [['Fausse alarme', 'Chauffage, animal, rideau', 'Déplacer, modèle animaux'], ['Ouverture non détectée', 'Aimant trop loin', 'Rapprocher']],
+  pannes: [['Fausse alarme', 'Chauffage, animal, rideau', 'Déplacer, modèle animaux'], ['Ouverture non détectée', 'Aimant trop loin', 'Rapprocher et aligner l\'aimant sur le repère du contact, puis tester l\'ouverture']],
   questions: ['Animaux ?', 'Nombre d\'ouvrants ?', 'Quelle centrale ?'],
   argument: 'Ouvertures protégées + volumes : l\'intrus est détecté avant d\'avoir fait le tour.' },
 
@@ -35,7 +35,7 @@ export default [
   compatible: ['Gâches, ventouses, lecteurs de badges, caméras 12 V'],
   installation: ['Circuit protégé', 'Section de câble selon la distance', 'Remplacer la batterie tous les 3 à 5 ans'],
   avec: ['Batterie', 'Câble', 'Fusibles'],
-  pannes: [['Équipements qui s\'éteignent en coupure', 'Batterie usée', 'Remplacer'], ['Tension basse au bout', 'Câble trop fin', 'Plus grosse section']],
+  pannes: [['Équipements qui s\'éteignent en coupure', 'Batterie usée', 'Remplacer la batterie par une de même tension et capacité, puis tester sur coupure'], ['Tension basse au bout', 'Câble trop fin', 'Recâbler avec une section plus forte ou rapprocher l\'alimentation des appareils']],
   questions: ['Quels équipements ?', 'Autonomie souhaitée ?'],
   argument: 'La sécurité qui continue de fonctionner pendant une coupure de courant.' },
 
@@ -48,7 +48,7 @@ export default [
   compatible: ['Contrôle d\'accès, visiophone', 'Alimentation secourue', 'Bouton de sortie, bris de glace'],
   installation: ['Diode de roue libre si nécessaire', 'Bouton de sortie et bris de glace pour la ventouse', 'Alignement précis'],
   avec: ['Alimentation', 'Bouton de sortie', 'Bris de glace', 'Ferme-porte'],
-  pannes: [['Ne déverrouille pas', 'Tension insuffisante', 'Mesurer la tension aux bornes de la gâche (12/24 V) et la section du câble'], ['Porte qui ne tient pas', 'Mauvais alignement', 'Régler la contre-plaque']],
+  pannes: [['Ne déverrouille pas', 'Tension insuffisante', 'Vérifier l\'alimentation 12/24 V et passer en section plus forte si la tension chute'], ['Porte qui ne tient pas', 'Mauvais alignement', 'Régler la contre-plaque']],
   questions: ['Issue de secours ?', 'Porte bois, métal, vitrée ?', 'Tension disponible ?'],
   argument: 'La ventouse s\'ouvre en cas de coupure : la sécurité des personnes d\'abord.' },
 
@@ -74,7 +74,7 @@ export default [
   compatible: ['Box domotique, assistants vocaux', 'Objets du même protocole'],
   installation: ['Commencer par les objets sur secteur', 'Box au centre de la maison', 'Nommer les objets'],
   avec: ['Box', 'Répéteurs', 'Prises connectées'],
-  pannes: [['Objet qui se déconnecte', 'Portée', 'Ajouter un répéteur'], ['Objet non reconnu', 'Protocole différent', 'Choisir un objet du même protocole ou ajouter une passerelle compatible']],
+  pannes: [['Objet qui se déconnecte', 'Objet trop loin de la box ou de la passerelle', 'Ajouter un module sur secteur du même protocole entre la box et l\'objet'], ['Objet non reconnu', 'Protocole différent', 'Choisir un objet du même protocole ou ajouter une passerelle compatible']],
   questions: ['Box existante ?', 'Assistant vocal utilisé ?'],
   argument: 'Le bon protocole dès le début, c\'est une maison connectée qui ne devient pas un casse-tête.' },
 
@@ -87,7 +87,7 @@ export default [
   compatible: ['Box domotique, assistants vocaux', 'LED (charge minimale)'],
   installation: ['Couper le circuit', 'Boîte profonde pour un micromodule', 'Respecter les puissances'],
   avec: ['Boîte profonde', 'Bornes de connexion', 'Compensateur LED'],
-  pannes: [['LED qui scintillent', 'Charge trop faible sans neutre', 'Compensateur ou modèle avec neutre'], ['Déconnexion', 'Wi-Fi faible', 'Répéteur']],
+  pannes: [['LED qui scintillent', 'Charge trop faible sans neutre', 'Compensateur ou modèle avec neutre'], ['Déconnexion', 'Wi-Fi faible', 'Rapprocher la box ou poser un répéteur Wi-Fi 2,4 GHz près de la prise']],
   questions: ['Neutre dans la boîte ?', 'Box existante ?', 'Quel appareil ?'],
   argument: 'Rendre connecté ce qu\'on a déjà, sans tout changer.' },
 
@@ -100,7 +100,7 @@ export default [
   compatible: ['Télécommandes et box du protocole', 'Inverseur filaire'],
   installation: ['Fixation dans un support solide', 'Câble extérieur adapté', 'Régler les fins de course'],
   avec: ['Capteur vent', 'Télécommande', 'Câble extérieur'],
-  pannes: [['Ne se replie pas', 'Moteur en sécurité thermique (surchauffe)', 'Attendre le refroidissement'], ['S\'arrête au mauvais endroit', 'Fins de course', 'Régler']],
+  pannes: [['Ne se replie pas', 'Moteur en sécurité thermique (surchauffe)', 'Laisser refroidir le moteur une vingtaine de minutes, puis relancer la montée'], ['S\'arrête au mauvais endroit', 'Fins de course déréglées', 'Régler les fins de course du moteur (vis ou télécommande) en suivant la notice']],
   questions: ['Dimensions ?', 'Exposition au vent ?', 'Commande souhaitée ?'],
   argument: 'Le capteur vent replie le store tout seul : la toile est protégée même en votre absence.' },
 
@@ -113,7 +113,7 @@ export default [
   compatible: ['Câble R2V ou U-1000 R2V enterré sous gaine', 'Disjoncteur et différentiel 30 mA'],
   installation: ['Câble enterré sous gaine rouge avec grillage avertisseur', 'Boîte étanche', 'Ne pas éblouir les voisins'],
   avec: ['Câble R2V', 'Gaine TPC', 'Boîte étanche'],
-  pannes: [['S\'allume tout seul', 'Branches, animaux', 'Réduire la portée'], ['Ne s\'allume jamais', 'Seuil crépusculaire', 'Régler']],
+  pannes: [['S\'allume tout seul', 'Branches, animaux', 'Orienter le détecteur vers le bas, baisser sa sensibilité et tailler les branches'], ['Ne s\'allume jamais', 'Seuil crépusculaire trop bas ou cellule éclairée par une autre lampe', 'Monter le réglage de luminosité (LUX) et éloigner la cellule des autres lampes']],
   questions: ['Zone à éclairer ?', 'Câble existant ?'],
   argument: 'De la lumière quand on arrive, sans y penser et sans laisser allumé.' },
 
@@ -126,7 +126,7 @@ export default [
   compatible: ['Transformateur de sonnerie', 'Box et application'],
   installation: ['Transformateur au tableau', 'Bouton étanche'],
   avec: ['Transformateur', 'Piles', 'Câble'],
-  pannes: [['Ne sonne plus', 'Piles ou transformateur', 'Remplacer'], ['Sonne seule', 'Interférences radio', 'Changer de code']],
+  pannes: [['Ne sonne plus', 'Piles ou transformateur', 'Changer les piles ; en filaire, tester le transformateur et le changer hors tension'], ['Sonne seule', 'Interférences radio', 'Changer le code ou le canal radio du bouton et du carillon, puis les réappairer']],
   questions: ['Câble existant ?', 'Distance ?', 'Voir qui sonne ?'],
   argument: 'Une sonnette connectée, c\'est voir qui sonne même quand on n\'est pas là.' }
 ];

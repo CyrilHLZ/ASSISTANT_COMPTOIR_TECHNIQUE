@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
 import Saisie from '../components/Saisie.jsx';
 import { M } from '../moteur/index.js';
+import * as MP from '../moteur/moteur-pages.js';
 import { useStore } from '../store.jsx';
 import { copier } from '../outils.js';
 import { creerMaquette, creerPlan, etapes, SCENARIOS, peutEnregistrer, oublierCamera } from '../schema3d/scene.js';
@@ -10,7 +11,7 @@ import { creerMaquette, creerPlan, etapes, SCENARIOS, peutEnregistrer, oublierCa
 const CHAUFFAGES = [['rad', 'Radiateurs électriques'], ['pacaa', 'PAC air/air (splits)'], ['pacae', 'PAC air/eau + radiateurs eau'], ['plancher', 'Plancher chauffant électrique'], ['none', 'Aucun']];
 const SURFACES = { sejour: 25, cuisine: 12, chambre: 11, sdb: 6, entree: 8, bureau: 10, wc: 3, garage: 20 };
 const EQUIPEMENTS = ['bouche', 'bouchei', 'ea', 'toit', 'sw2', 'mod', 'grille', 'dtio', 'telec', 'evier', 'lavabo', 'douche', 'bain', 'wc', 'nour', 'rob', 'regard'];
-const nomLot = lot => (M.P3LOTS.find(x => x[0] === lot) || M.P3LOTS[0])[1];
+const nomLot = lot => (MP.P3LOTS.find(x => x[0] === lot) || MP.P3LOTS[0])[1];
 
 /** Lignes du récapitulatif : longueurs de câbles par type, équipements, protections */
 function lignesRecap(modele, CC) {
@@ -40,7 +41,7 @@ function Pieces({ H, maj }) {
       </div>
       <div className="chips" style={{ marginTop: 8 }}>
         {M.HPIECES.map(([k, l]) => <button key={k} type="button" className="chip" onClick={() => maj(h => { h.rooms.push({ p: k, s: SURFACES[k] || 10, q: 1 }); })}>+ {l}</button>)}
-        <button type="button" className="chip" onClick={() => maj(h => { const d = M.P3DEF(); h.rooms = h.log === 'appart' ? d.rooms.filter(r => r.p !== 'garage') : d.rooms; h.sys = d.sys; if (h.log === 'appart') { h.sys.pv = 0; h.sys.irve = 0; } }, true)}>Maison type</button>
+        <button type="button" className="chip" onClick={() => maj(h => { const d = MP.P3DEF(); h.rooms = h.log === 'appart' ? d.rooms.filter(r => r.p !== 'garage') : d.rooms; h.sys = d.sys; if (h.log === 'appart') { h.sys.pv = 0; h.sys.irve = 0; } }, true)}>Maison type</button>
         {M.state.rooms?.length > 0 && <button type="button" className="chip" onClick={() => maj(h => { h.rooms = M.state.rooms.map(r => ({ p: r.p, s: +r.s || 10, q: Math.max(1, +r.q || 1) })); }, true)}>Reprendre les pièces du chauffage</button>}
       </div>
     </div>
@@ -70,21 +71,21 @@ function Systemes({ H, maj }) {
 
 /** Panneau d'information sur la maquette : équipement cliqué, circuit choisi ou pièce choisie */
 function Info({ infoEl, hl, room }) {
-  const P3V = M.P3V, D = P3V.D; // modèle préparé pour la vue (éléments référencés par leur numéro)
+  const P3V = MP.P3V, D = P3V.D; // modèle préparé pour la vue (éléments référencés par leur numéro)
   if (infoEl != null && D.els[infoEl]) {
     const e = D.els[infoEl], cs = P3V.circOfEl(infoEl);
-    return <div className="p3info"><b>{e.lab}</b><small>{e.room}{P3V.HAUT[e.t] ? ' · ' + P3V.HAUT[e.t] : ''}</small>{cs.map(({ c, j }) => <span key={j}><i style={{ background: M.P3K[c.kind].c }} />{c.name} — {c.prot} · {c.cable} · ≈ {c.len} m</span>)}</div>;
+    return <div className="p3info"><b>{e.lab}</b><small>{e.room}{P3V.HAUT[e.t] ? ' · ' + P3V.HAUT[e.t] : ''}</small>{cs.map(({ c, j }) => <span key={j}><i style={{ background: MP.P3K[c.kind].c }} />{c.name} — {c.prot} · {c.cable} · ≈ {c.len} m</span>)}</div>;
   }
   if (hl != null && D.circ[hl]) {
     const c = D.circ[hl], pieces = [...new Set(c.els.map(i => D.els[i].room))];
-    return <div className="p3info"><b><i style={{ background: M.P3K[c.kind].c, width: 12, height: 12, borderRadius: '50%' }} />&nbsp;{c.name}</b><small>{M.P3K[c.kind].n}</small><span>Protection : {c.prot}</span><span>Câble : {c.cable}</span><span>{c.els.length} élément{c.els.length > 1 ? 's' : ''} · ≈ {c.len} m</span><small>{pieces.join(' · ')}</small></div>;
+    return <div className="p3info"><b><i style={{ background: MP.P3K[c.kind].c, width: 12, height: 12, borderRadius: '50%' }} />&nbsp;{c.name}</b><small>{MP.P3K[c.kind].n}</small><span>Protection : {c.prot}</span><span>Câble : {c.cable}</span><span>{c.els.length} élément{c.els.length > 1 ? 's' : ''} · ≈ {c.len} m</span><small>{pieces.join(' · ')}</small></div>;
   }
   const r = room != null && D.rooms.find(x => x.name === room);
   if (r) {
     const E = D.els.filter(e => e.room === r.name), rs = [...P3V.roomCircs(r.name)];
     return (
       <div className="p3info"><b>{r.name} · {Math.round(r.area)} m²</b><small>{E.length} équipement{E.length > 1 ? 's' : ''} · {rs.length} circuit{rs.length > 1 ? 's' : ''} — clique sur une bulle pour isoler un circuit</small>
-        {rs.map(j => { const c = D.circ[j]; return <span key={j}><i style={{ background: M.P3K[c.kind].c }} />{c.name}{c.prot !== '—' ? ' — ' + c.prot : ''}</span>; })}
+        {rs.map(j => { const c = D.circ[j]; return <span key={j}><i style={{ background: MP.P3K[c.kind].c }} />{c.name}{c.prot !== '—' ? ' — ' + c.prot : ''}</span>; })}
       </div>
     );
   }
@@ -160,9 +161,9 @@ function Video({ ctrl, modele, logement, hl, setLegende }) {
 /** Schéma 3D du logement : pièces et systèmes → équipements placés (NF C 15-100), câblage, longueurs, vidéo */
 export default function Schema3D() {
   const { version, rafraichir, dispatch, prefs } = useStore();
-  const H = M.p3H();
+  const H = MP.p3H();
   const cleLogement = JSON.stringify(H);
-  const modele = useMemo(() => { const m = M.p3Model(H); if (m) M.P3V.setM(m); return m; }, [cleLogement]); // eslint-disable-line react-hooks/exhaustive-deps
+  const modele = useMemo(() => { const m = MP.p3Model(H); if (m) MP.P3V.setM(m); return m; }, [cleLogement]); // eslint-disable-line react-hooks/exhaustive-deps
   const [mode, setMode] = useState('3d');
   const [look, setLook] = useState({ roof: 'off', ghost: false, night: false, floor: false });
   const [off, setOff] = useState(() => new Set());
@@ -174,8 +175,8 @@ export default function Schema3D() {
   const [legende, setLegende] = useState(null);
   const boite = useRef(null), bulles = useRef(null), ctrl = useRef(null);
 
-  const maj = (f, nouveau) => { f(M.p3H()); if (nouveau) oublierCamera(); setHl(null); setInfoEl(null); rafraichir(); };
-  const lots = modele ? M.P3LOTS.filter(([k]) => k === 'all' || modele.circ.some(c => M.p3InLot(c, k))) : [];
+  const maj = (f, nouveau) => { f(MP.p3H()); if (nouveau) oublierCamera(); setHl(null); setInfoEl(null); rafraichir(); };
+  const lots = modele ? MP.P3LOTS.filter(([k]) => k === 'all' || modele.circ.some(c => MP.p3InLot(c, k))) : [];
   const lot = lots.some(([k]) => k === lotChoisi) ? lotChoisi : 'all';
   const piece = modele && room != null && modele.rooms.some(r => r.name === room) ? room : null;
   const circPiece = modele && piece != null ? new Set(modele.circ.map((c, i) => (c.els.some(e => e.room === piece) ? i : -1)).filter(i => i >= 0)) : null;
@@ -186,7 +187,7 @@ export default function Schema3D() {
   actions.current = {
     element: i => {
       if (i == null) { setInfoEl(null); setHl(null); return; }
-      const cs = M.P3V.circOfEl(i); setInfoEl(i); setHl(cs.length ? cs[0].j : null);
+      const cs = MP.P3V.circOfEl(i); setInfoEl(i); setHl(cs.length ? cs[0].j : null);
     },
     circuit: j => { setInfoEl(null); setHl(h => (h === j ? null : j)); },
     piece: nom => { setInfoEl(null); setHl(null); setRoom(r => (r === nom || nom === '' ? null : nom)); }
@@ -205,9 +206,9 @@ export default function Schema3D() {
   // applique la sélection (calques, lot, pièce, circuit, toiture, nuit…)
   useEffect(() => { ctrl.current?.appliquer(sel); }, [modele, mode, off, hl, piece, lot, look, prefs.sombre]); // eslint-disable-line react-hooks/exhaustive-deps
   // caméra vers la pièce choisie
-  useEffect(() => { if (modele) ctrl.current?.voler(piece != null ? M.P3V.D.rooms.find(r => r.name === piece) : null); }, [piece]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (modele) ctrl.current?.voler(piece != null ? MP.P3V.D.rooms.find(r => r.name === piece) : null); }, [piece]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const changerLot = k => { setLot(k); if (hl != null && modele && !M.p3InLot(modele.circ[hl], k)) { setHl(null); setInfoEl(null); } };
+  const changerLot = k => { setLot(k); if (hl != null && modele && !MP.p3InLot(modele.circ[hl], k)) { setHl(null); setInfoEl(null); } };
   const basculerCalque = k => setOff(o => { const n = new Set(o); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const logement = k => maj(h => {
     if (h.log === k) return;
@@ -216,10 +217,10 @@ export default function Schema3D() {
     else { if (!h.rooms.some(r => r.p === 'garage')) h.rooms.push(...(h.garageBak?.length ? h.garageBak : [{ p: 'garage', s: 20, q: 1 }])); h.sys.irve = 1; }
   }, true);
 
-  const visibles = modele ? modele.circ.map((c, i) => [c, i]).filter(([c, i]) => M.p3InLot(c, lot) && (!circPiece || circPiece.has(i))) : [];
+  const visibles = modele ? modele.circ.map((c, i) => [c, i]).filter(([c, i]) => MP.p3InLot(c, lot) && (!circPiece || circPiece.has(i))) : [];
   const lotTitre = lot !== 'all' ? ' — ' + nomLot(lot) : '';
   const titreTable = 'Circuits et longueurs estimées' + lotTitre + (piece != null ? ' — ' + piece : '') + (lot !== 'all' || piece != null ? ` (${visibles.length})` : '');
-  const circLot = modele ? modele.circ.filter(c => M.p3InLot(c, lot)) : [];
+  const circLot = modele ? modele.circ.filter(c => MP.p3InLot(c, lot)) : [];
   const ajouter = () => {
     dispatch({ type: 'ajouterBloc', bloc: { fiche: 'cables', famille: 'elec', titre: `Schéma 3D${lotTitre} — ${modele.rooms.length} pièces, ${circLot.length} circuits`, piece: 'Logement', outil: 1, lignes: lignesRecap(modele, circLot) } });
     setMessage('ajoute');
@@ -266,7 +267,7 @@ export default function Schema3D() {
         </div>
         <div className="p3legend">
           <button type="button" className="p3leg" aria-pressed={!off.has('murs')} onClick={() => basculerCalque('murs')}><i style={{ background: '#d8c9ad' }} />Murs et cloisons</button>
-          {Object.entries(M.P3K).filter(([k]) => parType[k]).map(([k, v]) => <button key={k} type="button" className="p3leg" aria-pressed={!off.has(k)} onClick={() => basculerCalque(k)}><i style={{ background: v.c }} />{v.n}</button>)}
+          {Object.entries(MP.P3K).filter(([k]) => parType[k]).map(([k, v]) => <button key={k} type="button" className="p3leg" aria-pressed={!off.has(k)} onClick={() => basculerCalque(k)}><i style={{ background: v.c }} />{v.n}</button>)}
           <span className="qhint" style={{ margin: '0 0 0 auto' }}>{mode === '2d' ? 'Clic sur une pièce, un symbole ou un câble' : 'Glisser pour tourner · molette pour zoomer · choisir une pièce au-dessus · clic sur un équipement'}</span>
         </div>
         {modele && (mode === '3d'
@@ -278,14 +279,14 @@ export default function Schema3D() {
         <section className="card">
           <div className="cardhead"><h2 className="cardtitle">{titreTable}</h2></div>
           <div className="chips p3lots" role="group" aria-label="Afficher un lot">
-            {lots.map(([k, l]) => <button key={k} type="button" className="chip" aria-pressed={lot === k} onClick={() => changerLot(k)}>{l}<small>{k === 'all' ? modele.circ.length : modele.circ.filter(c => M.p3InLot(c, k)).length}</small></button>)}
+            {lots.map(([k, l]) => <button key={k} type="button" className="chip" aria-pressed={lot === k} onClick={() => changerLot(k)}>{l}<small>{k === 'all' ? modele.circ.length : modele.circ.filter(c => MP.p3InLot(c, k)).length}</small></button>)}
           </div>
           <div className="p3tbl">
             <table>
               <thead><tr><th>Circuit</th><th>Protection / organe</th><th>Câble / tube</th><th>Éléments</th><th>Longueur ≈</th></tr></thead>
               <tbody>{visibles.map(([c, i]) => (
                 <tr key={i} className={hl === i ? 'on' : ''} onClick={() => actions.current.circuit(i)}>
-                  <td><span className="dot" style={{ background: M.P3K[c.kind].c }} />{c.name}</td><td>{c.prot}</td><td>{c.cable}</td><td>{c.els.length}</td><td>{c.len} m</td>
+                  <td><span className="dot" style={{ background: MP.P3K[c.kind].c }} />{c.name}</td><td>{c.prot}</td><td>{c.cable}</td><td>{c.els.length}</td><td>{c.len} m</td>
                 </tr>
               ))}</tbody>
             </table>
@@ -293,7 +294,7 @@ export default function Schema3D() {
           <p className="qhint" style={{ margin: 0 }}>Clique sur une ligne pour mettre le circuit en évidence dans la maquette et sur le plan. Longueurs : tracé au plafond ou au sol + 10 %, sur un plan schématique (à reprendre sur le vrai plan). Les pièces sont disposées automatiquement selon leur surface.</p>
           <div className="p3norm">
             <p className="sub">{lot === 'all' ? 'Repères' : 'Repères normatifs et contraintes — ' + nomLot(lot)}</p>
-            <ul className="list">{(M.P3NORM[lot] || M.P3NORM.all).map(x => <li key={x}>{x}</li>)}</ul>
+            <ul className="list">{(MP.P3NORM[lot] || MP.P3NORM.all).map(x => <li key={x}>{x}</li>)}</ul>
           </div>
           <div className="actions">
             <button type="button" className="btn" onClick={ajouter}><Icone nom="box" />{lot === 'plomb' ? 'Ajouter les tubes au récapitulatif' : 'Ajouter les câbles au récapitulatif'}</button>

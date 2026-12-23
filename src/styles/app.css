@@ -66,6 +66,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .tvchips{display:flex;flex-wrap:wrap;gap:6px}.tvchips .tvchip{background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:500;text-decoration:none}.tvchips .tvchip:hover{box-shadow:0 0 0 1px var(--ok)}
 .fcttab{overflow-x:auto}.fcttab td{vertical-align:top;font-size:14px}
 .fctarg p{margin:0;font-size:17px;font-weight:500;line-height:1.45;color:var(--c)}
+.fctrelu{color:var(--muted);font-size:12px;white-space:nowrap}
+.fctbadge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;color:var(--warn);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);white-space:nowrap}
 .fctnav{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
 body.dark .fctdom,body.dark .fctarg p,body.dark .fctic{color:color-mix(in srgb,var(--c) 55%,#fff)}
 .fctbref3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fctbref3>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 25%,var(--line))}.fctbref3 b{display:block;color:var(--c);font-size:13px;margin-bottom:4px}.fctbref3 p{margin:0;font-size:14px;line-height:1.4}
@@ -256,3 +258,15 @@ body.dark .qzmeta span{color:color-mix(in srgb,var(--c) 55%,#fff)}
 .majx:hover{opacity:1}
 @media (max-width:700px){.majbar{bottom:calc(122px + env(safe-area-inset-bottom));width:calc(100% - 20px);justify-content:space-between}.majbar span{flex:1}}
 @media print{.majbar{display:none}}
+
+/* Quiz : symboles de schéma (question avec dessin, ou réponses en dessins) */
+.qzsvg{display:block;width:100%;height:100%;overflow:visible}
+.qzsym{width:min(220px,70%);aspect-ratio:88/68;margin:4px auto 14px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.qzopts.sym{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qzsymo{display:grid;gap:6px;justify-items:center;flex:1;min-width:0}
+.qzsymo .qzsvg{width:min(130px,100%);height:auto;aspect-ratio:88/68}
+.qzsymo small{font-size:13px;text-align:center}
+.qzsymc{display:block;width:110px;aspect-ratio:88/68;color:var(--ink)}
+.fctsym{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.fctsym li{display:grid;gap:6px;justify-items:center;text-align:center;padding:10px;border-radius:12px;border:1px solid var(--line);font-size:13px;line-height:1.3}
+.fctsym .qzsvg{width:100px;height:auto;aspect-ratio:88/68}

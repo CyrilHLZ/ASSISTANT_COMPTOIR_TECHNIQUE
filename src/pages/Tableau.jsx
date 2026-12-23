@@ -5,6 +5,7 @@ import Icone from '../components/Icone.jsx';
 import Html from '../components/Html.jsx';
 import Saisie, { useVue3D } from '../components/Saisie.jsx';
 import { M } from '../moteur/index.js';
+import * as MP from '../moteur/moteur-pages.js';
 import { useStore } from '../store.jsx';
 import { copier } from '../outils.js';
 
@@ -32,32 +33,32 @@ function Nombre({ t, k, label, pas = 1, unite = '', changer, lecture }) {
 
 /* ---------- Pièces du logement (points lumineux, prises, RJ45) ---------- */
 function Pieces({ t, maj }) {
-  const R = t.rooms, T = M.tbRoomTotals(R), soc = T.prS + 2 * T.prD + 3 * T.prT;
-  const piece = (i, k, v) => maj(tb => { const r = tb.rooms[i]; r[k] = v; if (k === 'n') r.type = M.tbRoomType(v); });
+  const R = t.rooms, T = MP.tbRoomTotals(R), soc = T.prS + 2 * T.prD + 3 * T.prT;
+  const piece = (i, k, v) => maj(tb => { const r = tb.rooms[i]; r[k] = v; if (k === 'n') r.type = MP.tbRoomType(v); });
   return (
     <section className="card">
       <div className="cardhead"><h2 className="cardtitle">Pièces du logement</h2>
         <div className="headact">
-          <button type="button" className="ghost sm" onClick={() => maj(tb => { tb.rooms = M.tbApplyNorm(tb.rooms); })}>Mettre aux minimums NF C 15-100</button>
-          <button type="button" className="ghost sm" onClick={() => maj(tb => { tb.rooms = M.tbRoomsFromHouse(); })}>Reprendre les pièces du Schéma 3D</button>
+          <button type="button" className="ghost sm" onClick={() => maj(tb => { tb.rooms = MP.tbApplyNorm(tb.rooms); })}>Mettre aux minimums NF C 15-100</button>
+          <button type="button" className="ghost sm" onClick={() => maj(tb => { tb.rooms = MP.tbRoomsFromHouse(); })}>Reprendre les pièces du Schéma 3D</button>
           <button type="button" className="ghost sm" onClick={() => maj(tb => { tb.rooms.push({ n: `Pièce ${tb.rooms.length + 1}`, area: 10, ecl: 1, prS: 3, prD: 0, prT: 0, pt: 0 }); })}>+ Ajouter une pièce</button>
         </div>
       </div>
       <div style={{ overflowX: 'auto' }}>
         <table className="rtable tbrt">
-          <thead><tr><th>Pièce</th>{M.TBR_COLS.map(([k, l]) => <th key={k} className="num">{l}</th>)}<th>NF C 15-100</th><th /></tr></thead>
+          <thead><tr><th>Pièce</th>{MP.TBR_COLS.map(([k, l]) => <th key={k} className="num">{l}</th>)}<th>NF C 15-100</th><th /></tr></thead>
           <tbody>{R.map((r, i) => {
-            const manque = M.tbNormCheck(r);
+            const manque = MP.tbNormCheck(r);
             return (
               <tr key={i}>
                 <td><Saisie type="text" valeur={r.n} valider={v => piece(i, 'n', v)} aria-label="Nom de la pièce" /></td>
-                {M.TBR_COLS.map(([k, l]) => <td key={k} className="num"><Saisie step="1" valeur={+r[k] || 0} valider={v => piece(i, k, Math.round(v))} aria-label={`${l} — ${r.n}`} /></td>)}
+                {MP.TBR_COLS.map(([k, l]) => <td key={k} className="num"><Saisie step="1" valeur={+r[k] || 0} valider={v => piece(i, k, Math.round(v))} aria-label={`${l} — ${r.n}`} /></td>)}
                 <td>{manque.length ? <span className="nfbad">min. {manque.join(' · ')}</span> : <span className="nfok">✓ conforme</span>}</td>
                 <td><button type="button" className="iconbtn" aria-label={'Supprimer ' + r.n} onClick={() => maj(tb => { tb.rooms.splice(i, 1); })}><Icone nom="x" /></button></td>
               </tr>
             );
           })}</tbody>
-          <tfoot><tr className="tot"><td>Total · {R.length} pièce{R.length > 1 ? 's' : ''}</td>{M.TBR_COLS.map(([k]) => <td key={k} className="num">{T[k]}</td>)}<td /><td /></tr></tfoot>
+          <tfoot><tr className="tot"><td>Total · {R.length} pièce{R.length > 1 ? 's' : ''}</td>{MP.TBR_COLS.map(([k]) => <td key={k} className="num">{T[k]}</td>)}<td /><td /></tr></tfoot>
         </table>
       </div>
       <p className="qhint" style={{ margin: 0 }}>Ces totaux alimentent le calcul du tableau : {T.ecl} points lumineux, {soc} socles de prises (double = 2, triple = 3), {T.pt} prises de plan de travail, {T.rj} prises RJ45{T.area ? `, ${T.area} m²` : ''}.</p>
@@ -74,7 +75,7 @@ function Vue({ id, cle, monter, demonter, className, children }) {
 /* ---------- Maquette 3D et plan 2D des pièces ---------- */
 function PlanPieces({ t, sombre }) {
   const [vue, setVue] = useState('3d');
-  const bad = t.rooms.filter(r => M.tbNormCheck(r).length).length;
+  const bad = t.rooms.filter(r => MP.tbNormCheck(r).length).length;
   return (
     <section className="card">
       <div className="cardhead"><h2 className="cardtitle">Maquette et plan des pièces</h2>
@@ -86,8 +87,8 @@ function PlanPieces({ t, sombre }) {
         {' · '}{vue === '3d' ? 'glisser pour tourner, clic sur une pièce pour le détail' : 'vue de dessus, échelle en bas'}
       </p>
       {vue === '3d'
-        ? <Vue id="tbp3d" className="tb3d tbp" cle={JSON.stringify(t.rooms) + sombre} monter={b => { b.replaceChildren(); M.tbPlan3D(t); }} demonter={M.tbpDispose} />
-        : <Html className="tbuni" html={M.tbPlan2D(t)} />}
+        ? <Vue id="tbp3d" className="tb3d tbp" cle={JSON.stringify(t.rooms) + sombre} monter={b => { b.replaceChildren(); MP.tbPlan3D(t); }} demonter={MP.tbpDispose} />
+        : <Html className="tbuni" html={MP.tbPlan2D(t)} />}
     </section>
   );
 }
@@ -101,12 +102,12 @@ function VueTableau({ B, t, sombre }) {
         <div className="seg" role="group" aria-label="Vue">{[['3d', 'Tableau 3D'], ['2d', 'Schéma unifilaire 2D']].map(([k, l]) => <button key={k} type="button" aria-pressed={vue === k} onClick={() => setVue(k)}>{l}</button>)}</div>
       </div>
       {vue === '3d' ? <>
-        <Vue id="tb3d" className="tb3d" cle={JSON.stringify(B.rows) + sombre} monter={b => { b.replaceChildren(); M.tb3D(B, t); }} demonter={M.tbDispose}>
+        <Vue id="tb3d" className="tb3d" cle={JSON.stringify(B.rows) + sombre} monter={b => { b.replaceChildren(); MP.tb3D(B, t); }} demonter={MP.tbDispose}>
           <div className="p3info" id="tbinfo" hidden />
         </Vue>
         <p className="qhint" style={{ margin: 0 }}>Glisser pour tourner · molette pour zoomer · clic sur un module pour son détail. Le bandeau de repérage reprend les circuits.</p>
       </> : <>
-        <Html className="tbuni" html={M.tbUnifilaire(B, t)} />
+        <Html className="tbuni" html={MP.tbUnifilaire(B, t)} />
         <p className="qhint" style={{ margin: 0 }}>Schéma de principe : AGCP → différentiels 30 mA → disjoncteurs divisionnaires, avec calibres et sections.</p>
       </>}
     </section>
@@ -117,8 +118,8 @@ function VueTableau({ B, t, sombre }) {
 export default function Tableau() {
   const { rafraichir, dispatch, prefs } = useStore();
   const [message, setMessage] = useState(null);
-  const t = M.tbConf(), B = M.tbBuild(t), N = M.tbNomenclature(t, B);
-  const maj = f => { f(M.tbConf()); rafraichir(); };
+  const t = MP.tbConf(), B = MP.tbBuild(t), N = MP.tbNomenclature(t, B);
+  const maj = f => { f(MP.tbConf()); rafraichir(); };
   const changer = (k, v) => maj(tb => { tb[k] = /^\d+$/.test(String(v)) ? +v : v; if (k === 'phase') tb.kva = v === 'tri' ? 12 : 9; });
   const pieces = t.rooms && t.rooms.length > 0;
   const lecture = pieces;
@@ -154,7 +155,7 @@ export default function Tableau() {
       <div className="tbgrid">
         <div className="tbconf">
           <section className="card"><h2 className="cardtitle">Logement et alimentation</h2>
-            <div className="qfields"><Nombre {...P} k="surface" label="Surface du logement" pas={5} unite="m²" lecture={lecture && M.tbRoomTotals(t.rooms).area > 0} /></div>
+            <div className="qfields"><Nombre {...P} k="surface" label="Surface du logement" pas={5} unite="m²" lecture={lecture && MP.tbRoomTotals(t.rooms).area > 0} /></div>
             <Choix {...P} k="phase" label="Alimentation" options={[['mono', 'Monophasé'], ['tri', 'Triphasé']]} />
             <Choix {...P} k="kva" label="Abonnement (kVA)" options={kva.map(x => [x, String(x)])} />
             <Choix {...P} k="hc" label="Heures creuses (chauffe-eau)" options={ouiNon} />
@@ -200,7 +201,7 @@ export default function Tableau() {
               <div className={reserve >= 20 ? 'okk' : 'bad'}><b>{reserve} %</b><span>réserve ({B.free} mod.)</span></div>
             </div>
             <div className="coffret" aria-label="Schéma du coffret">
-              <div className="crow head"><span className="rnum">AGCP</span><div className="agcp">Disjoncteur de branchement {B.agcp} A ({t.kva} kVA {t.phase === 'tri' ? 'tri' : 'mono'}) → câble {M.liaisonSec(t)} mm² → {B.groups.length > 1 ? 'répartiteur → ' : ''}différentiels</div></div>
+              <div className="crow head"><span className="rnum">AGCP</span><div className="agcp">Disjoncteur de branchement {B.agcp} A ({t.kva} kVA {t.phase === 'tri' ? 'tri' : 'mono'}) → câble {MP.liaisonSec(t)} mm² → {B.groups.length > 1 ? 'répartiteur → ' : ''}différentiels</div></div>
               {B.rows.map((r, i) => {
                 const u = r.reduce((s, x) => s + x.m, 0);
                 return (

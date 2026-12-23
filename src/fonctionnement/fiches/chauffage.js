@@ -9,7 +9,7 @@ export default [
   compatible: ['Chaudière, PAC, poêle bouilleur', 'Robinets thermostatiques et tés de réglage', 'Raccords cuivre, multicouche ou PER'],
   installation: ['Fixation solide sur le mur (consoles adaptées au support)', 'Départ en haut, retour en bas, idéalement en diagonale', 'Équilibrer avec les tés de réglage', 'Purger après remplissage'],
   avec: ['Robinet thermostatique', 'Té de réglage', 'Consoles de fixation', 'Purgeur', 'Bouchons et réductions'],
-  pannes: [['Froid en haut', 'Air dans le radiateur', 'Purger, remettre de l\'eau'], ['Froid en bas', 'Boues', 'Désembouer'], ['Un radiateur ne chauffe pas', 'Tête bloquée ou déséquilibre', 'Débloquer le pointeau, équilibrer']],
+  pannes: [['Froid en haut', 'Air dans le radiateur', 'Purger le radiateur par sa vis du haut, puis refaire la pression du circuit à froid'], ['Froid en bas', 'Boues', 'Désembouer le circuit au produit adapté et rincer, puis poser un filtre magnétique'], ['Un radiateur ne chauffe pas', 'Tête bloquée ou déséquilibre', 'Débloquer le pointeau, équilibrer']],
   questions: ['Surface et isolation de la pièce ?', 'Chaudière ou PAC (température de l\'eau) ?', 'Dimensions et raccords de l\'ancien ?'],
   argument: 'Le bon radiateur, c\'est la bonne puissance à la température de l\'eau : avec une PAC, on surdimensionne.' },
 
@@ -22,7 +22,7 @@ export default [
   compatible: ['Thermostat, sonde extérieure', 'Radiateurs haute température', 'Conduit de cheminée maçonné'],
   installation: ['Entretien annuel obligatoire', 'Ventilation du local', 'Détecteur de CO conseillé'],
   avec: ['Pièces détachées', 'Thermostat d\'ambiance', 'Détecteur de CO', 'Kit de tubage pour passage en condensation'],
-  pannes: [['La veilleuse ne tient pas ou le brûleur se met en sécurité', 'Thermocouple ou ionisation', 'Faire remplacer le thermocouple ou l\'électrode d\'ionisation'], ['Mise en sécurité', 'Mauvais tirage', 'Ramonage, vérifier le conduit'], ['Rendement faible', 'Échangeur encrassé', 'Entretien']],
+  pannes: [['La veilleuse ne tient pas ou le brûleur se met en sécurité', 'Thermocouple ou ionisation', 'Faire remplacer le thermocouple ou l\'électrode d\'ionisation'], ['Mise en sécurité', 'Mauvais tirage', 'Ramonage, vérifier le conduit'], ['Consommation de gaz en hausse, chauffe moins bien', 'Échangeur encrassé côté fumées', 'Faire nettoyer l\'échangeur et régler le brûleur par un pro lors de l\'entretien annuel']],
   questions: ['Âge et modèle ?', 'Conduit cheminée ou ventouse ?', 'Projet de remplacement ?'],
   argument: 'Passer d\'une vieille chaudière à une condensation, c\'est 15 à 30 % de gaz en moins.' },
 
@@ -35,7 +35,7 @@ export default [
   compatible: ['Cuve fioul avec jauge', 'Radiateurs haute température', 'Conduit de fumée'],
   installation: ['Entretien et ramonage annuels', 'Changement de gicleur et filtre à chaque entretien', 'Cuve conforme et accessible'],
   avec: ['Gicleur', 'Filtre à fioul', 'Électrodes', 'Cellule', 'Jauge de cuve'],
-  pannes: [['Mise en sécurité', 'Gicleur encrassé, filtre bouché, cuve vide', 'Entretien, contrôler la cuve'], ['Fumée noire', 'Mauvais réglage de combustion', 'Faire régler la combustion à l\'analyseur de fumées'], ['Odeur de fioul', 'Fuite de raccord', 'Resserrer, remplacer']],
+  pannes: [['Mise en sécurité', 'Gicleur encrassé, filtre bouché, cuve vide', 'Entretien, contrôler la cuve'], ['Fumée noire', 'Mauvais réglage de combustion', 'Faire régler la combustion à l\'analyseur de fumées'], ['Odeur de fioul', 'Fuite de raccord', 'Arrêter la chaudière, fermer la vanne fioul, puis resserrer ou changer le raccord qui fuit']],
   questions: ['Référence du brûleur ?', 'Âge de la chaudière ?', 'Projet de remplacement ?'],
   argument: 'Une chaudière fioul bien entretenue consomme moins ; mais la remplacer ouvre droit à des aides importantes.' },
 
@@ -48,7 +48,7 @@ export default [
   compatible: ['Radiateurs, plancher chauffant', 'Ballon tampon, ballon d\'eau chaude', 'Conduit adapté'],
   installation: ['Local chaufferie ventilé', 'Conduit de fumée conforme et ramonage', 'Ballon tampon et vanne de protection retour selon la notice'],
   avec: ['Ballon tampon', 'Granulés certifiés', 'Conduit de fumée', 'Aspirateur à cendres'],
-  pannes: [['Ne s\'allume pas', 'Résistance ou granulés humides', 'Changer la résistance d\'allumage, stocker les granulés au sec'], ['Arrêt défaut', 'Silo vide, vis bloquée', 'Remplir le silo, débloquer la vis sans fin'], ['Encrassement', 'Granulés de mauvaise qualité', 'Granulés certifiés']],
+  pannes: [['Ne s\'allume pas', 'Résistance ou granulés humides', 'Changer la résistance d\'allumage, stocker les granulés au sec'], ['Arrêt défaut', 'Silo vide, vis bloquée', 'Remplir le silo ; courant coupé, débloquer la vis sans fin'], ['Brûleur et cendrier vite encrassés', 'Granulés de mauvaise qualité', 'Passer à des granulés certifiés (DINplus, ENplus A1) et nettoyer le creuset plus souvent']],
   questions: ['Surface et besoins ?', 'Place pour un silo ?', 'Radiateurs ou plancher ?'],
   argument: 'Le confort d\'une chaudière automatique avec une énergie bois moins chère.' },
 
@@ -74,7 +74,7 @@ export default [
   compatible: ['Thermostat filaire ou connecté', 'Registres motorisés', 'Gaines isolées et bouches'],
   installation: ['Pose par un frigoriste certifié', 'Gaines isolées, le plus courtes possible', 'Évacuation des condensats avec pente ou pompe', 'Accès pour changer les filtres'],
   avec: ['Gaines isolées', 'Bouches de soufflage', 'Pompe de relevage', 'Filtres', 'Plénum'],
-  pannes: [['Peu de débit dans une pièce', 'Gaine écrasée ou trop longue', 'Revoir le réseau'], ['Fuite d\'eau au plafond', 'Condensats bouchés', 'Déboucher l\'évacuation des condensats, vérifier la pompe de relevage'], ['Bruit', 'Bouches trop petites, vitesse élevée', 'Bouches plus grandes']],
+  pannes: [['Peu de débit dans une pièce', 'Gaine écrasée ou trop longue', 'Redresser ou remplacer la gaine écrasée et raccourcir le trajet au plus direct'], ['Fuite d\'eau au plafond', 'Condensats bouchés', 'Déboucher l\'évacuation des condensats, vérifier la pompe de relevage'], ['Bruit de souffle aux bouches', 'Bouches trop petites, vitesse élevée', 'Poser des bouches plus grandes et baisser la vitesse de ventilation de l\'unité']],
   questions: ['Combles accessibles ou faux plafond ?', 'Nombre de pièces ?', 'Chauffage seul ou clim aussi ?'],
   argument: 'Chaud l\'hiver, frais l\'été, et rien de visible dans les pièces sauf des bouches discrètes.' },
 
@@ -113,7 +113,7 @@ export default [
   compatible: ['PAC, chaudière bois, granulés', 'Plancher, radiateurs', 'Capteurs solaires (serpentin)'],
   installation: ['Raccordement haut et bas selon la notice', 'Purgeur en haut, vidange en bas', 'Sondes dans les doigts de gant'],
   avec: ['Purgeur', 'Vannes', 'Sondes', 'Calorifuge'],
-  pannes: [['Cycles courts de la PAC', 'Tampon trop petit', 'Augmenter le volume du ballon tampon'], ['Mauvaise stratification', 'Débits trop forts', 'Régler les circulateurs']],
+  pannes: [['Cycles courts de la PAC', 'Tampon trop petit', 'Augmenter le volume du ballon tampon'], ['Ballon tiède de haut en bas, chaleur mélangée', 'Débits trop forts', 'Baisser la vitesse des circulateurs pour que l\'eau entre doucement dans le ballon']],
   questions: ['Quel générateur ?', 'Quels circuits de chauffage ?', 'Place disponible ?'],
   argument: 'Moins de démarrages, c\'est une PAC ou une chaudière qui dure plus longtemps.' },
 
@@ -126,7 +126,7 @@ export default [
   compatible: ['Groupe de sécurité', 'Routeur solaire selon modèle', 'Heures creuses'],
   installation: ['Liaisons frigorifiques par un frigoriste certifié', 'Groupe de sécurité sur l\'eau froide', 'Unité extérieure dégagée'],
   avec: ['Groupe de sécurité', 'Liaisons frigorifiques', 'Support mural', 'Réducteur de pression'],
-  pannes: [['Eau tiède', 'Manque de fluide frigorigène', 'Faire rechercher la fuite et contrôler la charge par un frigoriste'], ['Résistance toujours en marche', 'Mode ou paramétrage', 'Régler le mode éco']],
+  pannes: [['Eau tiède', 'Manque de fluide frigorigène', 'Faire rechercher la fuite et contrôler la charge par un frigoriste'], ['Résistance toujours en marche', 'Mode boost ou appoint forcé, ou consigne trop haute pour la PAC seule', 'Repasser en mode éco ou auto et vérifier la consigne et le réglage de l\'appoint']],
   questions: ['Nombre de personnes ?', 'Local disponible ?', 'Distance vers l\'extérieur ?'],
   argument: 'Trois fois moins d\'électricité pour l\'eau chaude, sans air froid dans la maison.' },
 
@@ -139,7 +139,7 @@ export default [
   compatible: ['Chaudière, PAC, solaire', 'Plancher chauffant, piscine, ECS', 'Circulateurs côté primaire et secondaire'],
   installation: ['Raccordement à contre-courant', 'Filtre en amont', 'Vannes pour le détartrage'],
   avec: ['Filtre', 'Vannes', 'Circulateur', 'Détartrant'],
-  pannes: [['Échange faible', 'Entartrage', 'Détartrer'], ['Mélange des circuits', 'Plaque percée', 'Remplacer'], ['Débit faible', 'Encrassement', 'Nettoyer']],
+  pannes: [['Eau pas assez chaude en sortie', 'Entartrage', 'Isoler l\'échangeur et le détartrer en faisant circuler un produit adapté, puis rincer'], ['Pression qui passe d\'un circuit à l\'autre', 'Plaque percée', 'Remplacer l\'échangeur brasé (non réparable) ou la plaque percée sur un modèle démontable'], ['Débit faible', 'Encrassement', 'Nettoyer le filtre en amont et rincer l\'échangeur à contre-courant pour chasser les boues']],
   questions: ['Quels circuits à séparer ?', 'Puissance et températures ?', 'Eau calcaire ou piscine ?'],
   argument: 'Deux circuits séparés, la chaleur passe, l\'eau ne se mélange jamais.' },
 
@@ -152,7 +152,7 @@ export default [
   compatible: ['Thermostat de la même marque', 'Joint de bride neuf', 'Anode adaptée'],
   installation: ['Couper le courant et l\'eau, vidanger (blindée)', 'Joint neuf', 'Changer l\'anode en même temps'],
   avec: ['Joint de bride', 'Anode', 'Thermostat', 'Détartrant'],
-  pannes: [['Plus d\'eau chaude', 'Résistance coupée', 'Mesurer la résistance chauffante à l\'ohmmètre et la remplacer'], ['Différentiel qui saute', 'Résistance percée', 'Remplacer'], ['Bruit de bouilloire', 'Calcaire', 'Détartrer, ou passer à une résistance stéatite']],
+  pannes: [['Plus d\'eau chaude', 'Résistance coupée', 'Mesurer la résistance chauffante à l\'ohmmètre et la remplacer'], ['Différentiel qui saute', 'Résistance percée', 'Couper le courant, vidanger le ballon et remplacer la résistance et son joint'], ['Bruit de bouilloire', 'Calcaire', 'Détartrer, ou passer à une résistance stéatite']],
   questions: ['Marque et volume du ballon ?', 'Eau calcaire ?', 'Puissance d\'origine ?'],
   argument: 'La stéatite ne touche pas l\'eau : moins de calcaire, et on la change sans vidanger.' },
 
@@ -165,7 +165,7 @@ export default [
   compatible: ['Circulateur, brûleur, vanne', 'Doigt de gant', 'Plancher chauffant'],
   installation: ['Bulbe bien en contact (pâte thermique)', 'Sécurité plancher sur le départ', 'Câblage en série avec le circulateur'],
   avec: ['Doigt de gant', 'Pâte thermique', 'Collier'],
-  pannes: [['Circulateur coupé', 'Sécurité déclenchée', 'Chercher la surchauffe, réarmer'], ['Régulation imprécise', 'Bulbe mal placé', 'Repositionner']],
+  pannes: [['Circulateur coupé', 'Sécurité déclenchée', 'Chercher la surchauffe, réarmer'], ['Régulation imprécise', 'Bulbe mal placé', 'Enfoncer le bulbe à fond dans son doigt de gant, avec de la pâte thermique, et le fixer']],
   questions: ['Usage : régulation ou sécurité ?', 'Plage de température ?', 'Plonge ou applique ?'],
   argument: 'Un petit appareil qui protège le plancher chauffant d\'une eau trop chaude.' },
 
@@ -191,7 +191,7 @@ export default [
   compatible: ['Régulations de chaudière, PAC, vanne 3 voies'],
   installation: ['Bon contact thermique (pâte)', 'Isolation par-dessus une sonde d\'applique', 'Câble séparé des câbles de puissance'],
   avec: ['Pâte thermique', 'Colliers', 'Doigt de gant'],
-  pannes: [['Valeur aberrante', 'Sonde coupée ou en court-circuit', 'Mesurer la résistance, comparer au tableau, remplacer la sonde'], ['Température mal tenue', 'Sonde mal plaquée', 'Refixer avec pâte']],
+  pannes: [['Valeur aberrante', 'Sonde coupée ou en court-circuit', 'Mesurer la résistance, comparer au tableau, remplacer la sonde'], ['Température mal tenue', 'Sonde mal plaquée', 'Refixer la sonde serrée contre le tuyau avec de la pâte thermique, puis l\'isoler']],
   questions: ['Marque de la régulation ?', 'Emplacement ?'],
   argument: 'Une régulation n\'est jamais meilleure que ses sondes.' },
 
@@ -204,7 +204,7 @@ export default [
   compatible: ['Vase d\'expansion', 'Évacuation visible', 'Chaudière, PAC, poêle bouilleur'],
   installation: ['Sans vanne entre le générateur et la soupape', 'Évacuation visible vers un entonnoir', 'Manœuvrer de temps en temps'],
   avec: ['Manomètre', 'Entonnoir siphon', 'Vase d\'expansion'],
-  pannes: [['Goutte en permanence', 'Clapet entartré', 'Actionner la manette pour décoller le clapet, sinon changer la soupape'], ['Crache en chauffe', 'Vase dégonflé ou pression trop haute', 'Contrôler la précharge du vase et la pression du circuit'], ['La pression monte même à l\'arrêt, puis la soupape crache', 'Robinet de remplissage qui fuit', 'Remplacer le robinet']],
+  pannes: [['Goutte en permanence', 'Clapet entartré', 'Actionner la manette pour décoller le clapet, sinon changer la soupape'], ['Crache en chauffe', 'Vase dégonflé ou pression trop haute', 'Regonfler le vase, circuit vidangé, puis rabaisser la pression du circuit à froid'], ['La pression monte même à l\'arrêt, puis la soupape crache', 'Robinet de remplissage qui fuit', 'Changer le robinet de remplissage qui laisse passer l\'eau, puis rabaisser la pression']],
   questions: ['Pression à froid et à chaud ?', 'Âge du vase ?'],
   argument: 'La soupape protège, mais si elle coule, c\'est presque toujours le vase d\'expansion.' },
 
@@ -217,7 +217,7 @@ export default [
   compatible: ['Circuits de chauffage, solaire', 'Collecteurs de plancher'],
   installation: ['Vertical, au point haut', 'Bouchon dévissé d\'un tour', 'Accessible'],
   avec: ['Clapet d\'isolement', 'Séparateur d\'air', 'Clé de purge'],
-  pannes: [['Goutte d\'eau', 'Joint entartré', 'Remplacer'], ['N\'évacue rien', 'Bouchon fermé', 'Ouvrir le bouchon du purgeur d\'un tour'], ['Bruits d\'air', 'Purgeur mal placé', 'Ajouter un purgeur au point haut']],
+  pannes: [['Le purgeur goutte', 'Joint entartré', 'Fermer le clapet d\'isolement, puis remplacer le purgeur automatique entartré'], ['N\'évacue rien', 'Bouchon fermé', 'Ouvrir le bouchon du purgeur d\'un tour'], ['Bruits d\'air', 'Purgeur mal placé', 'Ajouter un purgeur au point haut']],
   questions: ['Bruits dans les radiateurs ?', 'Où est le point haut ?'],
   argument: 'Plus d\'air dans le circuit : plus de bruit et des radiateurs qui chauffent partout.' },
 
@@ -230,7 +230,7 @@ export default [
   compatible: ['Thermostats d\'ambiance', 'Chaudière, PAC', 'Soupape différentielle'],
   installation: ['Sens de l\'eau respecté', 'Moteur au-dessus du corps, jamais dessous', 'Soupape différentielle de by-pass'],
   avec: ['Thermostat', 'Soupape différentielle', 'Moteur de rechange'],
-  pannes: [['Zone toujours froide', 'Moteur HS', 'Ouvrir au levier, remplacer le moteur'], ['Zone toujours chaude', 'Vanne bloquée ouverte', 'Débloquer'], ['Bruit de sifflement', 'Pas de by-pass', 'Ajouter une soupape différentielle']],
+  pannes: [['Zone toujours froide', 'Moteur HS', 'Ouvrir la vanne au levier ; courant coupé, remplacer le moteur'], ['Zone toujours chaude', 'Vanne bloquée ouverte', 'Déposer le moteur, débloquer la tige de la vanne à la main, sinon changer le corps'], ['Bruit de sifflement', 'Pas de by-pass', 'Ajouter une soupape différentielle']],
   questions: ['Combien de zones ?', 'Tension des thermostats ?', 'Diamètre des tubes ?'],
   argument: 'Une vanne par zone, c\'est chauffer seulement les pièces qui en ont besoin.' },
 
@@ -243,7 +243,7 @@ export default [
   compatible: ['Tube PER ou multicouche 16 ou 20', 'Raccords eurocône', 'Thermostats de pièce et têtes électrothermiques'],
   installation: ['Au centre de la maison pour des boucles équilibrées', 'Purgeurs aux extrémités', 'Équilibrer selon l\'étude'],
   avec: ['Coffret', 'Têtes électrothermiques', 'Raccords eurocône', 'Thermostats'],
-  pannes: [['Une pièce froide', 'Boucle fermée ou tête HS', 'Ouvrir, remplacer la tête'], ['Débitmètre bloqué', 'Boues', 'Nettoyer, désembouer'], ['Air dans les boucles', 'Purge insuffisante', 'Purger boucle par boucle']],
+  pannes: [['Une pièce froide', 'Boucle fermée ou tête HS', 'Ouvrir la vanne de la boucle au collecteur, sinon remplacer la tête électrothermique'], ['Débitmètre bloqué', 'Boues', 'Démonter et nettoyer le débitmètre, désembouer les boucles et poser un filtre magnétique'], ['Air dans les boucles', 'Purge insuffisante', 'Fermer toutes les boucles sauf une et les purger à tour de rôle jusqu\'à l\'eau sans air']],
   questions: ['Nombre de boucles ?', 'Diamètre du tube ?', 'Régulation pièce par pièce ?'],
   argument: 'Un collecteur bien équilibré, c\'est la même chaleur douce dans toutes les pièces.' },
 
@@ -256,7 +256,7 @@ export default [
   compatible: ['Radiateurs acier, fonte, alu (produit adapté)', 'Plancher chauffant', 'Filtre magnétique'],
   installation: ['Isoler le générateur si besoin', 'Rincer complètement', 'Remplir, purger, ajouter l\'inhibiteur'],
   avec: ['Désembouant', 'Inhibiteur', 'Filtre magnétique', 'Pompe de désembouage'],
-  pannes: [['Radiateurs froids en bas', 'Boues', 'Désembouer'], ['Circulateur qui se bloque', 'Magnétite', 'Désembouer et filtrer'], ['Eau noire', 'Corrosion', 'Désembouer, inhibiteur']],
+  pannes: [['Radiateurs froids en bas', 'Boues', 'Faire circuler un produit désembouant, puis rincer radiateur par radiateur à la pompe'], ['Circulateur qui se bloque', 'Magnétite', 'Débloquer le circulateur, rincer le circuit et poser un filtre magnétique sur le retour'], ['Eau noire', 'Corrosion', 'Vidanger et rincer le circuit, puis le remplir avec un inhibiteur de corrosion dosé']],
   questions: ['Âge du circuit ?', 'Radiateurs froids en bas ?', 'Nouveau générateur ?'],
   argument: 'Un circuit propre, c\'est jusqu\'à 15 % de consommation en moins et un générateur protégé.' },
 
@@ -295,7 +295,7 @@ export default [
   compatible: ['Fil pilote, programmateur', 'Chauffage central (à eau, mixte)', 'Robinets de radiateur'],
   installation: ['Respecter les volumes de la salle de bain', 'Boîte de sortie de câble', 'Mixte : ne jamais fermer les deux robinets en mode électrique'],
   avec: ['Robinets', 'Boîte de sortie de câble', 'Patères'],
-  pannes: [['Ne chauffe pas', 'Résistance HS ou programmation', 'Vérifier'], ['Mixte qui ne chauffe pas l\'été', 'Mode électrique non activé', 'Activer la résistance'], ['Soufflerie bruyante', 'Poussière', 'Nettoyer']],
+  pannes: [['Ne chauffe pas', 'Résistance HS ou programmation', 'Contrôler mode et programmation, puis, courant coupé, tester la résistance à l\'ohmmètre'], ['Mixte qui ne chauffe pas l\'été', 'Mode électrique non activé', 'Activer la résistance d\'appoint sur son boîtier et vérifier qu\'elle est bien alimentée'], ['Soufflerie bruyante', 'Poussière', 'Couper le courant et dépoussiérer la grille et le ventilateur de la soufflerie']],
   questions: ['Taille de la salle de bain ?', 'Chauffage central ?', 'Usage hiver seul ou toute l\'année ?'],
   argument: 'Une salle de bain chaude en quelques minutes et des serviettes sèches tous les jours.' }
 ];

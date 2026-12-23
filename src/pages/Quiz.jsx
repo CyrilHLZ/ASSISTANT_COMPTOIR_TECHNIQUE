@@ -3,8 +3,10 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
 import { DOMAINES } from '../fonctionnement/produits.js';
 import { DOM, FICHE, NOM_THEME, TAILLE, THEMES, candidats, existe, juste, tirer } from '../quiz/generer.js';
+import { SYMBOLE_PAR_NOM } from '../quiz/symboles.js';
+import Symbole from '../quiz/Symbole.jsx';
 
-// Quiz : QCM à 4 réponses (fonctionnement, utilité, choix, pannes) et assemblages (cocher tout ce qu'il faut
+// Quiz : QCM à 4 réponses (fonctionnement, utilité, choix, pannes, symboles de schéma) et assemblages (cocher tout ce qu'il faut
 // pour une installation complète). Correction immédiate, explication et lien vers la fiche Fonctionnement.
 // Enregistré sur l'appareil : quiz en cours (on peut aller lire une fiche et revenir), erreurs à revoir, scores.
 
@@ -84,7 +86,7 @@ function Accueil({ st, maj, demarrer }) {
   return (
     <>
       <div className="cphead"><div><h1>Quiz</h1>
-        <p className="qhint" style={{ margin: 0 }}>Teste tes connaissances produits : comment ça marche, à quoi ça sert, comment choisir, que faire en cas de panne, et les assemblages (tout ce qu'il faut pour une installation complète). Correction immédiate, avec le lien vers la fiche.</p></div></div>
+        <p className="qhint" style={{ margin: 0 }}>Teste tes connaissances produits : comment ça marche, à quoi ça sert, comment choisir, que faire en cas de panne, reconnaître les symboles des schémas, et les assemblages (tout ce qu'il faut pour une installation complète). Correction immédiate, avec le lien vers la fiche.</p></div></div>
 
       <section className="card qzreg">
         <h2>Lancer un quiz</h2>
@@ -239,15 +241,19 @@ function Question({ q, r, repondre, suivant, dernier }) {
       </div>
       <h2>{q.q}</h2>
       {q.cit && <blockquote className="qzcit">« {q.cit} »</blockquote>}
+      {q.sym && <div className="qzsym"><Symbole id={q.sym} titre="Symbole à reconnaître" /></div>}
       {kit && !fait && <p className="qzaide">Plusieurs réponses : sélectionne tout ce qu'il faut, puis valide. Attention aux intrus !</p>}
 
-      <div className={'qzopts' + (kit ? ' kit' : '')} role="group" aria-label="Réponses">
+      <div className={'qzopts' + (kit ? ' kit' : '') + (q.osym ? ' sym' : '')} role="group" aria-label="Réponses">
         {q.o.map((o, j) => {
           if (!kit) {
             const cls = !fait ? '' : j === q.b ? ' ok' : j === r ? ' ko' : ' neutre';
             return (
               <button key={j} type="button" className={'qzopt' + cls} disabled={fait} onClick={() => repondre(j)}>
-                <span className="l">{LETTRES[j]}</span><span>{o}</span>
+                <span className="l">{LETTRES[j]}</span>
+                {q.osym
+                  ? <span className="qzsymo"><Symbole id={SYMBOLE_PAR_NOM[o]?.id} titre={fait ? o : `Symbole ${LETTRES[j]}`} />{fait && <small>{o}</small>}</span>
+                  : <span>{o}</span>}
               </button>
             );
           }
@@ -338,6 +344,7 @@ function Correction({ q, r }) {
     <li>
       <b>{q.q}</b>
       {q.cit && <i>« {q.cit} »</i>}
+      {q.sym && <span className="qzsymc"><Symbole id={q.sym} titre="Symbole de la question" /></span>}
       {lignes}
       {q.ex && <small>{q.ex}</small>}
       <Link to={`/fonctionnement/${q.fiche}`}>Revoir la fiche : {p.nom} →</Link>

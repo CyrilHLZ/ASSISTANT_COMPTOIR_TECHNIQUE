@@ -9,7 +9,7 @@ export default [
   compatible: ['Peigne de la même marque', 'Rail DIN 35 mm', 'Câble de section adaptée au calibre'],
   installation: ['En tête du circuit, dans le tableau', 'Le neutre du circuit doit passer par l\'appareil (jamais par un autre différentiel)', 'Raccorder la phase et le neutre sur le bon côté (repères N et L)', 'Appuyer sur le bouton test à la mise en service'],
   avec: ['Peigne d\'alimentation', 'Étiquettes de repérage', 'Câble de la bonne section'],
-  pannes: [['Déclenche alors que rien ne tourne sur ses circuits', 'Neutre mélangé avec un autre circuit', 'Séparer les neutres'], ['Déclenche par temps humide', 'Défaut d\'isolement (prise extérieure, boîte)', 'Rechercher le défaut au contrôleur d\'isolement'], ['Le test ne déclenche pas', 'Appareil HS', 'Remplacer']],
+  pannes: [['Déclenche quand un appareil d\'un autre circuit se met en marche', 'Neutre mélangé avec un autre circuit', 'Couper le courant et relier chaque neutre au même disjoncteur que sa phase'], ['Déclenche par temps humide', 'Défaut d\'isolement (prise extérieure, boîte)', 'Rechercher le défaut au contrôleur d\'isolement'], ['Le test ne déclenche pas', 'Mécanisme différentiel HS : il ne protège plus les personnes', 'Couper le général, remplacer par un disjoncteur différentiel de même calibre et type']],
   questions: ['Quel circuit à protéger ?', 'Section du câble ?', 'Place disponible dans le tableau ?', 'Appareils électroniques ou recharge de voiture ?'],
   argument: 'Deux protections en un seul appareil : la solution idéale pour ajouter un circuit sécurisé.' },
 
@@ -22,7 +22,7 @@ export default [
   compatible: ['Peigne 3P+N', 'Tableau triphasé', 'PAC, plaque, borne, moteur triphasés'],
   installation: ['Respecter l\'ordre des phases (L1, L2, L3) pour les moteurs', 'Neutre au bon emplacement de l\'appareil', 'Câble 5G (3 phases, neutre, terre) dimensionné', 'Équilibrer les circuits monophasés sur les trois phases du tableau'],
   avec: ['Peigne triphasé', 'Câble 5G de section adaptée', 'Étiquettes'],
-  pannes: [['Le moteur tourne à l\'envers', 'Deux phases inversées', 'Inverser deux phases'], ['Déclenche au démarrage', 'Courbe trop sensible', 'Courbe D si la notice l\'autorise'], ['Une phase chauffe', 'Borne desserrée', 'Couper, resserrer, contrôler']],
+  pannes: [['Le moteur tourne à l\'envers', 'Deux phases inversées', 'Couper le courant et inverser deux phases au bornier du moteur'], ['Déclenche au démarrage', 'Courbe trop sensible', 'Courbe D si la notice l\'autorise'], ['Une phase chauffe', 'Borne desserrée', 'Couper, resserrer, contrôler']],
   questions: ['Compteur mono ou triphasé ?', 'Quel appareil (PAC, plaque, moteur) et sa puissance ?', 'Section et longueur du câble ?'],
   argument: 'En triphasé, on coupe tout ensemble : jamais un appareil alimenté sur une partie de ses phases.' },
 
@@ -61,7 +61,7 @@ export default [
   compatible: ['Interrupteur horaire, thermostat, délesteur, routeur', 'Relais thermique (industriel)', 'Peigne et rail DIN'],
   installation: ['Disjoncteur dédié pour la commande et un pour la puissance', 'Bobine à la bonne tension', 'Prévoir un intercalaire si le contacteur chauffe', 'Repérer A1-A2 et les contacts'],
   avec: ['Disjoncteur 2 A de commande', 'Interrupteur horaire', 'Intercalaire de dissipation'],
-  pannes: [['Ronfle', 'Noyau sale ou tension de bobine faible', 'Nettoyer, vérifier la tension'], ['Contacts collés', 'Surcharge ou calibre trop juste', 'Remplacer par un calibre adapté'], ['Ne colle pas', 'Bobine coupée ou mauvaise tension', 'Mesurer la tension aux bornes A1-A2 de la bobine']],
+  pannes: [['Ronfle', 'Noyau sale ou tension de bobine faible', 'Courant coupé, nettoyer le noyau ; mesurer la tension de la bobine'], ['Contacts collés', 'Surcharge ou calibre trop juste', 'Remplacer par un calibre adapté'], ['Ne colle pas', 'Bobine coupée ou mauvaise tension', 'Mesurer la tension aux bornes A1-A2 de la bobine']],
   questions: ['Quelle charge et sa puissance ?', 'Commandé par quoi ?', 'Tension de commande ?'],
   argument: 'Un petit signal commande une grosse puissance, en toute sécurité.' },
 
@@ -74,7 +74,7 @@ export default [
   compatible: ['Transformateur 24 V pour une commande TBTS', 'Automate, horloge, thermostat', 'Contacteur de la même gamme'],
   installation: ['Couper l\'alimentation avant le remplacement', 'Vérifier la tension avec un testeur', 'Protection de la commande par un disjoncteur 2 A'],
   avec: ['Transformateur de commande', 'Disjoncteur 2 A', 'Testeur de tension'],
-  pannes: [['Bobine grillée, odeur', 'Tension trop haute (230 V sur une bobine 24 V)', 'Remplacer avec la bonne tension'], ['Ronflement fort', 'Noyau sale ou bague cassée', 'Nettoyer ou remplacer'], ['Ne colle pas', 'Tension trop basse ou bobine coupée', 'Mesurer la tension aux bornes A1-A2']],
+  pannes: [['Bobine grillée, odeur', 'Tension trop haute (230 V sur une bobine 24 V)', 'Remplacer avec la bonne tension'], ['Ronflement fort', 'Noyau sale ou bague de déphasage cassée', 'Couper le courant, nettoyer le noyau, remplacer le contacteur si la bague est cassée'], ['Ne colle pas', 'Tension trop basse ou bobine coupée', 'Mesurer la tension aux bornes A1-A2']],
   questions: ['Tension marquée sur la bobine ?', 'Commandée par quoi ?'],
   argument: 'Une bobine à la mauvaise tension grille en quelques secondes : on vérifie toujours avant de brancher.' },
 
@@ -87,7 +87,7 @@ export default [
   compatible: ['Fusibles cylindriques de la bonne taille et du bon type (gG, aM)', 'Rail DIN, peigne'],
   installation: ['À proximité de l\'appareil à isoler (PAC, moteur) ou en tête de tableau', 'Ne jamais ouvrir un sectionneur simple en charge', 'Repérer clairement ce qu\'il coupe'],
   avec: ['Fusibles', 'Cadenas de consignation', 'Étiquettes'],
-  pannes: [['Échauffement', 'Contacts usés ou fusible mal serré', 'Remplacer'], ['Arc à l\'ouverture', 'Sectionneur simple manœuvré en charge', 'Remplacer par un interrupteur-sectionneur'], ['Fusible qui fond', 'Surcharge ou court-circuit', 'Trouver la surcharge ou le court-circuit, puis remettre un fusible du même calibre']],
+  pannes: [['Le sectionneur chauffe', 'Contacts usés ou fusible mal serré', 'Couper en amont, bien serrer le fusible, changer le sectionneur si les contacts sont usés'], ['Arc à l\'ouverture', 'Sectionneur simple manœuvré en charge', 'Remplacer par un interrupteur-sectionneur'], ['Fusible qui fond', 'Surcharge ou court-circuit', 'Trouver la surcharge ou le court-circuit, puis remettre un fusible du même calibre']],
   questions: ['Que faut-il isoler ?', 'Faut-il couper en charge ?', 'Courant continu (PV) ou alternatif ?'],
   argument: 'Couper, c\'est bien ; isoler et cadenasser, c\'est travailler en sécurité.' },
 
@@ -126,7 +126,7 @@ export default [
   compatible: ['Sonnerie, gâche, électrovanne, bobine 24 V', 'Thermostats et vannes de zone 24 V', 'Rubans LED : seulement avec une alimentation continue'],
   installation: ['Dans le tableau, protégé par un disjoncteur 2 A', 'Séparer les câbles TBTS et 230 V', 'Section des fils selon la longueur (chute de tension en basse tension)'],
   avec: ['Disjoncteur 2 A', 'Bouton poussoir', 'Câble de sonnerie'],
-  pannes: [['Plus de tension en sortie', 'Protection thermique déclenchée', 'Couper, laisser refroidir, vérifier la puissance demandée et l\'absence de court-circuit'], ['Ronfle et chauffe', 'Surcharge', 'Transformateur plus puissant'], ['La gâche ne claque plus', 'Tension trop faible au bout du câble', 'Section plus forte ou transformateur plus près']],
+  pannes: [['Plus de tension en sortie', 'Protection thermique déclenchée', 'Couper, laisser refroidir, vérifier la puissance demandée et l\'absence de court-circuit'], ['Ronfle et chauffe', 'Surcharge', 'Additionner la puissance (VA) des appareils et choisir un transformateur plus puissant'], ['La gâche ne claque plus', 'Tension trop faible au bout du câble', 'Section plus forte ou transformateur plus près']],
   questions: ['Quel appareil, quelle tension, alternatif ou continu ?', 'Quelle puissance ?', 'Longueur de câble ?'],
   argument: 'La très basse tension rend la commande sûre : on choisit la tension, le type de courant et la puissance.' },
 
@@ -139,7 +139,7 @@ export default [
   compatible: ['Automate, thermostat, contact sec de chaudière ou d\'alarme', 'Contacteur pour les fortes charges'],
   installation: ['Repérer COM, NO, NC', 'Protection de la commande et de la charge', 'Contact sec : ne jamais injecter de tension sur un contact prévu sans'],
   avec: ['Embase', 'Disjoncteur 2 A', 'Contacteur'],
-  pannes: [['Contact collé', 'Charge trop forte', 'Relais plus fort ou contacteur'], ['Ne bascule pas', 'Mauvaise tension de commande', 'Vérifier la tension'], ['Claquements', 'Signal instable', 'Stabiliser le signal de commande (serrage, tension), sinon relais temporisé']],
+  pannes: [['Contact collé', 'Charge trop forte', 'Relais plus fort ou contacteur'], ['Ne bascule pas', 'Mauvaise tension de commande', 'Mesurer la tension aux bornes de la bobine et prendre un relais de même tension (AC/DC)'], ['Claquements', 'Signal instable', 'Stabiliser le signal de commande (serrage, tension), sinon relais temporisé']],
   questions: ['Quoi commander et quelle puissance ?', 'Quelle tension de commande ?', 'Contact sec demandé ?'],
   argument: 'Le relais sépare la commande de la puissance : le thermostat ne voit jamais le 230 V.' },
 
@@ -152,7 +152,7 @@ export default [
   compatible: ['Boutons poussoirs (lumineux selon le modèle)', 'Lampes LED', 'Détecteur de présence en complément'],
   installation: ['Boutons en parallèle', 'Respecter le schéma 3 ou 4 fils', 'Régler une durée suffisante pour le trajet'],
   avec: ['Boutons poussoirs', 'Lampes LED', 'Disjoncteur 10 A'],
-  pannes: [['Reste allumée', 'Bouton coincé ou position permanente', 'Vérifier les boutons et le commutateur'], ['S\'éteint trop vite', 'Durée trop courte', 'Régler'], ['Bourdonne avec des boutons lumineux', 'Courant des voyants', 'Minuterie compatible boutons lumineux']],
+  pannes: [['Reste allumée', 'Bouton coincé ou position permanente', 'Vérifier les boutons et le commutateur'], ['S\'éteint trop vite', 'Durée trop courte', 'Allonger la durée avec le bouton de réglage en façade de la minuterie'], ['Bourdonne avec des boutons lumineux', 'Courant des voyants', 'Minuterie compatible boutons lumineux']],
   questions: ['Combien de boutons ?', 'Câblage existant ?', 'Lampes LED ?'],
   argument: 'La lumière juste le temps du passage, même si on oublie d\'éteindre.' },
 
@@ -165,7 +165,7 @@ export default [
   compatible: ['Éclairage extérieur, enseignes, vitrines', 'Contacteur pour les fortes puissances', 'Détecteur de mouvement'],
   installation: ['Cellule orientée au nord, à l\'abri de l\'éclairage commandé', 'Pas sous un auvent trop sombre', 'Régler le seuil au crépuscule réel'],
   avec: ['Contacteur', 'Interrupteur horaire', 'Boîte étanche'],
-  pannes: [['S\'allume et s\'éteint en boucle', 'La cellule voit la lampe', 'Déplacer la cellule'], ['Allumé en journée', 'Cellule sale ou à l\'ombre', 'Nettoyer, déplacer, régler'], ['Jamais allumé', 'Seuil trop bas', 'Régler le seuil de luminosité']],
+  pannes: [['S\'allume et s\'éteint en boucle', 'La cellule voit la lampe', 'Déplacer la cellule pour qu\'elle ne reçoive plus la lumière de la lampe'], ['Allumé en journée', 'Cellule sale ou à l\'ombre', 'Nettoyer, déplacer, régler'], ['Jamais allumé', 'Seuil trop bas', 'Régler le seuil de luminosité']],
   questions: ['Quel éclairage, quelle puissance ?', 'Toute la nuit ou jusqu\'à une heure ?', 'Où placer la cellule ?'],
   argument: 'L\'éclairage extérieur s\'allume pile à la tombée de la nuit, été comme hiver.' },
 
@@ -178,7 +178,7 @@ export default [
   compatible: ['Plaque, four, lave-linge, lave-vaisselle', 'Interrupteur différentiel type A', 'Boîte de sortie de câble 32 A'],
   installation: ['Hauteur et emplacement selon la notice et la norme', 'Ne pas repiquer une autre prise sur un circuit spécialisé', 'Serrage au couple sur les gros câbles'],
   avec: ['Câble 6 mm² ou 2,5 mm²', 'Disjoncteur 32 A ou 20 A', 'Boîte de sortie de câble 32 A', 'Interrupteur différentiel type A'],
-  pannes: [['Disjoncteur qui saute', 'Plusieurs appareils sur le circuit', 'Créer les circuits spécialisés'], ['Prise brûlée', 'Section ou serrage insuffisants', 'Couper, remplacer la prise, refaire la ligne si la section est trop faible'], ['Différentiel qui saute au lavage', 'Type AC inadapté', 'Passer en type A']],
+  pannes: [['Disjoncteur qui saute', 'Plusieurs appareils sur le circuit', 'Créer les circuits spécialisés'], ['Prise brûlée', 'Section ou serrage insuffisants', 'Couper, remplacer la prise, refaire la ligne si la section est trop faible'], ['Différentiel qui saute au lavage', 'Différentiel type AC inadapté, ou résistance du lave-linge en fuite', 'Passer le différentiel en type A ; s\'il saute encore, faire contrôler la résistance du lave-linge']],
   questions: ['Quels gros appareils ?', 'Mono ou triphasé ?', 'Rénovation ou neuf ?'],
   argument: 'Un gros appareil, un circuit : c\'est ce qui évite les disjonctions et les prises qui chauffent.' },
 
@@ -191,7 +191,7 @@ export default [
   compatible: ['Gaines ICTA, moulures, fourreaux TPC', 'Bornes adaptées à la section', 'Presse-étoupes'],
   installation: ['Fils H07V toujours sous conduit', 'R2V enterré à 50 cm minimum sous fourreau avec grillage avertisseur rouge', 'Ne jamais utiliser le vert-jaune pour autre chose que la terre', 'Respecter les rayons de courbure'],
   avec: ['Gaine ICTA', 'Fourreau TPC', 'Grillage avertisseur', 'Boîtes de dérivation', 'Embouts'],
-  pannes: [['Câble qui chauffe', 'Section trop faible pour le calibre', 'Passer à la section qui correspond au calibre, ou baisser le calibre'], ['Chute de tension', 'Câble trop long', 'Section supérieure'], ['Isolant fendu dehors', 'Câble non adapté aux UV', 'Câble extérieur ou sous conduit']],
+  pannes: [['Câble qui chauffe', 'Section trop faible pour le calibre', 'Passer à la section qui correspond au calibre, ou baisser le calibre'], ['Tension trop basse en bout de ligne', 'Câble trop long', 'Calculer la chute de tension et tirer un câble de section supérieure'], ['Isolant fendu dehors', 'Câble non adapté aux UV', 'Câble extérieur ou sous conduit']],
   questions: ['Pour quel circuit et quelle intensité ?', 'Quelle longueur ?', 'Encastré, apparent, enterré ou extérieur ?'],
   argument: 'Le bon câble, c\'est la bonne section et le bon type pour l\'endroit : c\'est ce qui évite l\'échauffement et l\'usure.' },
 
@@ -204,7 +204,7 @@ export default [
   compatible: ['Fils H07V et câbles R2V', 'Boîtes d\'encastrement et de dérivation', 'Grillage avertisseur pour le TPC'],
   installation: ['Un circuit par gaine en général', 'Pas d\'écrasement ni de coude trop serré', 'Raccord dans une boîte, jamais au milieu d\'une gaine', 'TPC enterré avec grillage avertisseur'],
   avec: ['Tire-fil', 'Boîtes de dérivation', 'Clips de fixation', 'Grillage avertisseur'],
-  pannes: [['Impossible de tirer les fils', 'Gaine écrasée ou trop pleine', 'Remplacer la gaine écrasée, ou en passer une plus grosse si elle est trop pleine'], ['Moulure qui se décolle', 'Fixation insuffisante', 'Vis et chevilles adaptées']],
+  pannes: [['Impossible de tirer les fils', 'Gaine écrasée ou trop pleine', 'Remplacer la gaine écrasée, ou en passer une plus grosse si elle est trop pleine'], ['Moulure qui se décolle', 'Fixation insuffisante', 'Visser le fond de la moulure avec des chevilles adaptées au mur (plâtre, brique…)']],
   questions: ['Neuf ou rénovation ?', 'Encastré ou apparent ?', 'Combien de fils et quelles sections ?'],
   argument: 'Une gaine bien dimensionnée, c\'est des fils qu\'on peut changer dans 20 ans sans casser les murs.' },
 
@@ -217,7 +217,7 @@ export default [
   compatible: ['Câble R2V 3G ou 5G de forte section', 'Fourreau TPC si enterré', 'Matériel modulaire de la même marque'],
   installation: ['Protéger la ligne au départ dans le tableau principal', 'Terre commune, conducteur de terre dans le câble', 'Câble enterré sous fourreau avec grillage', 'Coupure générale accessible dans le divisionnaire'],
   avec: ['Câble R2V de forte section', 'Fourreau TPC', 'Interrupteur différentiel', 'Coffret étanche'],
-  pannes: [['Tout le divisionnaire coupe', 'Disjoncteur de tête trop faible', 'Revoir le calibre et la section'], ['Différentiel qui saute', 'Humidité dans le coffret', 'Coffret étanche, presse-étoupes'], ['Lumière qui baisse', 'Câble trop long ou trop fin', 'Section supérieure']],
+  pannes: [['Tout le divisionnaire coupe', 'Disjoncteur de tête trop faible', 'Revoir le calibre et la section'], ['Différentiel qui saute', 'Humidité dans le coffret', 'Coffret étanche, presse-étoupes'], ['Lumière qui baisse', 'Câble trop long ou trop fin', 'Couper et remplacer le câble d\'alimentation du divisionnaire par une section plus forte']],
   questions: ['Distance depuis le tableau principal ?', 'Quels appareils dans le local ?', 'Câble enterré ou aérien ?'],
   argument: 'Un divisionnaire bien protégé, c\'est le garage ou l\'atelier aussi sûr que la maison.' },
 
@@ -230,7 +230,7 @@ export default [
   compatible: ['Contacteur heures creuses', 'Délesteur, gestionnaire, borne de recharge, routeur (TIC)', 'Module téléinformation domotique'],
   installation: ['Le compteur appartient au distributeur : on ne l\'ouvre pas', 'Câblage sur C1-C2 et I1-I2 uniquement', 'Le disjoncteur de branchement est réglé par le distributeur'],
   avec: ['Contacteur heures creuses', 'Module téléinfo', 'Délesteur', 'Sous-compteur modulaire'],
-  pannes: [['Coupure quand tout tourne', 'Puissance de l\'abonnement dépassée', 'Délesteur ou abonnement supérieur'], ['Le cumulus ne chauffe plus la nuit', 'Contact HC (C1-C2) non câblé ou relais virtuel mal paramétré', 'Vérifier C1-C2 et le paramétrage'], ['Plus de données TIC', 'Mode de téléinfo différent', 'Régler le module (historique ou standard)']],
+  pannes: [['Coupure quand tout tourne', 'Puissance de l\'abonnement dépassée', 'Délesteur ou abonnement supérieur'], ['Le cumulus ne chauffe plus la nuit', 'Contact HC (C1-C2) non câblé ou mal programmé dans le compteur', 'Câbler C1-C2 au contacteur et faire programmer le contact HC via le fournisseur'], ['Plus de données TIC', 'Mode de téléinfo différent', 'Régler le module (historique ou standard)']],
   questions: ['Abonnement actuel en kVA ?', 'Heures creuses ?', 'Projet de borne, PAC, panneaux ?'],
   argument: 'Le compteur sait beaucoup de choses : bien exploité, il pilote le cumulus, la borne et le chauffage.' },
 
@@ -243,7 +243,7 @@ export default [
   compatible: ['Box, NVR, alarme, chaudière, poêle à granulés', 'Pas pour un appareil de chauffage électrique (trop puissant)'],
   installation: ['Dans un local tempéré et ventilé', 'Brancher seulement les appareils à secourir', 'Tester une coupure à la mise en service'],
   avec: ['Batterie de rechange', 'Multiprise parafoudre', 'Câble de communication'],
-  pannes: [['Coupe tout de suite lors d\'une coupure secteur', 'Batterie usée', 'Remplacer la batterie'], ['Bip permanent', 'Surcharge', 'Retirer des appareils'], ['La chaudière se met en défaut', 'Onde pseudo-sinusoïdale', 'Onduleur sinus pur']],
+  pannes: [['Coupe tout de suite lors d\'une coupure secteur', 'Batterie usée', 'Changer la batterie par une de même tension et capacité, puis la laisser charger'], ['Bip permanent', 'Surcharge', 'Débrancher les appareils non essentiels pour repasser sous la puissance de l\'onduleur'], ['La chaudière se met en défaut sur batterie', 'Onduleur à sortie pseudo-sinusoïdale', 'Remplacer l\'onduleur par un modèle à sortie sinus pur, adapté aux chaudières']],
   questions: ['Quels appareils à secourir et leur puissance ?', 'Quelle autonomie ?', 'Coupures fréquentes ?'],
   argument: 'Une coupure de quelques minutes ne coupe plus la vidéo, l\'alarme ni le chauffage.' },
 
@@ -256,7 +256,7 @@ export default [
   compatible: ['Tous les tableaux modulaires', 'Coordination : marques et calibres cohérents'],
   installation: ['Parafoudre en tête, près de la terre', 'Différentiels répartis pour ne pas tout couper', 'Fusibles du bon type et du bon calibre'],
   avec: ['Parafoudre', 'Interrupteur différentiel type A', 'Disjoncteurs', 'Multiprise parafoudre'],
-  pannes: [['Disjoncteur qui saute', 'Surcharge ou court-circuit', 'Répartir ou chercher le court-circuit'], ['Différentiel qui saute', 'Fuite à la terre', 'Débrancher les appareils un par un'], ['Parafoudre voyant rouge', 'Cartouche usée après un orage', 'Changer la cartouche']],
+  pannes: [['Disjoncteur qui saute', 'Surcharge ou court-circuit', 'Répartir ou chercher le court-circuit'], ['Différentiel qui saute', 'Fuite à la terre', 'Débrancher tous les appareils puis les rebrancher un à un pour trouver celui qui fuit'], ['Parafoudre voyant rouge', 'Cartouche usée après un orage', 'Couper le général, remplacer la cartouche du parafoudre par la même référence']],
   questions: ['Que veut protéger le client : câble, personnes, appareils ?', 'Zone orageuse ?', 'Matériel électronique coûteux ?'],
   argument: 'Le disjoncteur protège le câble, le différentiel protège les personnes, le parafoudre protège les appareils.' }
 ];

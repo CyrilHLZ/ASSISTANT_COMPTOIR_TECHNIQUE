@@ -5,6 +5,9 @@ import { lienTereva } from '../moteur/index.js';
 import { DOMAINES, PRODUITS } from '../fonctionnement/produits.js';
 import Vue3D from '../fonctionnement/Vue3D.jsx';
 import Cablage from '../fonctionnement/Cablage.jsx';
+import { SOURCES, RELU_MAX_MOIS, ageMois, moisLisible } from '../fonctionnement/sources.js';
+import { SYMBOLES } from '../quiz/symboles.js';
+import Symbole from '../quiz/Symbole.jsx';
 
 // « Fonctionnement » : comment marchent les produits, pour les expliquer au client et bien les vendre.
 const DOM = Object.fromEntries(DOMAINES.map(([id, nom, ic, c]) => [id, { id, nom, ic, c }]));
@@ -96,6 +99,13 @@ function Produit({ p }) {
         </div>
       )}
 
+      {p.id === 'schemaselec' && (
+        <section className="card">
+          <h2>Les symboles à reconnaître</h2>
+          <ul className="fctsym">{SYMBOLES.map(s => <li key={s.id}><Symbole id={s.id} titre={s.nom} /><span>{s.nom}</span></li>)}</ul>
+        </section>
+      )}
+
       {p.modeles && (
         <section className="card">
           <h2>{nt ? 'Les cas à connaître' : 'Les différents modèles'}</h2>
@@ -148,7 +158,23 @@ function Produit({ p }) {
         <div className="tvchips">{p.avec.map(a => <a key={a} className="tvchip" href={lienTereva(a)} target="_blank" rel="noopener" title="Chercher sur Téréva">{a}<span aria-hidden="true"> ↗</span></a>)}</div>
       </section>}
 
-      <p className="qhint">Repères de comptoir : la notice du fabricant et les normes font foi.</p>
+      {SOURCES[p.id] && (
+        <section className="card fctsrc">
+          <h2>Normes et textes de référence</h2>
+          <ul className="fctliste">
+            {SOURCES[p.id].map(([ref, point, relu, aConfirmer]) => (
+              <li key={ref + point}>
+                <b>{ref}</b> : {point}.{' '}
+                <small className="fctrelu">Relu en {moisLisible(relu)}</small>
+                {ageMois(relu) > RELU_MAX_MOIS && <span className="fctbadge">à relire</span>}
+                {aConfirmer && <span className="fctbadge" title="Repris de l'usage courant : à valider sur le texte officiel">à confirmer</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <p className="qhint">Repères de comptoir : la notice du fabricant et les normes font foi{SOURCES[p.id] ? ' ; vérifier l\'édition en vigueur des textes cités' : ''}.</p>
       <div className="fctnav">
         {prec ? <Link className="btn sec" to={`/fonctionnement/${prec.id}`}>← {prec.nom}</Link> : <span />}
         <Link className="btn" to={`/quiz/${p.id}`}><Icone nom="quiz" />Quiz sur cette fiche</Link>
