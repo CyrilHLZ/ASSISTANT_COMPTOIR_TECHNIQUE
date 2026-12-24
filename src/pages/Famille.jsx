@@ -15,6 +15,11 @@ export default function Famille() {
         <div><h1>{f.name}</h1><p>{descriptionFamille(id)}</p><span className="badge">{subs.length} catégorie{subs.length > 1 ? 's' : ''}</span></div>
       </section>
       <div className="subgrid">
+        {id === 'ccv' && (
+          <article className="subcard" style={{ '--c': f.c }}>
+            <Link className="submain" to="/choix-pac"><span className="sic"><Icone nom="spark" /></span><span><b>Quelle PAC pour ce client ?</b><small>Assistant de choix : air/eau, hybride, géothermie, air/air ou chauffe-eau thermodynamique</small></span><span className="chev"><Icone nom="chevr" /></span></Link>
+          </article>
+        )}
         {subs.map(k => {
           const m = repere(k), C = fiche(k);
           return (

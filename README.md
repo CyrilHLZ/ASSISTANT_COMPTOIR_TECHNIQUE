@@ -21,6 +21,7 @@ Autres commandes :
 | `npm run preview` | Teste la version `dist/` en local |
 | `npm run test:moteur` | Vérifie que les 67 fiches calculent sans erreur |
 | `npm run test:quiz` | Vérifie la banque du quiz et fabrique toutes les questions |
+| `npm run test:pac` | Vérifie l'assistant « Quelle PAC ? » et la liste de matériel PAC (toutes les combinaisons de réponses) |
 
 ## Comment c'est rangé
 
@@ -56,6 +57,7 @@ src/
     Schema3D.jsx        schéma 3D du logement (maquette, plan 2D, circuits, vidéo)
     Formations.jsx      les 6 formations (modules, quiz, calculateurs, examen, progression)
     Quiz.jsx            quiz produits : QCM et assemblages, erreurs à revoir, records
+    ChoixPac.jsx        assistant « Quelle PAC pour ce client ? » (/choix-pac)
   schema3d/scene.js     scène three.js du schéma 3D (maquette, plan, bulles, vidéo)
   formations/           contenu des formations (un fichier par formation)
   quiz/
@@ -63,6 +65,8 @@ src/
     generer.js          questions fabriquées à partir des fiches Fonctionnement, tirage au sort, correction
     symboles.js         symboles de schéma électrique (dessins) pour le quiz et la fiche « Lire un schéma »
     Symbole.jsx         dessine un symbole en SVG
+  pac/choix.js          logique de l'assistant PAC (sans dépendance, testée par test-pac.mjs)
+  regles/fgas.js        règle F-gas des PAC écrite une seule fois (fiche PAC air/eau du catalogue + assistant)
   fonctionnement/
     sources.js          normes et textes cités par les fiches, avec leur date de relecture
   styles/
@@ -74,6 +78,7 @@ public/
 tools/
   test-moteur.mjs       teste toutes les fiches
   test-quiz.mjs         vérifie la banque du quiz
+  test-pac.mjs          vérifie l'assistant PAC et la liste de matériel de la fiche PAC air/eau
 ```
 
 ### Le principe
@@ -104,7 +109,7 @@ Le site doit être en **https**. Sur le téléphone : ouvrir le site → menu du
 pour l'ouvrir sans réseau. Le build met à jour `VERSION` dans `sw.js` tout seul ; un téléphone qui a l'appli
 ouverte affiche « Nouvelle version disponible » dès qu'il la voit (au retour sur l'appli, et toutes les heures).
 
-Sur GitHub, chaque push sur `main` lance `test:moteur` et `test:quiz`, puis met le site en ligne
+Sur GitHub, chaque push sur `main` lance `test:moteur`, `test:quiz` et `test:pac`, puis met le site en ligne
 (`.github/workflows/pages.yml`) : si un test échoue, rien n'est publié.
 
 ## Partage des dossiers clients (serveur)
@@ -160,6 +165,22 @@ Pour les fiches « notions », les intitulés s'adaptent (L'essentiel, Erreurs f
   La fiche affiche un bloc « Normes et textes de référence » avec la date de relecture ; `true` affiche
   « à confirmer » (point repris de l'usage courant, à valider sur le texte officiel). Après vérification sur le texte :
   enlever `true` et mettre la date du jour. Au-delà de 24 mois (`RELU_MAX_MOIS`), la fiche affiche « à relire ».
+
+## Assistant « Quelle PAC pour ce client ? »
+
+Carte en tête de la famille **Chauffage, Climatisation, Ventilation**, bouton « Quelle PAC ? » sur les fiches PAC air/eau,
+PAC air/air et Climatisation, et dans la recherche. Une quinzaine de questions au plus (seules les utiles s'affichent) :
+besoin, émetteurs, chaudière gardée ou non, surface, isolation, unité extérieure, terrain, distance, hiver, compteur.
+Le conseil donne le type (air/eau basse ou haute température, hybride ou relève de chaudière, géothermie, air/air
+mono, multi-split ou gainable, climatisation, chauffe-eau thermodynamique), monobloc ou bi-bloc, la puissance repère,
+les autres solutions et les liens vers les fiches Fonctionnement. Le bouton « Liste de matériel » ouvre la fiche du
+catalogue avec les réponses reprises.
+
+La fiche **PAC air/eau** du catalogue pose 4 questions de plus pour la liste de matériel (monobloc ou bi-bloc, distance
+entre unités, circuits de chauffage, hiver) : tubes extérieurs et vannes antigel (monobloc), liaisons frigorifiques
+(bi-bloc) calculées sur la distance, kit 2 circuits, thermostat de sécurité plancher, groupe de sécurité si eau chaude,
+rehausse et cordon chauffant par hiver rigoureux. La puissance repère de l'assistant est celle de cette fiche :
+`test:pac` vérifie qu'elles restent identiques (même puissance, même type de PAC) et que les réponses reprises existent.
 
 ## Quiz produits
 

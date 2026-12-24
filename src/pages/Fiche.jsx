@@ -34,7 +34,8 @@ export default function Fiche() {
       <section className="famhero fiche" style={{ '--c': f.c }}>
         <span className="fic big"><Icone nom={m.i} /></span>
         <div><small className="kick">{f.name}</small><h1>{C.name}</h1><p>{m.sub}</p><span className="badge"><Icone nom="check" />{m.norm || 'NF C 15-100 (2024)'}</span></div>
-        <button type="button" className="ghost sm" style={{ marginLeft: 'auto' }} onClick={() => effacer(cat)} title="Effacer les réponses"><Icone nom="back" />Effacer</button>
+        {['pac', 'pacaa', 'clim'].includes(cat) && <Link className="ghost sm" style={{ marginLeft: 'auto' }} to="/choix-pac" title="Assistant de choix"><Icone nom="spark" />Quelle PAC ?</Link>}
+        <button type="button" className="ghost sm" style={{ marginLeft: ['pac', 'pacaa', 'clim'].includes(cat) ? 0 : 'auto' }} onClick={() => effacer(cat)} title="Effacer les réponses"><Icone nom="back" />Effacer</button>
       </section>
       <div className="specstrip">{m.specs.map(([x, y]) => <div key={x}><span>{x}</span><b>{y}</b></div>)}</div>
       <div className="tabs" role="group" aria-label="Mode">

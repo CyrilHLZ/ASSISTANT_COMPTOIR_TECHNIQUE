@@ -21,6 +21,7 @@ export default function Recherche() {
     else if (r.type === 'subst') aller(`/substitutions?q=${encodeURIComponent(r.q)}`);
     else if (r.type === 'fonc') aller(`/fonctionnement/${r.id}`);
     else if (r.type === 'lex') aller(`/lexique?q=${encodeURIComponent(r.q)}`);
+    else if (r.type === 'page') aller(r.to);
     else if (r.type === 'outil') aller(r.calc ? `/outils?calc=${r.calc}` : `/outils?rep=${r.rep}`);
   };
 

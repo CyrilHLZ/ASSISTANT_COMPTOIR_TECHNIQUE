@@ -63,7 +63,10 @@ function autres() {
     return entree(titre, groupe + ' ' + sansHtml(html),
       { type: 'outil', rep: id, titre, sous: 'Tableau de repères · ' + groupe, icone: icones[id] || 'list' });
   }));
-  AUTRES = [...lex, ...calculs, ...reperes];
+  // pages outils hors moteur
+  const pages = [entree('Quelle PAC pour ce client ? Assistant de choix', 'pompe à chaleur pac air eau air air hybride géothermie relève chaudière monobloc bi-bloc choisir conseiller type de pac clim chauffe-eau thermodynamique',
+    { type: 'page', to: '/choix-pac', titre: 'Quelle PAC pour ce client ?', sous: 'Assistant de choix · Chauffage', icone: 'fan' })];
+  AUTRES = [...lex, ...calculs, ...reperes, ...pages];
   return AUTRES;
 }
 
@@ -107,7 +110,7 @@ function chercher(brut, souple) {
   // fiches Fonctionnement (une fois chargées), lexique, calculs et repères : à égalité, la fiche passe devant le lexique
   for (const e of [...(FONC || []), ...autres()]) {
     const r = M.srScore(ws, e.t, e.b);
-    if (r.n >= besoin) hits.push({ ...e.item, score: r.sc + r.n * 2 - (e.item.type === 'lex' ? 1 : 0) });
+    if (r.n >= besoin) hits.push({ ...e.item, score: r.sc + r.n * 2 - (e.item.type === 'lex' ? 1 : 0) + (e.item.type === 'page' ? 3 : 0) }); // un outil de choix passe devant les fiches Fonctionnement
   }
   const nb = {};
   return hits.sort((a, b) => b.score - a.score)

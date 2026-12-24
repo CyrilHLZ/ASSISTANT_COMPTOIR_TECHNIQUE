@@ -1,3 +1,4 @@
+import { FGAS_PAC_AIR_EAU } from '../regles/fgas.js';
 const SUBST=[
 /* ---------- ÉLECTRICITÉ : tableau ---------- */
 {f:"elec",m:/coffret divisionnaire|^tableau/,k:"Coffret / tableau",crit:"Nombre de rangées et de modules (garder 20 % de réserve), en saillie ou encastré.",alt:[["Coffret d'une rangée de plus","Laisse la réserve imposée par la norme et de la place pour l'avenir."],["Tableau pré-câblé","Moins de main-d'œuvre pour l'installateur."]]},
@@ -543,6 +544,8 @@ function LIAI(kw){
  return {d:"3/8\" – 5/8\" ou plus",mm:"selon notice"};
 }
 const LIAI_REP="Repère : jusqu'à ≈ 4 kW → 1/4\" – 3/8\" ; ≈ 4,2 à 5,3 kW → 1/4\" – 1/2\" ; ≈ 6,5 à 7 kW → 1/4\" ou 3/8\" – 5/8\" (liquide – gaz). Longueur maxi et charge complémentaire : selon notice (souvent 15 à 30 m par unité).";
+/** PAC air/eau : distance unité extérieure ↔ module intérieur, en mètres (valeur exacte ou milieu de la tranche) */
+function pacDist(a){return +a.dist_n||{d5:4,d10:8,d20:15,d30:25}[a.dist]||8;}
 const CATS = {
  pac: {
   name: "PAC air/eau",
@@ -553,9 +556,14 @@ const CATS = {
    {id:"iso", q:"Isolation du logement ?", opts:[["bonne","Bonne (récent, rénové)"],["moyenne","Moyenne"],["faible","Faible (ancien, peu isolé)"]]},
    {id:"energie", q:"Énergie actuelle ?", opts:[["fioul","Fioul"],["gaz","Gaz"],["elec","Électrique"],["bois","Bois / autre"],["neuf","Sans chauffage (construction neuve, extension)"]]},
    {id:"compteur", q:"Compteur électrique ?", opts:[["mono","Monophasé"],["tri","Triphasé"],["nsp","Ne sait pas"]]},
-   {id:"ext", q:"Emplacement de l'unité extérieure ?", opts:[["ok","Jardin, sans contrainte"],["mitoyen","Proche des voisins (bruit)"],["non","Pas de place dehors"]]}
+   {id:"ext", q:"Emplacement de l'unité extérieure ?", opts:[["ok","Jardin, sans contrainte"],["mitoyen","Proche des voisins (bruit)"],["non","Pas de place dehors"]]},
+   // Questions de la liste de matériel (PAC air/eau seulement)
+   {id:"format", q:"Monobloc ou bi-bloc ?", hint:"Monobloc : tout le fluide frigorigène reste dans l'unité extérieure, de l'eau circule jusqu'à la maison. Bi-bloc : liaisons frigorifiques jusqu'au module intérieur.", show:f=>f.emet!=="aucun", opts:[["mono","Monobloc"],["bi","Bi-bloc (split)"]]},
+   {id:"dist", q:"Distance entre l'unité extérieure et le module intérieur ?", hint:"Longueur des tuyaux d'eau (monobloc) ou des liaisons frigorifiques (bi-bloc).", show:f=>f.emet!=="aucun", opts:[["d5","Moins de 5 m"],["d10","5 à 10 m"],["d20","10 à 20 m"],["d30","Plus de 20 m"]]},
+   {id:"zones", q:"Circuits de chauffage ?", show:f=>f.emet!=="aucun", opts:[["z1","Un seul (tout radiateurs ou tout plancher)"],["z2","Deux (ex. plancher + radiateurs)"]]},
+   {id:"hiver", q:"Hiver sur place ?", show:f=>f.emet!=="aucun", opts:[["doux","Doux à moyen"],["froid","Rigoureux (gel durable, neige)"]]}
   ],
-  example:{besoin:"chaufecs",emet:"ht",surf:"s130",iso:"moyenne",energie:"fioul",compteur:"mono",ext:"mitoyen"},
+  example:{besoin:"chaufecs",emet:"ht",surf:"s130",iso:"moyenne",energie:"fioul",compteur:"mono",ext:"mitoyen",format:"mono",dist:"d10",zones:"z1",hiver:"doux"},
   rec(a){
    const coef={bonne:50,moyenne:70,faible:100}[a.iso]||70;
    const surf=+a.surf_n||{s80:70,s130:105,s200:165,s250:230}[a.surf]||105;
@@ -570,12 +578,24 @@ const CATS = {
    } else if(a.emet==="ht"){
      if(a.energie==="gaz"){title="PAC hybride (PAC + chaudière gaz à condensation)";why="Les radiateurs anciens demandent une eau très chaude par grand froid : la chaudière prend le relais quand la PAC n'est plus rentable.";}
      else {title="PAC air/eau haute température";why="Départ d'eau à 65–70 °C pour garder les radiateurs existants sans les changer.";}
-     prod.push("Bi-bloc ou monobloc selon la distance entre unités");
    } else {
      title="PAC air/eau basse température";
      why=a.emet==="plancher"?"Le plancher chauffant est l'émetteur idéal : eau à 30–35 °C, meilleur rendement (COP).":"Radiateurs basse température : eau à 45 °C environ, bon rendement.";
      if(a.emet==="plancher"&&a.besoin==="chaufclim") notes.push("Modèle réversible possible : rafraîchissement doux par le plancher (pas une vraie clim).");
-     prod.push("Bi-bloc ou monobloc selon la distance entre unités");
+   }
+   const hyd=!(a.besoin==="clim"||a.emet==="aucun"), mono=a.format!=="bi", D=pacDist(a);
+   if(hyd){
+     prod.push(mono?"PAC air/eau monobloc":"PAC air/eau bi-bloc (unité extérieure + module hydraulique)");
+     if(mono){
+       notes.push("Monobloc : le fluide frigorigène ne sort pas de l'unité extérieure, rien à manipuler sur le chantier ; les tuyaux d'eau dehors sont à protéger du gel (vannes antigel ou eau glycolée, selon la notice).");
+       if(D>10) warns.push(`Monobloc à ${D} m du module intérieur : tuyaux d'eau extérieurs longs (pertes, risque de gel). Vérifier la longueur maximale dans la notice ; un bi-bloc est souvent plus adapté.`);
+     } else {
+       notes.push("Bi-bloc : seule l'eau circule dans la maison ; raccordement des liaisons frigorifiques et mise en service par une entreprise titulaire de l'attestation de capacité.");
+       if(D>20) warns.push(`Liaisons frigorifiques de ${D} m : vérifier la longueur maximale et la charge de fluide complémentaire dans la notice.`);
+     }
+     if(a.hiver==="froid") notes.push("Hiver rigoureux : unité surélevée au-dessus de la neige, cordon chauffant sur l'évacuation des condensats, puissance vérifiée à la température de base de la commune (pas à +7 °C)."+(mono?" Protection antigel indispensable.":""));
+     if(a.zones==="z2") notes.push("Deux circuits : kit 2 zones (vanne mélangeuse + circulateur) ou bouteille de découplage selon la notice ; thermostat de sécurité sur le circuit plancher.");
+     if(mono||kw<=12) notes.push(FGAS_PAC_AIR_EAU); // règle écrite dans regles/fgas.js
    }
    if(a.besoin==="chaufecs"&&a.emet!=="aucun") prod.push("Version « duo » avec ballon d'eau chaude intégré (180–230 L) ou ballon séparé");
    if(a.besoin==="chaufclim"&&a.emet==="ht") notes.push("Le rafraîchissement n'est pas possible par des radiateurs : ajouter un split air/air dans les pièces de vie.");
@@ -590,7 +610,7 @@ const CATS = {
    if(a.energie==="fioul") notes.push("Remplacement d'une chaudière fioul : des aides existent souvent (conditions à vérifier), uniquement avec un installateur RGE QualiPAC.");
    notes.push("La puissance exacte se fixe avec une étude thermique de l'installateur.");
    return {title,why,
-     kv:[["Puissance estimée",`${lo} à ${hi} kW`],["Base de calcul",a.surf_n?`${a.surf_n} m² × ${coef} W/m²`:`${SB[0]} à ${SB[1]} m² × ${coef} W/m² (fourchette de la tranche)`],["Alimentation",a.compteur==="tri"?"Triphasé":"Monophasé (à confirmer)"]],
+     kv:[["Puissance estimée",`${lo} à ${hi} kW`],["Base de calcul",a.surf_n?`${a.surf_n} m² × ${coef} W/m²`:`${SB[0]} à ${SB[1]} m² × ${coef} W/m² (fourchette de la tranche)`],["Alimentation",a.compteur==="tri"?"Triphasé":"Monophasé (à confirmer)"],...(hyd?[["Type",`${mono?"Monobloc":"Bi-bloc"} · ≈ ${D} m entre unités`]]:[])],
      prod,
      elec:["Section et calibre : ceux de la notice (intensité max de l'unité extérieure)","Disjoncteur courbe C (D si demandé par le fabricant)","Différentiel 30 mA type F recommandé par la norme 2024 (variateur de vitesse), type A au minimum","Interrupteur-sectionneur près de l'unité extérieure","Parafoudre supplémentaire conseillé si l'unité est à plus de 10 m du tableau",(a.compteur==="tri"?"Câble U1000 R2V 5G (3 phases + neutre + terre) en triphasé":"Câble U1000 R2V 3G (phase + neutre + terre) en monophasé")+" — section selon le calibre de la notice : 20 A → 2,5 mm², 25 A → 4 mm², 32 A → 6 mm², 40 A → 10 mm² (à augmenter si la longueur dépasse environ 30 m, voir l'outil chute de tension)","Câble enterré : sous fourreau TPC rouge + grillage avertisseur","Appoint électrique sur un circuit séparé"],
      notes,warns};
@@ -1607,13 +1627,24 @@ function circuitGroup({cal,sec,diff="AC ou A",fils=true,cond="3G",label="Circuit
   ]];
 }
 const KITS={
- pac(a){const bb=a.emet!=="aucun"&&a.besoin!=="clim";return{
-  kit:{t:bb?(a.besoin==="chaufecs"?"Pack PAC air/eau duo (unité extérieure + module hydraulique avec ballon ECS)":"Pack PAC air/eau (unité extérieure + module hydraulique)"):"Pack climatisation réversible air/air (unités + télécommandes)",
+ // Quantité en mètres calculée ici (distance entre unités), à la place de la « longueur » saisie (câble depuis le tableau)
+ pac(a){const bb=a.emet!=="aucun"&&a.besoin!=="clim",mono=a.format!=="bi",ecs=a.besoin==="chaufecs",froid=a.hiver==="froid",z2=a.zones==="z2",plancher=a.emet==="plancher",
+   D=pacDist(a),m=v=>({v:Math.ceil(v),u:"m"});return{
+  kit:{t:bb?`Pack PAC air/eau ${mono?"monobloc":"bi-bloc"}${ecs?" duo":""} (unité extérieure + ${mono?"module intérieur":"module hydraulique"}${ecs?" avec ballon d'eau chaude":""})`:"Pack climatisation réversible air/air (unités + télécommandes)",
        inc:["Unité extérieure","Module intérieur / unités intérieures","Commande ou thermostat d'origine"]},
   groups:[
-   ["Électricité",[["Disjoncteur courbe C ou D, calibre selon notice","1","N"],["Interrupteur différentiel 30 mA type F (A au minimum)","1","N"],["Interrupteur-sectionneur extérieur IP65","1","N"],[(a.compteur==="tri"?"Câble U1000 R2V 5G (3 phases + neutre + terre)":"Câble U1000 R2V 3G (phase + neutre + terre)")+" — alimentation, section selon le calibre : 20 A → 2,5 mm², 25 A → 4 mm², 32 A → 6 mm², 40 A → 10 mm²","longueur + 10 %","N"],["Câble de liaison / bus entre unités (type selon notice)","longueur","N"],["Gaine ICTA (Ø 20 pour 3 fils de 2,5 mm², Ø 25 pour 3 fils de 6 mm²) ou goulotte pour le passage intérieur","longueur","N"],["Fourreau TPC rouge + grillage avertisseur si enterré","longueur","C"],["Disjoncteur dédié pour l'appoint électrique","1","C"],["Parafoudre (supplémentaire si unité à plus de 10 m du tableau)","1","C"]]],
-   ...(bb?[["Hydraulique",[["Flexibles anti-vibratiles départ / retour","2","N"],["Vannes d'isolement","2","N"],["Filtre à tamis ou pot à boue magnétique","1","C"],["Vase d'expansion (si non intégré)","1","C"],...(a.energie==="neuf"?[["Émetteurs à créer : plancher chauffant eau (collecteurs, tubes) ou radiateurs basse température","selon étude","N"],["Inhibiteur de corrosion (réseau neuf)","1","C"]]:[["Désembouant (réseau existant)","1","N"],["Inhibiteur de corrosion","1","N"]]),["Disconnecteur de remplissage CA (obligatoire NF EN 1717)","1","N"]]]]:[["Frigorifique",[["Liaisons frigorifiques cuivre isolées (diamètres selon puissance)","longueur","N"],["Goulotte de finition + coudes + traversée de mur","longueur","C"]]]]),
-   ["Pose",[["Socle au sol ou supports muraux","1","N"],["Plots anti-vibratiles","4","C"],["Évacuation des condensats (tuyau, cordon chauffant si zone froide)","1","C"],["Thermostat d'ambiance (filaire, radio ou connecté)","1","O"]]]
+   ["Électricité",[["Disjoncteur courbe C ou D, calibre selon notice","1","N"],["Interrupteur différentiel 30 mA type F (A au minimum)","1","N"],["Interrupteur-sectionneur extérieur IP65","1","N"],[(a.compteur==="tri"?"Câble U1000 R2V 5G (3 phases + neutre + terre)":"Câble U1000 R2V 3G (phase + neutre + terre)")+" — alimentation, section selon le calibre : 20 A → 2,5 mm², 25 A → 4 mm², 32 A → 6 mm², 40 A → 10 mm²","longueur + 10 %","N"],["Câble de liaison / bus entre unités (type selon notice)",bb?m(D+2):"longueur","N"],["Gaine ICTA (Ø 20 pour 3 fils de 2,5 mm², Ø 25 pour 3 fils de 6 mm²) ou goulotte pour le passage intérieur","longueur","N"],["Fourreau TPC rouge + grillage avertisseur si enterré","longueur","C"],["Disjoncteur dédié pour l'appoint électrique","1","C"],["Parafoudre (supplémentaire si unité à plus de 10 m du tableau)","1","C"],...(bb?[["Sonde extérieure + câble 2 fils (sonde souvent fournie avec la PAC)","1","C"]]:[])]],
+   ...(bb?[["Hydraulique",[["Flexibles anti-vibratiles départ / retour","2","N"],["Vannes d'isolement","2","N"],
+     ...(mono?[["Tubes pré-isolés départ / retour pour l'extérieur (isolant protégé des UV)",m(2*D*1.1),"N"],["Protection antigel : 2 vannes antigel (ou eau glycolée selon la notice)","2","N"]]:[]),
+     ["Filtre à tamis ou pot à boue magnétique","1","C"],["Vase d'expansion (si non intégré)","1","C"],
+     ["Ballon tampon (si la notice impose un volume d'eau minimal, ou robinets thermostatiques partout)","1",plancher&&!z2?"O":"C"],
+     ...(z2?[["Kit 2 circuits (vanne mélangeuse 3 voies + circulateur) ou bouteille de découplage","1","N"]]:[]),
+     ...(plancher||z2?[["Thermostat de sécurité du circuit plancher chauffant","1",plancher&&z2?"N":"C"]]:[]),
+     ...(a.energie==="neuf"?[["Émetteurs à créer : plancher chauffant eau (collecteurs, tubes) ou radiateurs basse température","selon étude","N"],["Inhibiteur de corrosion (réseau neuf)","1","C"]]:[["Désembouant (réseau existant)","1","N"],["Inhibiteur de corrosion","1","N"]]),["Disconnecteur de remplissage CA (obligatoire NF EN 1717)","1","N"]]],
+     ...(mono?[]:[["Frigorifique",[["Liaisons frigorifiques cuivre isolées, en paire (diamètres selon la notice)",m(D*1.1),"N"],["Goulotte de finition + coudes + traversée de mur",m(D),"C"]]]]),
+     ...(ecs?[["Eau chaude",[["Groupe de sécurité 7 bar + siphon","1","N"],["Raccords diélectriques","2","C"],["Mitigeur thermostatique en sortie d'eau chaude","1","C"],["Vase d'expansion sanitaire","1","O"]]]]:[])]
+    :[["Frigorifique",[["Liaisons frigorifiques cuivre isolées (diamètres selon puissance)","longueur","N"],["Goulotte de finition + coudes + traversée de mur","longueur","C"]]]]),
+   ["Pose",[["Socle au sol ou supports muraux","1","N"],["Plots anti-vibratiles","4",a.ext==="mitoyen"?"N":"C"],...(bb&&froid?[["Rehausse : unité posée au-dessus de la hauteur de neige habituelle","1","N"]]:[]),["Évacuation des condensats (tuyau d'évacuation ou lit de gravier)","1","C"],["Cordon chauffant pour l'évacuation des condensats","1",froid?"N":"O"],["Thermostat d'ambiance (filaire, radio ou connecté)","1","O"]]]
   ]};},
  pacaa(a,r){const n=+a.pieces||1,gain=a.pose==="combles"&&n>=3,ecsN=a.ecs==="chaud"?"N":a.ecs==="aucune"?"N":a.ecs==="cumulus"?"O":"—";return{
   kit:{t:gain?"Pack gainable (unité gainable + unité extérieure)":n===1?"Kit mono-split réversible":`Pack multi-split ${n} sorties`,inc:["Unité(s) intérieure(s) + télécommande(s)","Unité extérieure"]},
@@ -3456,8 +3487,8 @@ const state={cat:"pac",mode:"choisir",answers:{},tags:new Set(),pid:0,kitMode:{}
 function fullAnswers(cat){const a=answersFor(cat),ex=CATS[cat].example,f={...a};CATS[cat].questions.forEach(q=>{if(f[q.id]===undefined)f[q.id]=ex[q.id]!==undefined?ex[q.id]:q.opts[0][0];});return f;}
 function visQ(cat){const f=fullAnswers(cat);return CATS[cat].questions.filter(q=>!(cat==="chauffage"&&q.id==="surf"&&HMULTI())&&!(q.show&&!q.show(f)));}
 function answersFor(cat){let a=state.answers[cat];if(!a||a.__ex)a=state.answers[cat]={};return a;}
-const NUMQ={"clim.surf":"m²","plancher.surf":"m²","eclairage.surf":"m²","voletco.nb":"volets","traitement.pers":"personnes","pac.surf":"m²","pacaa.surf":"m²","plancheau.surf":"m²","pacaa.pieces":"pièces"};
-const NUMCV={"pac.surf":n=>n<80?"s80":n<130?"s130":n<200?"s200":"s250","pacaa.surf":n=>n<40?"s40":n<70?"s70":n<100?"s100":n<140?"s140":"s180","pacaa.pieces":n=>String(Math.min(5,Math.max(1,Math.round(n))))};
+const NUMQ={"clim.surf":"m²","plancher.surf":"m²","eclairage.surf":"m²","voletco.nb":"volets","traitement.pers":"personnes","pac.surf":"m²","pac.dist":"m","pacaa.surf":"m²","plancheau.surf":"m²","pacaa.pieces":"pièces"};
+const NUMCV={"pac.surf":n=>n<80?"s80":n<130?"s130":n<200?"s200":"s250","pac.dist":n=>n<5?"d5":n<=10?"d10":n<=20?"d20":"d30","pacaa.surf":n=>n<40?"s40":n<70?"s70":n<100?"s100":n<140?"s140":"s180","pacaa.pieces":n=>String(Math.min(5,Math.max(1,Math.round(n))))};
 function qDef(cat,q){const ex=CATS[cat].example||{};return ex[q.id]!==undefined?ex[q.id]:q.opts[0][0];}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const FAMDESC={sanitaire:"Robinetterie, WC, douche, baignoire, meubles, broyeurs et salle de bain accessible.",plomberie:"Tubes, raccords, vannes, évacuation, protection du réseau, traitement de l'eau, gaz, extérieur, étanchéité, supportage et piscine.",ccv:"Pompes à chaleur, climatisation, chauffage électrique et à eau, chaudières, chaufferie, eau chaude et ventilation.",pv:"Panneaux, onduleurs, batteries et règles 2026 de l'autoconsommation.",elec:"Protection, appareillage, câbles, éclairage, bornes de recharge et création de tableau.",connect:"Éclairage, prises et volets connectés, box et automatisations, portail, régulation du chauffage.",outillage:"Appareils de mesure et outillage électricien.",droguerie:"Fixations, chevilles et carrelage.",epi:"Protection individuelle pour l'électricien et le chantier.",pieces:"Pièces détachées chauffage, climatisation et sanitaire, et identification avec Exapièce."};
@@ -3487,6 +3518,7 @@ const STAT={N:["Obligatoire","st-n"],C:["Conseillé","st-c"],O:["Option","st-o"]
 function qOf(cat,r){const q=state.qty[cat]||(state.qty[cat]={});if(!(q.N>=1))q.N=undefined;const ext=cat==="appareillage"&&(state.answers.appareillage||{}).lieu==="ext",d=ext?{L:10,S:1,D:0,T:0}:{L:10,S:3,D:4,T:1},o={...q};for(const k in d)if(!(q[k]>=0))o[k]=d[k];return {...o,N:q.N>=1?q.N:(r&&r.n)||1};}
 function lineQty(q,Q){
   if(typeof q==="number") return {v:q,u:"u"};
+  if(q&&typeof q==="object") return {v:q.v,u:q.u}; // quantité déjà calculée par le kit : {v, u}
   if(/longueur/.test(q)){let v=Q.L*(/3 ×/.test(q)?3:1);if(/10 %/.test(q))v*=1.1;return {v:Math.ceil(v),u:"m"};}
   if(/m²|surface/.test(q)) return {v:"",u:"m²"};
   const m=q.match(/^(\d+)/);
@@ -4155,7 +4187,7 @@ const XK=[
  ["cc1","PAC air/eau : puissance et émetteurs","fan",[["s","Surface chauffée (m²)",110],["i","Isolation",XS(["50","Bonne (≈ 50 W/m²)"],["70","Moyenne (≈ 70 W/m²)"],["100","Faible (≈ 100 W/m²)"]),"70"],["e","Émetteurs",XS(["pl","Plancher chauffant eau"],["bt","Radiateurs basse température"],["ht","Radiateurs fonte / acier anciens"],["no","Aucun réseau d'eau"]),"ht"],["c","Compteur",XS(["mono","Monophasé"],["tri","Triphasé"]),"mono"]],(n,s)=>{
   const kw=n("s")*(+s("i"))/1000,lo=Math.max(3,Math.round(kw*0.9*2)/2),hi=Math.round(kw*1.15*2)/2,tri=s("c")==="tri",big=kw>12&&!tri;
   const T={pl:["30–35 °C","PAC basse température"],bt:["≈ 45 °C","PAC basse température"],ht:["65–70 °C","PAC haute température ou hybride"],no:["—","PAC air/air"]}[s("e")];
-  return `<div class="xk-res">${XT(XF1(lo)+" à "+XF1(hi)+" kW","puissance repère")+XT(T[0],"température d'eau")+XT(T[1],"solution","ok")+XT(big?"Attention":"OK",big?"au-delà de 12–14 kW, triphasé souvent préférable":"alimentation",big?"ko":"ok")}</div><p class="xk-p"><b>À vendre avec :</b> différentiel 30 mA type F, interrupteur-sectionneur, câble R2V ${tri?"5G":"3G"} (section de la notice), plots anti-vibratiles.${s("e")!=="no"&&kw<=12?" <b>F-gas :</b> au 1er janvier 2027, PAC <b>monobloc</b> neuves ≤ 12 kW seulement avec un fluide de PRG < 150 (R290…) ; les bi-blocs (split) sont concernés à partir de 2035.":""}</p>`;},
+  return `<div class="xk-res">${XT(XF1(lo)+" à "+XF1(hi)+" kW","puissance repère")+XT(T[0],"température d'eau")+XT(T[1],"solution","ok")+XT(big?"Attention":"OK",big?"au-delà de 12–14 kW, triphasé souvent préférable":"alimentation",big?"ko":"ok")}</div><p class="xk-p"><b>À vendre avec :</b> différentiel 30 mA type F, interrupteur-sectionneur, câble R2V ${tri?"5G":"3G"} (section de la notice), plots anti-vibratiles.${s("e")!=="no"&&kw<=12?" <b>F-gas :</b> à partir du 1er janvier 2027, PAC air/eau ≤ 12 kW mises sur le marché (monobloc <b>et</b> bi-bloc) seulement avec un fluide de PRG < 150 (R290…) ; une PAC au R32 mise sur le marché avant reste installable.":""}</p>`;},
   "Repère de comptoir (formation chauffage) ; la puissance exacte se fixe par l'étude thermique."],
  ["cc2","VMC : débits minimaux","wind",[["n","Pièces principales (séjour + chambres)",4]],(n)=>{
   const i=Math.min(7,Math.max(1,Math.round(n("n"))))-1;
