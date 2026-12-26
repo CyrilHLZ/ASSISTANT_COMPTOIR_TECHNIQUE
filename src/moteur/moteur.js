@@ -1,4 +1,5 @@
 import { FGAS_PAC_AIR_EAU } from '../regles/fgas.js';
+import { PRIX_REPERE } from '../regles/prix.js';
 const SUBST=[
 /* ---------- ÉLECTRICITÉ : tableau ---------- */
 {f:"elec",m:/coffret divisionnaire|^tableau/,k:"Coffret / tableau",crit:"Nombre de rangées et de modules (garder 20 % de réserve), en saillie ou encastré.",alt:[["Coffret d'une rangée de plus","Laisse la réserve imposée par la norme et de la place pour l'avenir."],["Tableau pré-câblé","Moins de main-d'œuvre pour l'installateur."]]},
@@ -4189,6 +4190,21 @@ const XK=[
   const T={pl:["30–35 °C","PAC basse température"],bt:["≈ 45 °C","PAC basse température"],ht:["65–70 °C","PAC haute température ou hybride"],no:["—","PAC air/air"]}[s("e")];
   return `<div class="xk-res">${XT(XF1(lo)+" à "+XF1(hi)+" kW","puissance repère")+XT(T[0],"température d'eau")+XT(T[1],"solution","ok")+XT(big?"Attention":"OK",big?"au-delà de 12–14 kW, triphasé souvent préférable":"alimentation",big?"ko":"ok")}</div><p class="xk-p"><b>À vendre avec :</b> différentiel 30 mA type F, interrupteur-sectionneur, câble R2V ${tri?"5G":"3G"} (section de la notice), plots anti-vibratiles.${s("e")!=="no"&&kw<=12?" <b>F-gas :</b> à partir du 1er janvier 2027, PAC air/eau ≤ 12 kW mises sur le marché (monobloc <b>et</b> bi-bloc) seulement avec un fluide de PRG < 150 (R290…) ; une PAC au R32 mise sur le marché avant reste installable.":""}</p>`;},
   "Repère de comptoir (formation chauffage) ; la puissance exacte se fixe par l'étude thermique."],
+ // Économies PAC : chaleur utile = consommation × kWh par unité × rendement ; la PAC en consomme chaleur ÷ SCOP en électricité
+ ["cc6","PAC : économies sur la facture de chauffage","meter",[["e","Énergie actuelle",XS(["fioul","Fioul (L)"],["gaz","Gaz naturel (kWh)"],["propane","Propane (kg)"],["elec","Radiateurs électriques (kWh)"]),"fioul"],
+   ["q","Consommation de chauffage par an (litres, kWh ou kg)",2000],["p","Prix payé : € par litre, kWh ou kg (0 = prix repère)",0,0.01],
+   ["r","Chaudière actuelle : rendement (sans effet pour l'électricité)",XS(["70","Ancienne (≈ 70 %)"],["80","Standard (≈ 80 %)"],["90","Condensation (≈ 90 %)"]),"70"],
+   ["scop","SCOP de la PAC (≈ 2,5 radiateurs anciens · 3 radiateurs à 55 °C · 3,5 à 4 plancher)",3,0.1],["pe","Prix du kWh d'électricité en € (0 = prix repère)",0,0.001],
+   ["part","Part du chauffage faite par la PAC en % (100, sauf hybride ou relève)",100],["inv","Coût de la pompe à chaleur posée, aides déduites (€, facultatif)",0,100]],(n,s)=>{
+  const e=s("e"),U={fioul:[10,"L","litre"],gaz:[1,"kWh","kWh"],propane:[12.8,"kg","kg"],elec:[1,"kWh","kWh"]}[e]||[10,"L","litre"];
+  const q=Math.max(0,n("q")),pRep=!(n("p")>0),prix=pRep?PRIX_REPERE[e]:n("p"),eRep=!(n("pe")>0),pe=eRep?PRIX_REPERE.elec:n("pe");
+  const rend=e==="elec"?1:(+s("r")||70)/100,scop=Math.max(1,n("scop")||3),part=Math.min(100,Math.max(0,n("part")))/100,inv=Math.max(0,n("inv"));
+  const kwh=q*U[0],chaleur=kwh*rend,avant=q*prix,elecPac=chaleur*part/scop,apres=elecPac*pe+avant*(1-part),eco=avant-apres,ans=inv>0&&eco>0?inv/eco:null;
+  const eur=v=>XF0(v)+" €",prixTxt=(v,u)=>Number(v).toLocaleString("fr-FR",{maximumFractionDigits:3})+" €/"+u;
+  return `<div class="xk-res">${XT(eur(avant),"chauffage actuel / an")+XT(eur(apres),"avec la PAC / an")+XT(eur(Math.abs(eco)),eco>=0?"d'économie par an":"de surcoût par an",eco>0?"ok":"ko")+(inv>0?XT(ans?"≈ "+XF1(ans)+" ans":"—",ans?"retour sur investissement":"pas de retour avec ces valeurs",ans&&ans<=15?"ok":"ko"):"")}</div>`
+   +`<p class="xk-p"><b>Détail :</b> ${XF0(q)} ${U[1]}${e==="fioul"||e==="propane"?` × ${XF(U[0])} kWh = ${XF0(kwh)} kWh`:""} × rendement ${XF0(rend*100)} % = <b>${XF0(chaleur)} kWh de chaleur utile</b>. La PAC (SCOP ${XF(scop)}) consomme ${XF0(elecPac)} kWh d'électricité${part<1?` pour ${XF0(part*100)} % de la chaleur ; ${e==="elec"?"les radiateurs gardent":"la chaudière garde"} le reste`:""}.<br>`
+   +`<b>Prix :</b> ${prixTxt(prix,U[2])}${pRep?" (repère)":""} ; électricité ${prixTxt(pe,"kWh")}${eRep?" (repère)":""}. La PAC ajoute ≈ ${XF0(elecPac)} kWh par an sur le compteur : vérifier la puissance de l'abonnement (kVA).</p>`;},
+  `Prix repères (${PRIX_REPERE.mois.split("-").reverse().join("/")}, TTC, hors abonnement) : fioul ${String(PRIX_REPERE.fioul).replace(".",",")} €/L, gaz ${String(PRIX_REPERE.gaz).replace(".",",")} €/kWh, propane ${String(PRIX_REPERE.propane).replace(".",",")} €/kg (très variable), électricité ${String(PRIX_REPERE.elec).replace(".",",")} €/kWh : à remplacer par ceux de la facture du client. Hors abonnements et entretien (l'abonnement gaz disparaît si le gaz est supprimé). Ordre de grandeur des économies et de la rentabilité, pas un engagement.`],
  ["cc2","VMC : débits minimaux","wind",[["n","Pièces principales (séjour + chambres)",4]],(n)=>{
   const i=Math.min(7,Math.max(1,Math.round(n("n"))))-1;
   return `<div class="xk-res">${XT([35,60,75,90,105,120,135][i]+" m³/h","débit total mini","ok")+XT([20,30,45,45,45,45,45][i]+" m³/h","cuisine mini")+XT([75,90,105,120,135,135,135][i]+" m³/h","cuisine pointe")+XT([15,15,30,30,30,30,30][i]+" m³/h","salle de bains")+XT([15,15,15,30,30,30,30][i]+" m³/h","WC unique")+XT("1,5 mm² / 2 A","circuit dédié")}</div>`;},
@@ -4262,7 +4278,7 @@ XK.push(
 );
 const XK_CATS=[
  ["elec","Électricité","zap",["pui","cdt","equip","gaine","lum"],[],"Assistant"],
- ["ccv","Chauffage, PAC, clim, eau chaude, VMC","rad",[],["cc3","cc1","cc4","cc5","cc2","mc4"],"Formation chauffage"],
+ ["ccv","Chauffage, PAC, clim, eau chaude, VMC","rad",[],["cc3","cc1","cc6","cc4","cc5","cc2","mc4"],"Formation chauffage"],
  ["plomb","Plomberie","pipe",[],["pl1","pl2","pl3","pl4"],"Formation plomberie"],
  ["sani","Sanitaire","drop",[],["sa1","pl3","sa2","sa3"],"Formation sanitaire"],
  ["pv","Photovoltaïque","sun",[],["pv1","pv2","pv3"],"Formation photovoltaïque"],

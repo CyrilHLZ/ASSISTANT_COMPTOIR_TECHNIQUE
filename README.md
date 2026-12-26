@@ -21,7 +21,7 @@ Autres commandes :
 | `npm run preview` | Teste la version `dist/` en local |
 | `npm run test:moteur` | Vérifie que les 67 fiches calculent sans erreur |
 | `npm run test:quiz` | Vérifie la banque du quiz et fabrique toutes les questions |
-| `npm run test:pac` | Vérifie l'assistant « Quelle PAC ? » et la liste de matériel PAC (toutes les combinaisons de réponses) |
+| `npm run test:pac` | Vérifie l'assistant « Quelle PAC ? », la liste de matériel PAC (toutes les combinaisons de réponses) et le calculateur « Économies PAC » |
 
 ## Comment c'est rangé
 
@@ -67,6 +67,7 @@ src/
     Symbole.jsx         dessine un symbole en SVG
   pac/choix.js          logique de l'assistant PAC (sans dépendance, testée par test-pac.mjs)
   regles/fgas.js        règle F-gas des PAC écrite une seule fois (fiche PAC air/eau du catalogue + assistant)
+  regles/prix.js        prix repères des énergies (calculateur « Économies PAC »), avec le mois de relevé
   fonctionnement/
     sources.js          normes et textes cités par les fiches, avec leur date de relecture
   styles/
@@ -181,6 +182,19 @@ entre unités, circuits de chauffage, hiver) : tubes extérieurs et vannes antig
 (bi-bloc) calculées sur la distance, kit 2 circuits, thermostat de sécurité plancher, groupe de sécurité si eau chaude,
 rehausse et cordon chauffant par hiver rigoureux. La puissance repère de l'assistant est celle de cette fiche :
 `test:pac` vérifie qu'elles restent identiques (même puissance, même type de PAC) et que les réponses reprises existent.
+
+### Calculateur « Économies PAC »
+
+Dans **Outils › Chauffage, PAC, clim, eau chaude, VMC** (lien « Estimer les économies » sous un conseil PAC de
+l'assistant). On saisit l'énergie actuelle (fioul, gaz, propane, radiateurs électriques), la consommation de chauffage
+par an, l'appareil actuel (rendement 70, 80 ou 90 %), le SCOP de la PAC et la part du chauffage faite par la PAC
+(moins de 100 % en hybride ou relève). Calcul : chaleur utile = consommation × kWh par unité (fioul 10 kWh/L, propane
+12,8 kWh/kg) × rendement ; la PAC consomme chaleur ÷ SCOP en électricité. Il affiche la facture actuelle, celle avec la
+PAC, l'économie (ou le surcoût) et, si l'on donne le coût de la PAC aides déduites, le retour sur investissement.
+Abonnements et entretien ne sont pas comptés.
+
+Un prix laissé à 0 prend le **prix repère** de `src/regles/prix.js` (TTC, hors abonnement). Pour les mettre à jour :
+changer les 4 prix et `mois` (`AAAA-MM`). `test:pac` affiche un avertissement quand ils ont plus de 6 mois.
 
 ## Quiz produits
 

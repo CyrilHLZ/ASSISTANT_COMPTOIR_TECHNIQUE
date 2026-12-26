@@ -99,6 +99,7 @@ export default function ChoixPac() {
           {r.fiche
             ? <button type="button" className="btn" onClick={continuer}><Icone nom="box" />Liste de matériel : fiche « {fiche(r.fiche.cat).name} »</button>
             : <p className="qhint" style={{ margin: 0 }}>Pas de liste de matériel dans le catalogue : capteurs et PAC sont posés par un installateur spécialisé.</p>}
+          {/^PAC/.test(r.titre) && <Link className="ghost" to="/outils?calc=cc6"><Icone nom="meter" />Estimer les économies</Link>}
           <button type="button" className="ghost" onClick={() => copier(texteConseil(r)).then(() => setMsg('Copié.'))}><Icone nom="copy" />Copier le conseil</button>
           <span className="toast" aria-live="polite">{msg}</span>
         </div>
